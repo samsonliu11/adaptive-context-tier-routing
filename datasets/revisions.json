@@ -1,0 +1,14 @@
+{
+ "cfahlgren1/SWE-chat": "f6cbfbbc935ba714a53e093eda99166a39048f2e",
+ "thomasmustier/pi-mono-sessions": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+ "thomasmustier/pi-for-excel-sessions": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+ "thomasmustier/pi-extensions-sessions": "d72eff68eac647517921989b250bb0b9475e2968",
+ "thomasmustier/pine-of-glass-sessions": "6a335bccb1b5558ed48f11af5f3bd6c36ab4aa87",
+ "thomasmustier/pinet-sessions": "687928bb07eb417a048a90a4e4e9a93cd2683ec7",
+ "thomasmustier/pi-nes-sessions": "47d55a2545e0db79909b74f61e3a5dd06fcf8680",
+ "thomasmustier/clean-slides-sessions": "5e53f2d2805c7a64fb2a723dd81601e504629c87",
+ "thomasmustier/economist-tui-sessions": "4677c01face70c24a104c85dd5bb2f42052e46b0",
+ "dacorvo/transformers-coding-session-pi-traces": "4a37658db70418a51189938d00775e0a1f28a94b",
+ "moikapy/0xKobolds": "50d5828c62757953a90a25328ad2450f646fc987",
+ "risenlab/agentlogs": "26d873c4774c19038b3bfe53acf5931bf5d5798f"
+}
