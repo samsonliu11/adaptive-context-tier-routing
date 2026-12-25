@@ -1,0 +1,38 @@
+[
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.5, session loops",
+"Loss": 0.5,
+"Weight": 32
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.5, prior only",
+"Loss": 0.5,
+"Weight": 1000000000.0
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=1, session loops",
+"Loss": 1,
+"Weight": 32
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=1, prior only",
+"Loss": 1,
+"Weight": 1000000000.0
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=2, session loops",
+"Loss": 2,
+"Weight": 32
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=2, prior only",
+"Loss": 2,
+"Weight": 1000000000.0
+}
+]

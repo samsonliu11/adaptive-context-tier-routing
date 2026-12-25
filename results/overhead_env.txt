@@ -1,0 +1,2 @@
+release state 448 bytes, env 80 bytes, go1.27.5 darwin/amd64
+best of 3 runs; one-minute load average before each: 28.69, 33.33, 34.38

@@ -1,0 +1,225 @@
+set,cell,K_usd,policy,J_usd,J_vs_stateless,ci_lo,ci_hi
+synth,synthetic S-mono,0,0-stateless,20908.4,1,1,1
+synth,synthetic S-mono,0,A-widest,36976.4,1.76849,1.74124,1.79807
+synth,synthetic S-mono,0,V-utility,23849.4,1.14066,1.13413,1.14735
+synth,synthetic S-mono,0,E-hysteresis,22874.9,1.09405,1.08991,1.0983
+synth,synthetic S-mono,0,H-voc,23450.3,1.12157,1.11215,1.13128
+synth,synthetic S-mono,0,W-utility+risk,23849.4,1.14066,1.13413,1.14735
+synth,synthetic S-mono,0,I-release,22288.5,1.06601,1.06172,1.07046
+synth,synthetic S-mono,0.05,0-stateless,23352.4,1,1,1
+synth,synthetic S-mono,0.05,A-widest,38324.1,1.64112,1.61811,1.66626
+synth,synthetic S-mono,0.05,V-utility,25862.3,1.10748,1.10155,1.11358
+synth,synthetic S-mono,0.05,E-hysteresis,24987.8,1.07003,1.06603,1.07415
+synth,synthetic S-mono,0.05,H-voc,25458.3,1.09018,1.08077,1.10002
+synth,synthetic S-mono,0.05,W-utility+risk,25660.1,1.09882,1.09165,1.10628
+synth,synthetic S-mono,0.05,I-release,24119.3,1.03284,1.02687,1.03892
+synth,synthetic S-mono,0.1,0-stateless,25796.3,1,1,1
+synth,synthetic S-mono,0.1,A-widest,39671.8,1.53788,1.51792,1.55976
+synth,synthetic S-mono,0.1,V-utility,27875.2,1.08059,1.07483,1.08645
+synth,synthetic S-mono,0.1,E-hysteresis,27100.8,1.05057,1.0463,1.05483
+synth,synthetic S-mono,0.1,H-voc,27373.7,1.06115,1.05114,1.0719
+synth,synthetic S-mono,0.1,W-utility+risk,27487.1,1.06554,1.05802,1.07348
+synth,synthetic S-mono,0.1,I-release,26001.8,1.00797,1.0019,1.01409
+synth,synthetic S-mono,0.25,0-stateless,33128.2,1,1,1
+synth,synthetic S-mono,0.25,A-widest,43714.9,1.31957,1.30454,1.3358
+synth,synthetic S-mono,0.25,V-utility,33913.9,1.02372,1.01778,1.02958
+synth,synthetic S-mono,0.25,E-hysteresis,33439.6,1.0094,1.00397,1.01448
+synth,synthetic S-mono,0.25,H-voc,32330.8,0.975931,0.966603,0.985671
+synth,synthetic S-mono,0.25,W-utility+risk,32433.2,0.979021,0.971486,0.986406
+synth,synthetic S-mono,0.25,I-release,32297,0.974911,0.967174,0.982434
+synth,synthetic S-mono,0.5,0-stateless,45347.9,1,1,1
+synth,synthetic S-mono,0.5,A-widest,50453.4,1.11258,1.10068,1.12486
+synth,synthetic S-mono,0.5,V-utility,43978.4,0.9698,0.963129,0.976027
+synth,synthetic S-mono,0.5,E-hysteresis,44004.4,0.970372,0.96372,0.976472
+synth,synthetic S-mono,0.5,H-voc,40394.6,0.89077,0.881618,0.900029
+synth,synthetic S-mono,0.5,W-utility+risk,41232.5,0.909248,0.901327,0.917117
+synth,synthetic S-mono,0.5,I-release,41081.7,0.905923,0.897993,0.913538
+synth,synthetic S-mono,1,0-stateless,69787.4,1,1,1
+synth,synthetic S-mono,1,A-widest,63930.4,0.916073,0.906163,0.925547
+synth,synthetic S-mono,1,V-utility,64107.4,0.91861,0.911207,0.925424
+synth,synthetic S-mono,1,E-hysteresis,65133.9,0.933318,0.925529,0.940374
+synth,synthetic S-mono,1,H-voc,56331.8,0.807191,0.798396,0.815665
+synth,synthetic S-mono,1,W-utility+risk,49157.4,0.704388,0.695973,0.712161
+synth,synthetic S-mono,1,I-release,49030.4,0.702568,0.694373,0.710232
+synth,synthetic S-mono,2,0-stateless,118666,1,1,1
+synth,synthetic S-mono,2,A-widest,90884.4,0.765881,0.757075,0.774015
+synth,synthetic S-mono,2,V-utility,104365,0.879486,0.871573,0.886748
+synth,synthetic S-mono,2,E-hysteresis,107393,0.904998,0.896559,0.912701
+synth,synthetic S-mono,2,H-voc,88171.8,0.743022,0.734545,0.751163
+synth,synthetic S-mono,2,W-utility+risk,61788.8,0.520693,0.51316,0.52778
+synth,synthetic S-mono,2,I-release,61429,0.517661,0.509978,0.524937
+synth,synthetic S-mono,5,0-stateless,265303,1,1,1
+synth,synthetic S-mono,5,A-widest,171746,0.647358,0.63881,0.655188
+synth,synthetic S-mono,5,V-utility,225139,0.848611,0.840353,0.856315
+synth,synthetic S-mono,5,E-hysteresis,234170,0.882649,0.873755,0.890913
+synth,synthetic S-mono,5,H-voc,183692,0.692384,0.684048,0.700477
+synth,synthetic S-mono,5,W-utility+risk,75948,0.286268,0.28208,0.290316
+synth,synthetic S-mono,5,I-release,74774.3,0.281845,0.27765,0.285849
+trace,S-mono,0,0-stateless,1337.42,1,1,1
+trace,S-mono,0,A-widest,1878.37,1.40448,1.2511,1.58674
+trace,S-mono,0,V-utility,1387.81,1.03768,1.02337,1.05894
+trace,S-mono,0,E-hysteresis,1418.99,1.06099,1.0369,1.09185
+trace,S-mono,0,H-voc,1375.92,1.02879,1.01196,1.04997
+trace,S-mono,0,W-utility+risk,1387.81,1.03768,1.02337,1.05894
+trace,S-mono,0,I-release,1362.04,1.01841,1.00866,1.0332
+trace,S-mono,0.05,0-stateless,1374.42,1,1,1
+trace,S-mono,0.05,A-widest,1905.87,1.38668,1.23903,1.56134
+trace,S-mono,0.05,V-utility,1422.91,1.03528,1.022,1.05492
+trace,S-mono,0.05,E-hysteresis,1453.34,1.05742,1.03457,1.08656
+trace,S-mono,0.05,H-voc,1412.02,1.02736,1.01114,1.0476
+trace,S-mono,0.05,W-utility+risk,1432.8,1.04248,1.02538,1.06752
+trace,S-mono,0.05,I-release,1399.38,1.01816,1.00904,1.03187
+trace,S-mono,0.1,0-stateless,1411.42,1,1,1
+trace,S-mono,0.1,A-widest,1933.37,1.36981,1.22787,1.53745
+trace,S-mono,0.1,V-utility,1458.01,1.03301,1.02069,1.05097
+trace,S-mono,0.1,E-hysteresis,1487.69,1.05404,1.03232,1.08157
+trace,S-mono,0.1,H-voc,1447.95,1.02588,1.01091,1.04456
+trace,S-mono,0.1,W-utility+risk,1484.51,1.05178,1.03063,1.0823
+trace,S-mono,0.1,I-release,1433.82,1.01587,1.00901,1.0253
+trace,S-mono,0.25,0-stateless,1522.42,1,1,1
+trace,S-mono,0.25,A-widest,2015.87,1.32413,1.19756,1.4724
+trace,S-mono,0.25,V-utility,1563.31,1.02686,1.01706,1.04059
+trace,S-mono,0.25,E-hysteresis,1590.74,1.04488,1.02594,1.06846
+trace,S-mono,0.25,H-voc,1553.06,1.02013,1.00817,1.03583
+trace,S-mono,0.25,W-utility+risk,1607.63,1.05597,1.03427,1.08405
+trace,S-mono,0.25,I-release,1559.11,1.0241,1.01589,1.03414
+trace,S-mono,0.5,0-stateless,1707.42,1,1,1
+trace,S-mono,0.5,A-widest,2153.37,1.26119,1.15436,1.38548
+trace,S-mono,0.5,V-utility,1738.81,1.01839,1.01182,1.02721
+trace,S-mono,0.5,E-hysteresis,1762.49,1.03225,1.01708,1.05117
+trace,S-mono,0.5,H-voc,1727.78,1.01192,1.00318,1.02508
+trace,S-mono,0.5,W-utility+risk,1832.25,1.07311,1.04935,1.10393
+trace,S-mono,0.5,I-release,1804.78,1.05703,1.03888,1.08066
+trace,S-mono,1,0-stateless,2077.42,1,1,1
+trace,S-mono,1,A-widest,2428.37,1.16894,1.08903,1.26027
+trace,S-mono,1,V-utility,2089.81,1.00597,1.00135,1.0105
+trace,S-mono,1,E-hysteresis,2105.99,1.01375,1.00334,1.02676
+trace,S-mono,1,H-voc,2076.18,0.999404,0.988364,1.0113
+trace,S-mono,1,W-utility+risk,2155.11,1.0374,0.975737,1.10436
+trace,S-mono,1,I-release,2146.01,1.03302,0.974474,1.0948
+trace,S-mono,2,0-stateless,2817.42,1,1,1
+trace,S-mono,2,A-widest,2978.37,1.05713,1.00489,1.11423
+trace,S-mono,2,V-utility,2791.81,0.990911,0.980651,0.998129
+trace,S-mono,2,E-hysteresis,2792.99,0.99133,0.982384,1.00095
+trace,S-mono,2,H-voc,2773.18,0.984299,0.965889,0.998506
+trace,S-mono,2,W-utility+risk,2410.8,0.855678,0.782244,0.928283
+trace,S-mono,2,I-release,2446.27,0.868266,0.785741,0.955753
+trace,S-mono,5,0-stateless,5037.42,1,1,1
+trace,S-mono,5,A-widest,4628.37,0.918798,0.876772,0.953538
+trace,S-mono,5,V-utility,4897.81,0.972286,0.952896,0.986442
+trace,S-mono,5,E-hysteresis,4853.99,0.963587,0.947601,0.977609
+trace,S-mono,5,H-voc,4864.18,0.96561,0.936807,0.986904
+trace,S-mono,5,W-utility+risk,2948.18,0.585257,0.507184,0.671841
+trace,S-mono,5,I-release,2961.82,0.587964,0.510682,0.671347
+trace,R-anthropic,0,0-stateless,1991.82,1,1,1
+trace,R-anthropic,0,A-widest,2150.2,1.07952,1.04794,1.11594
+trace,R-anthropic,0,V-utility,1996.29,1.00224,1.00104,1.0036
+trace,R-anthropic,0,E-hysteresis,2008.58,1.00841,1.00355,1.01555
+trace,R-anthropic,0,H-voc,2016.77,1.01253,1.00109,1.03281
+trace,R-anthropic,0,W-utility+risk,1996.29,1.00224,1.00104,1.0036
+trace,R-anthropic,0,I-release,1998.3,1.00325,1.00188,1.00483
+trace,R-anthropic,0.05,0-stateless,2003.17,1,1,1
+trace,R-anthropic,0.05,A-widest,2159.9,1.07824,1.04721,1.11407
+trace,R-anthropic,0.05,V-utility,2007.59,1.00221,1.00103,1.00355
+trace,R-anthropic,0.05,E-hysteresis,2019.68,1.00824,1.00348,1.0152
+trace,R-anthropic,0.05,H-voc,2027.62,1.01221,1.00105,1.03192
+trace,R-anthropic,0.05,W-utility+risk,2007.59,1.00221,1.00103,1.00355
+trace,R-anthropic,0.05,I-release,2010.03,1.00342,1.00194,1.0051
+trace,R-anthropic,0.1,0-stateless,2014.52,1,1,1
+trace,R-anthropic,0.1,A-widest,2169.6,1.07698,1.04649,1.11213
+trace,R-anthropic,0.1,V-utility,2018.89,1.00217,1.00102,1.00349
+trace,R-anthropic,0.1,E-hysteresis,2030.78,1.00807,1.00342,1.01488
+trace,R-anthropic,0.1,H-voc,2038.47,1.01189,1.00102,1.03106
+trace,R-anthropic,0.1,W-utility+risk,2018.89,1.00217,1.00102,1.00349
+trace,R-anthropic,0.1,I-release,2021.15,1.00329,1.00187,1.00487
+trace,R-anthropic,0.25,0-stateless,2048.57,1,1,1
+trace,R-anthropic,0.25,A-widest,2198.7,1.07329,1.04443,1.10656
+trace,R-anthropic,0.25,V-utility,2052.79,1.00206,1.00098,1.00332
+trace,R-anthropic,0.25,E-hysteresis,2064.08,1.00757,1.00323,1.01392
+trace,R-anthropic,0.25,H-voc,2071.02,1.01096,1.00095,1.02854
+trace,R-anthropic,0.25,W-utility+risk,2060.88,1.00601,1.00124,1.0148
+trace,R-anthropic,0.25,I-release,2055.01,1.00314,1.00187,1.00455
+trace,R-anthropic,0.5,0-stateless,2105.32,1,1,1
+trace,R-anthropic,0.5,A-widest,2247.2,1.06739,1.04084,1.09771
+trace,R-anthropic,0.5,V-utility,2109.29,1.00189,1.00091,1.00309
+trace,R-anthropic,0.5,E-hysteresis,2119.58,1.00677,1.00291,1.01237
+trace,R-anthropic,0.5,H-voc,2125.27,1.00948,1.00077,1.02443
+trace,R-anthropic,0.5,W-utility+risk,2117.42,1.00575,1.00125,1.01409
+trace,R-anthropic,0.5,I-release,2124.32,1.00902,1.00361,1.01767
+trace,R-anthropic,1,0-stateless,2218.82,1,1,1
+trace,R-anthropic,1,A-widest,2344.2,1.05651,1.03426,1.08156
+trace,R-anthropic,1,V-utility,2222.29,1.00156,1.00065,1.00276
+trace,R-anthropic,1,E-hysteresis,2230.58,1.0053,1.00218,1.00955
+trace,R-anthropic,1,H-voc,2233.77,1.00674,1.00042,1.0168
+trace,R-anthropic,1,W-utility+risk,2394.82,1.07932,1.03428,1.13757
+trace,R-anthropic,1,I-release,2411.45,1.08682,1.04238,1.14321
+trace,R-anthropic,2,0-stateless,2445.82,1,1,1
+trace,R-anthropic,2,A-widest,2538.2,1.03777,1.02192,1.05501
+trace,R-anthropic,2,V-utility,2448.29,1.00101,0.999708,1.0024
+trace,R-anthropic,2,E-hysteresis,2452.58,1.00276,1.00022,1.00544
+trace,R-anthropic,2,H-voc,2450.77,1.00203,0.999325,1.00493
+trace,R-anthropic,2,W-utility+risk,2666.58,1.09026,1.0422,1.15197
+trace,R-anthropic,2,I-release,2691.47,1.10044,1.05152,1.16202
+trace,R-anthropic,5,0-stateless,3126.82,1,1,1
+trace,R-anthropic,5,A-widest,3120.2,0.997883,0.982292,1.0119
+trace,R-anthropic,5,V-utility,3126.29,0.99983,0.997051,1.00186
+trace,R-anthropic,5,E-hysteresis,3118.58,0.997364,0.991766,1.00196
+trace,R-anthropic,5,H-voc,3101.77,0.99199,0.975725,1.00157
+trace,R-anthropic,5,W-utility+risk,2984.65,0.954533,0.912296,0.997908
+trace,R-anthropic,5,I-release,2988.59,0.955791,0.910126,1.0003
+trace,R-openai,0,0-stateless,2285.65,1,1,1
+trace,R-openai,0,A-widest,2781.07,1.21675,1.09803,1.34232
+trace,R-openai,0,V-utility,2291.18,1.00242,1.00011,1.00533
+trace,R-openai,0,E-hysteresis,2299.54,1.00608,1.00311,1.00958
+trace,R-openai,0,H-voc,2359.25,1.0322,1,1.09079
+trace,R-openai,0,W-utility+risk,2291.18,1.00242,1.00011,1.00533
+trace,R-openai,0,I-release,2292.23,1.00288,1.00085,1.00499
+trace,R-openai,0.05,0-stateless,2288.2,1,1,1
+trace,R-openai,0.05,A-widest,2783.07,1.21627,1.09778,1.34154
+trace,R-openai,0.05,V-utility,2293.73,1.00242,1.00011,1.00532
+trace,R-openai,0.05,E-hysteresis,2302.09,1.00607,1.00311,1.00957
+trace,R-openai,0.05,H-voc,2361.6,1.03208,1,1.09052
+trace,R-openai,0.05,W-utility+risk,2293.73,1.00242,1.00011,1.00532
+trace,R-openai,0.05,I-release,2294.78,1.00288,1.00085,1.00499
+trace,R-openai,0.1,0-stateless,2290.75,1,1,1
+trace,R-openai,0.1,A-widest,2785.07,1.21579,1.09756,1.34081
+trace,R-openai,0.1,V-utility,2296.28,1.00241,1.00011,1.00531
+trace,R-openai,0.1,E-hysteresis,2304.64,1.00606,1.0031,1.00956
+trace,R-openai,0.1,H-voc,2363.95,1.03195,1,1.09026
+trace,R-openai,0.1,W-utility+risk,2296.28,1.00241,1.00011,1.00531
+trace,R-openai,0.1,I-release,2297.33,1.00287,1.00085,1.00498
+trace,R-openai,0.25,0-stateless,2298.4,1,1,1
+trace,R-openai,0.25,A-widest,2791.07,1.21436,1.09697,1.33842
+trace,R-openai,0.25,V-utility,2303.93,1.00241,1.00011,1.0053
+trace,R-openai,0.25,E-hysteresis,2312.29,1.00604,1.00309,1.00952
+trace,R-openai,0.25,H-voc,2371,1.03159,1,1.08947
+trace,R-openai,0.25,W-utility+risk,2303.93,1.00241,1.00011,1.0053
+trace,R-openai,0.25,I-release,2304.98,1.00286,1.00085,1.00497
+trace,R-openai,0.5,0-stateless,2311.15,1,1,1
+trace,R-openai,0.5,A-widest,2801.07,1.21198,1.09594,1.33437
+trace,R-openai,0.5,V-utility,2316.68,1.00239,1.00011,1.00526
+trace,R-openai,0.5,E-hysteresis,2325.04,1.00601,1.00308,1.00947
+trace,R-openai,0.5,H-voc,2382.75,1.03098,1,1.08831
+trace,R-openai,0.5,W-utility+risk,2316.68,1.00239,1.00011,1.00526
+trace,R-openai,0.5,I-release,2317.73,1.00285,1.00084,1.00494
+trace,R-openai,1,0-stateless,2336.65,1,1,1
+trace,R-openai,1,A-widest,2821.07,1.20732,1.0939,1.32644
+trace,R-openai,1,V-utility,2342.18,1.00237,1.00011,1.00521
+trace,R-openai,1,E-hysteresis,2350.54,1.00594,1.00305,1.00936
+trace,R-openai,1,H-voc,2406.17,1.02975,1,1.08581
+trace,R-openai,1,W-utility+risk,2342.18,1.00237,1.00011,1.00521
+trace,R-openai,1,I-release,2343.23,1.00282,1.00084,1.00488
+trace,R-openai,2,0-stateless,2387.65,1,1,1
+trace,R-openai,2,A-widest,2861.07,1.19828,1.08964,1.31145
+trace,R-openai,2,V-utility,2393.18,1.00232,1.00011,1.00509
+trace,R-openai,2,E-hysteresis,2401.54,1.00582,1.00298,1.00914
+trace,R-openai,2,H-voc,2453.17,1.02744,1,1.08128
+trace,R-openai,2,W-utility+risk,2427.96,1.01688,1.00041,1.05397
+trace,R-openai,2,I-release,2394.95,1.00306,1.00111,1.00503
+trace,R-openai,5,0-stateless,2540.65,1,1,1
+trace,R-openai,5,A-widest,2981.07,1.17335,1.07843,1.27085
+trace,R-openai,5,V-utility,2546.18,1.00218,1.0001,1.00478
+trace,R-openai,5,E-hysteresis,2554.54,1.00547,1.00281,1.00853
+trace,R-openai,5,H-voc,2594.17,1.02107,0.999387,1.06827
+trace,R-openai,5,W-utility+risk,2624.25,1.03291,1.00322,1.07943
+trace,R-openai,5,I-release,2595.73,1.02168,1.00408,1.0574

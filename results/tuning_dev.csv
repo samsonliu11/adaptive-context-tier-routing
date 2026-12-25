@@ -1,0 +1,70 @@
+policy,parameters,mean_log_ratio_to_stateless
+E-hysteresis,"{""Low"": 0.7, ""K"": 4, ""Dwell"": 8}",-0.00899
+E-hysteresis,"{""Low"": 0.7, ""K"": 4, ""Dwell"": 4}",-0.00863
+E-hysteresis,"{""Low"": 0.85, ""K"": 4, ""Dwell"": 4}",-0.00832
+E-hysteresis,"{""Low"": 0.85, ""K"": 4, ""Dwell"": 8}",-0.00826
+E-hysteresis,"{""Low"": 0.85, ""K"": 8, ""Dwell"": 8}",-0.00768
+E-hysteresis,"{""Low"": 0.7, ""K"": 8, ""Dwell"": 4}",-0.00751
+E-hysteresis,"{""Low"": 0.7, ""K"": 2, ""Dwell"": 4}",-0.00695
+E-hysteresis,"{""Low"": 0.85, ""K"": 8, ""Dwell"": 4}",-0.00692
+E-hysteresis,"{""Low"": 0.85, ""K"": 2, ""Dwell"": 4}",-0.00662
+E-hysteresis,"{""Low"": 0.85, ""K"": 2, ""Dwell"": 8}",-0.00652
+E-hysteresis,"{""Low"": 0.7, ""K"": 2, ""Dwell"": 8}",-0.00499
+E-hysteresis,"{""Low"": 0.7, ""K"": 8, ""Dwell"": 8}",-0.00493
+E-hysteresis,"{""Low"": 0.5, ""K"": 4, ""Dwell"": 4}",0.00889
+E-hysteresis,"{""Low"": 0.5, ""K"": 2, ""Dwell"": 4}",0.00907
+E-hysteresis,"{""Low"": 0.5, ""K"": 2, ""Dwell"": 8}",0.00929
+E-hysteresis,"{""Low"": 0.5, ""K"": 4, ""Dwell"": 8}",0.00938
+E-hysteresis,"{""Low"": 0.5, ""K"": 8, ""Dwell"": 4}",0.01048
+E-hysteresis,"{""Low"": 0.5, ""K"": 8, ""Dwell"": 8}",0.01051
+F-rolling,"{""K"": 4}",0.01436
+F-rolling,"{""K"": 8}",0.01798
+F-rolling,"{""K"": 16}",0.02126
+G-quantile,"{""Q"": 0.5}",0.01495
+G-quantile,"{""Q"": 0.7}",0.10164
+G-quantile,"{""Q"": 0.8}",0.17955
+G-quantile,"{""Q"": 0.9}",0.28480
+H-voc,"{""Loss"": 0.5, ""Q"": 0.5}",-0.06048
+H-voc,"{""Loss"": 0.5, ""Q"": 0.25}",-0.05442
+H-voc,"{""Loss"": 0.5, ""Q"": 0.1}",-0.04172
+H-voc,"{""Loss"": 0.5, ""Q"": 0.05}",-0.03640
+W-utility+risk,"{""Loss"": 0.5, ""Weight"": 32}",-0.04756
+W-utility+risk,"{""Loss"": 0.5, ""Weight"": 16}",-0.04651
+W-utility+risk,"{""Loss"": 0.5, ""Weight"": 8}",-0.04505
+W-utility+risk,"{""Loss"": 0.5, ""Weight"": 4}",-0.04291
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 32, ""Friction"": 0.05}",-0.04933
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 32, ""Friction"": 0.05}",-0.04797
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 16, ""Friction"": 0.05}",-0.04762
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 16, ""Friction"": 0.05}",-0.04756
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 8, ""Friction"": 0.05}",-0.04519
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 32, ""Friction"": 0.02}",-0.04483
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 32, ""Friction"": 0}",-0.04478
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 32, ""Friction"": 0.02}",-0.04478
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 32, ""Friction"": 0}",-0.04465
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 8, ""Friction"": 0.05}",-0.04460
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 32, ""Friction"": 0}",-0.04434
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 16, ""Friction"": 0.02}",-0.04363
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 16, ""Friction"": 0.05}",-0.04287
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 16, ""Friction"": 0.02}",-0.04273
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 4, ""Friction"": 0.05}",-0.04224
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 32, ""Friction"": 0.02}",-0.04218
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 16, ""Friction"": 0.02}",-0.04187
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 16, ""Friction"": 0}",-0.04179
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 32, ""Friction"": 0.05}",-0.04138
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 4, ""Friction"": 0.05}",-0.04093
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 16, ""Friction"": 0}",-0.04085
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 16, ""Friction"": 0}",-0.04070
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 8, ""Friction"": 0.05}",-0.04034
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 8, ""Friction"": 0}",-0.04016
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 8, ""Friction"": 0}",-0.04003
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 8, ""Friction"": 0}",-0.03995
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 4, ""Friction"": 0.02}",-0.03900
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 4, ""Friction"": 0.02}",-0.03872
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 8, ""Friction"": 0.02}",-0.03798
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 4, ""Friction"": 0.02}",-0.03790
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 4, ""Friction"": 0.05}",-0.03788
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 8, ""Friction"": 0.02}",-0.03787
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 8, ""Friction"": 0.02}",-0.03772
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.25, ""Weight"": 4, ""Friction"": 0}",-0.03594
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 1, ""Weight"": 4, ""Friction"": 0}",-0.03590
+I-release,"{""Loss"": 0.5, ""Horizon"": 200, ""Lambda"": 0.5, ""Weight"": 4, ""Friction"": 0}",-0.03588

@@ -1,0 +1,21 @@
+test,set,cell,policy,against,outcome,estimate,ci_lo,ci_hi,p,p_holm
+P1,synth,synthetic S-mono,I-release,A-widest,cost,0.88956,0.873595,0.90463,4.99975e-05,0.00079996
+P1,trace,S-mono,I-release,A-widest,cost,0.823206,0.736321,0.922746,0.000899955,0.00719964
+P1,trace,R-anthropic,I-release,A-widest,cost,0.936573,0.906065,0.964406,4.99975e-05,0.00079996
+P1,trace,R-openai,I-release,A-widest,cost,0.824224,0.748392,0.911633,4.99975e-05,0.00079996
+P2,synth,synthetic S-mono,I-release,A-widest,forced,-7.78097,-8.08622,-7.474,4.99975e-05,
+P2,trace,S-mono,I-release,A-widest,forced,-0.487769,-1.40856,0.324481,0.296135,
+P2,trace,R-anthropic,I-release,A-widest,forced,0.399084,0.166796,0.691066,0.00059997,
+P2,trace,R-openai,I-release,A-widest,forced,0.16259,0.0604348,0.276943,0.00824959,
+P3,synth,synthetic S-mono,W-utility+risk,V-utility,forced,-16.4779,-16.7886,-16.1696,4.99975e-05,0.00079996
+P3,trace,S-mono,W-utility+risk,V-utility,forced,-2.69012,-3.49126,-1.94396,4.99975e-05,0.00079996
+P3,trace,R-anthropic,W-utility+risk,V-utility,forced,-0.0147809,-0.0497851,0,1,1
+P3,trace,R-openai,W-utility+risk,V-utility,forced,0,0,0,1,1
+P4,synth,synthetic S-mono,I-release,W-utility+risk,J,0.996343,0.993253,0.99955,0.0388981,0.19449
+P4,trace,S-mono,I-release,W-utility+risk,J,0.985009,0.965665,1.00038,0.0943953,0.377581
+P4,trace,R-anthropic,I-release,W-utility+risk,J,1.00326,1.00106,1.006,0.00519974,0.0311984
+P4,trace,R-openai,I-release,W-utility+risk,J,1.00045,0.997575,1.00283,0.743363,1
+P5,synth,synthetic S-mono,I-release,0-stateless,J,0.905923,0.897993,0.913538,4.99975e-05,0.00079996
+P5,trace,S-mono,I-release,0-stateless,J,1.05703,1.03888,1.08066,4.99975e-05,0.00079996
+P5,trace,R-anthropic,I-release,0-stateless,J,1.00902,1.00361,1.01767,4.99975e-05,0.00079996
+P5,trace,R-openai,I-release,0-stateless,J,1.00285,1.00084,1.00494,0.00364982,0.0255487

@@ -1,0 +1,289 @@
+[
+{
+"Policy": "0-stateless",
+"Label": ""
+},
+{
+"Policy": "A-widest",
+"Label": ""
+},
+{
+"Policy": "C-minfit",
+"Label": ""
+},
+{
+"Policy": "D-mincost",
+"Label": ""
+},
+{
+"Policy": "U-payback",
+"Label": ""
+},
+{
+"Policy": "V-utility",
+"Label": ""
+},
+{
+"Policy": "E-hysteresis",
+"Label": "low=0.3",
+"K": 4,
+"Dwell": 8,
+"Low": 0.3
+},
+{
+"Policy": "E-hysteresis",
+"Label": "low=0.5",
+"K": 4,
+"Dwell": 8,
+"Low": 0.5
+},
+{
+"Policy": "E-hysteresis",
+"Label": "low=0.7",
+"K": 4,
+"Dwell": 8,
+"Low": 0.7
+},
+{
+"Policy": "E-hysteresis",
+"Label": "low=0.85",
+"K": 4,
+"Dwell": 8,
+"Low": 0.85
+},
+{
+"Policy": "E-hysteresis",
+"Label": "low=1",
+"K": 4,
+"Dwell": 8,
+"Low": 1
+},
+{
+"Policy": "F-rolling",
+"Label": "k=2",
+"K": 2
+},
+{
+"Policy": "F-rolling",
+"Label": "k=4",
+"K": 4
+},
+{
+"Policy": "F-rolling",
+"Label": "k=8",
+"K": 8
+},
+{
+"Policy": "F-rolling",
+"Label": "k=16",
+"K": 16
+},
+{
+"Policy": "F-rolling",
+"Label": "k=32",
+"K": 32
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.3",
+"Q": 0.3
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.5",
+"Q": 0.5
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.6",
+"Q": 0.6
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.7",
+"Q": 0.7
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.8",
+"Q": 0.8
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.9",
+"Q": 0.9
+},
+{
+"Policy": "G-quantile",
+"Label": "q=0.97",
+"Q": 0.97
+},
+{
+"Policy": "H-voc",
+"Label": "loss=0",
+"Q": 0.5,
+"Loss": 0
+},
+{
+"Policy": "H-voc",
+"Label": "loss=0.05",
+"Q": 0.5,
+"Loss": 0.05
+},
+{
+"Policy": "H-voc",
+"Label": "loss=0.1",
+"Q": 0.5,
+"Loss": 0.1
+},
+{
+"Policy": "H-voc",
+"Label": "loss=0.25",
+"Q": 0.5,
+"Loss": 0.25
+},
+{
+"Policy": "H-voc",
+"Label": "loss=0.5",
+"Q": 0.5,
+"Loss": 0.5
+},
+{
+"Policy": "H-voc",
+"Label": "loss=1",
+"Q": 0.5,
+"Loss": 1
+},
+{
+"Policy": "H-voc",
+"Label": "loss=2",
+"Q": 0.5,
+"Loss": 2
+},
+{
+"Policy": "H-voc",
+"Label": "loss=5",
+"Q": 0.5,
+"Loss": 5
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0",
+"Weight": 32,
+"Loss": 0
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.05",
+"Weight": 32,
+"Loss": 0.05
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.1",
+"Weight": 32,
+"Loss": 0.1
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.25",
+"Weight": 32,
+"Loss": 0.25
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=0.5",
+"Weight": 32,
+"Loss": 0.5
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=1",
+"Weight": 32,
+"Loss": 1
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=2",
+"Weight": 32,
+"Loss": 2
+},
+{
+"Policy": "W-utility+risk",
+"Label": "loss=5",
+"Weight": 32,
+"Loss": 5
+},
+{
+"Policy": "I-release",
+"Label": "loss=0",
+"Weight": 32,
+"Loss": 0,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=0.05",
+"Weight": 32,
+"Loss": 0.05,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=0.1",
+"Weight": 32,
+"Loss": 0.1,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=0.25",
+"Weight": 32,
+"Loss": 0.25,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=0.5",
+"Weight": 32,
+"Loss": 0.5,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=1",
+"Weight": 32,
+"Loss": 1,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=2",
+"Weight": 32,
+"Loss": 2,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss=5",
+"Weight": 32,
+"Loss": 5,
+"Lambda": 0.5,
+"Horizon": 200,
+"Friction": 0.05
+}
+]

@@ -1,0 +1,13 @@
+cell,family,forced_per_1k_of_A,cost_vs_A,ci_lo,ci_hi,share_of_resamples_out_of_reach
+synth synthetic S-mono,W-utility+risk,19.8306,0.709635,0.701761,0.717364,0
+synth synthetic S-mono,I-release,19.8306,0.709177,0.700124,0.717746,0
+synth synthetic S-mono,G-quantile,19.8306,0.859514,0.847477,0.871251,0
+trace S-mono,W-utility+risk,8.12948,0.819781,0.749388,0.893954,0
+trace S-mono,I-release,8.12948,0.806639,0.742662,0.878673,0
+trace S-mono,G-quantile,8.12948,0.925602,0.859798,0.994499,0
+trace R-anthropic,W-utility+risk,2.86749,0.996334,0.970937,1.02325,0
+trace R-anthropic,I-release,2.86749,0.991783,0.970544,1.01625,0
+trace R-anthropic,G-quantile,2.86749,0.993085,0.962556,1.02027,0
+trace R-openai,W-utility+risk,0.591235,nan,nan,nan,0.9356
+trace R-openai,I-release,0.591235,nan,nan,nan,0.9607
+trace R-openai,G-quantile,0.591235,0.918254,0.862807,0.9779,0

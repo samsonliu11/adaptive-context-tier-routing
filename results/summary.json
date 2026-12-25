@@ -1,0 +1,846 @@
+{
+ "totals": {
+  "synth": {
+   "synthetic S-mono": {
+    "0-stateless": {
+     "cost": 20908.431747205002,
+     "forced": 48879.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 36976.368163405,
+     "forced": 26954.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 36784.468085625,
+     "forced": 27086.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 20795.012558964998,
+     "forced": 49022.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 21961.886619065,
+     "forced": 45815.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 21909.586666795003,
+     "forced": 45837.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 23849.430982855,
+     "forced": 40258.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 32302.01642989,
+     "forced": 17861.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 22874.853350055,
+     "forced": 42259.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 22295.681154234997,
+     "forced": 43956.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 32646.311024349998,
+     "forced": 25108.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 24472.09603485,
+     "forced": 31845.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 32892.71542203001,
+     "forced": 16378.0,
+     "requests": 1359214.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "S-steep": {
+    "0-stateless": {
+     "cost": 858.08528299,
+     "forced": 2434.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 2082.04449565,
+     "forced": 1681.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 2082.04449565,
+     "forced": 1681.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 858.08528299,
+     "forced": 2434.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 894.08451972,
+     "forced": 2383.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 890.73848686,
+     "forced": 2391.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 983.78274739,
+     "forced": 2259.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 1912.3796720599998,
+     "forced": 838.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 897.48738097,
+     "forced": 2372.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 884.52700836,
+     "forced": 2397.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 2505.656082,
+     "forced": 1237.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 930.37672683,
+     "forced": 1887.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 1958.03133899,
+     "forced": 769.0,
+     "requests": 77840.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "S-widecheap": {
+    "0-stateless": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 1360.85367902,
+     "forced": 2445.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 297.16934557999997,
+     "forced": 0.0,
+     "requests": 76052.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   }
+  },
+  "trace": {
+   "S-mono": {
+    "0-stateless": {
+     "cost": 1337.41550502,
+     "forced": 740.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 1878.36904406,
+     "forced": 550.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 1869.67772388,
+     "forced": 564.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 1337.41550502,
+     "forced": 740.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 1352.8966427,
+     "forced": 729.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 1346.8188135599999,
+     "forced": 735.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 1387.80818512,
+     "forced": 702.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 1572.2517832199999,
+     "forced": 520.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 1418.98774002,
+     "forced": 687.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 1411.81096986,
+     "forced": 704.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 1465.0688852800001,
+     "forced": 688.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 1378.77639604,
+     "forced": 698.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 1546.28476072,
+     "forced": 517.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "S-steep": {
+    "0-stateless": {
+     "cost": 3994.17641692,
+     "forced": 740.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 6110.001698759999,
+     "forced": 550.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 6098.31059518,
+     "forced": 564.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 3994.17641692,
+     "forced": 740.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 4021.8699231,
+     "forced": 729.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 4002.79574696,
+     "forced": 735.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 4054.40550462,
+     "forced": 702.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 4275.10727212,
+     "forced": 522.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 4220.49830322,
+     "forced": 687.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 4237.85019056,
+     "forced": 704.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 4430.62210058,
+     "forced": 688.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 4105.81662454,
+     "forced": 697.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 4268.83154412,
+     "forced": 512.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "S-widecheap": {
+    "0-stateless": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 984.53975013,
+     "forced": 740.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 300.05939685,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "R-anthropic": {
+    "0-stateless": {
+     "cost": 1991.8196488,
+     "forced": 227.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 2150.1993976,
+     "forced": 194.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 2149.8537262,
+     "forced": 194.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 1991.8196488,
+     "forced": 227.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 1997.123284,
+     "forced": 226.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 2020.0367538,
+     "forced": 219.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 1996.288473,
+     "forced": 226.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 2004.9174894,
+     "forced": 225.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 2008.5767786000001,
+     "forced": 222.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 2032.1255442,
+     "forced": 224.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 2089.0355720000002,
+     "forced": 207.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 2016.774008,
+     "forced": 217.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 2013.8182366,
+     "forced": 221.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "R-openai": {
+    "0-stateless": {
+     "cost": 2285.6474537000004,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 2781.0717854,
+     "forced": 40.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 2781.0717854,
+     "forced": 40.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 2285.6474537000004,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 2302.3147487,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 2285.6474537000004,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 2291.1770983,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 2291.1770983,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 2299.536296,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 2322.6340410000003,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 2345.7005427000004,
+     "forced": 49.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 2359.2462341,
+     "forced": 47.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 2292.2274866000002,
+     "forced": 51.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   },
+   "R-mixed": {
+    "0-stateless": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "A-widest": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "B-recent": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "C-minfit": {
+     "cost": 1078.64625442,
+     "forced": 227.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "D-mincost": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "U-payback": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "V-utility": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "W-utility+risk": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "E-hysteresis": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "F-rolling": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "G-quantile": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "H-voc": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    },
+    "I-release": {
+     "cost": 119.853438082,
+     "forced": 0.0,
+     "requests": 67655.0,
+     "violations": 0.0,
+     "failed": 0.0
+    }
+   }
+  }
+ },
+ "violations": 0.0
+}

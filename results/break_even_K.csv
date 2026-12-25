@@ -1,0 +1,21 @@
+set,cell,policy,K_usd_against_stateless,ci_lo,ci_hi
+synth,synthetic S-mono,A-widest,0.732859,0.705648,0.760325
+synth,synthetic S-mono,W-utility+risk [loss=0.5],0.367322,0.357478,0.377456
+synth,synthetic S-mono,I-release [loss=0.5],0.368736,0.359323,0.378068
+synth,synthetic S-mono,W-utility+risk [loss=1],0.490642,0.480045,0.501227
+synth,synthetic S-mono,I-release [loss=1],0.48639,0.476266,0.49633
+trace,S-mono,A-widest,2.84712,2.0717,3.6374
+trace,S-mono,W-utility+risk [loss=0.5],1.06744,0.869985,1.33877
+trace,S-mono,I-release [loss=0.5],0.936633,0.791715,1.11061
+trace,S-mono,W-utility+risk [loss=1],1.17499,0.895668,1.51991
+trace,S-mono,I-release [loss=1],1.14912,0.895678,1.45696
+trace,R-anthropic,A-widest,4.79939,3.73586,6.67468
+trace,R-anthropic,W-utility+risk [loss=0.5],6.54892,-inf,13.2828
+trace,R-anthropic,I-release [loss=0.5],3.66643,1.83339,8.407
+trace,R-anthropic,W-utility+risk [loss=1],4.52009,3.13205,5.59372
+trace,R-anthropic,I-release [loss=1],4.3212,3.04972,5.4828
+trace,R-openai,A-widest,45.0386,36.9665,58.7073
+trace,R-openai,W-utility+risk [loss=0.5],nan,nan,nan
+trace,R-openai,I-release [loss=0.5],nan,nan,nan
+trace,R-openai,W-utility+risk [loss=1],nan,nan,nan
+trace,R-openai,I-release [loss=1],nan,nan,nan

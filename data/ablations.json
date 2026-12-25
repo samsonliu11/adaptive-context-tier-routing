@@ -1,0 +1,105 @@
+[
+{
+"Policy": "I-release",
+"Label": "full",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "no risk term",
+"Loss": 0,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "no account",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05,
+"NoAcct": true
+},
+{
+"Policy": "I-release",
+"Label": "no forecast",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05,
+"NoForecast": true
+},
+{
+"Policy": "I-release",
+"Label": "no cold-cache netting",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05,
+"NoNet": true
+},
+{
+"Policy": "I-release",
+"Label": "no return cost",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05,
+"Ret": -1
+},
+{
+"Policy": "I-release",
+"Label": "no friction",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0
+},
+{
+"Policy": "I-release",
+"Label": "lambda 0.25",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.25,
+"Weight": 32,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "lambda 1",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 1,
+"Weight": 32,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "prior weight 4",
+"Loss": 0.5,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 4,
+"Friction": 0.05
+},
+{
+"Policy": "I-release",
+"Label": "loss 0.1",
+"Loss": 0.1,
+"Horizon": 200,
+"Lambda": 0.5,
+"Weight": 32,
+"Friction": 0.05
+}
+]

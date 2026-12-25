@@ -1,0 +1,28 @@
+{
+ "E-hysteresis": {
+  "Low": 0.7,
+  "K": 4,
+  "Dwell": 8
+ },
+ "F-rolling": {
+  "K": 4
+ },
+ "G-quantile": {
+  "Q": 0.5
+ },
+ "H-voc": {
+  "Loss": 0.5,
+  "Q": 0.5
+ },
+ "W-utility+risk": {
+  "Loss": 0.5,
+  "Weight": 32
+ },
+ "I-release": {
+  "Loss": 0.5,
+  "Horizon": 200,
+  "Lambda": 0.5,
+  "Weight": 32,
+  "Friction": 0.05
+ }
+}
