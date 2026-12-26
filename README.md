@@ -84,17 +84,15 @@ J(m,t) = C_{\mathrm{inference}} + C_{\mathrm{cache}} + \lambda\,P_{\mathrm{overf
 *C*<sub>overflow</sub> holds only what the bill does not show, because the simulator already charges the tokens of a compaction.
 
 ```mermaid
-flowchart LR
-  A["Public agent logs<br>three collections"] --> B["Numeric features<br>no text kept"]
-  B --> C["Train and dev<br>fit and tune"]
-  C --> D["Validation<br>choose policy"]
-  D --> E["Freeze plan,<br>code, parameters"]
-  E --> F["Held-out sets<br>run once"]
-  F --> G["Follow-up on a split<br>nothing had read"]
-  F --> H["Reports in<br>three languages"]
-  G --> H
-  E --> I["Router option,<br>mock backends"]
-  I --> H
+flowchart TB
+  A["Public agent logs: three collections<br>reduced to numbers, no text kept"] --> B["Train, dev and validation<br>fit, tune, choose a policy"]
+  B --> C["Freeze plan, code and parameters"]
+  C --> D["Held-out sets, run once"]
+  C --> E["Router option<br>tested with mock backends"]
+  D --> F["Follow-up on a split<br>that nothing had read"]
+  D --> G["Report in three languages"]
+  E --> G
+  F --> G
 ```
 
 ### Policies
