@@ -1,0 +1,12 @@
+{
+ "test": {
+  "clusters": 23,
+  "sessions": 343,
+  "requests": 33895
+ },
+ "synthetic": {
+  "clusters": 6,
+  "sessions": 14400,
+  "requests": 0
+ }
+}

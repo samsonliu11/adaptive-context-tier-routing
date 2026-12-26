@@ -156,11 +156,20 @@ func TestGateChangesNoDecision(t *testing.T) {
 }
 
 // With refusals charged and history kept, the oracle bounds every policy.
+// A prompt beyond every window is refused once and billed up to the window.
+func TestOraclePricesRequestsBeyondEveryWindow(t *testing.T) {
+	p := simulator.Pools()["S-two"]
+	s := simulator.Session{Reqs: []simulator.Request{{Est: 1, Parent: -1, In: 2_000_000, Reserve: 1000}}}
+	if got, want := simulator.Optimum(&s, p, true, .5, 100), .5+p.Models[0].Cost(p.Models[0].Window, 0, 0); math.Abs(got-want) > 1e-9 {
+		t.Errorf("the optimum is %g, want %g", got, want)
+	}
+}
+
 func TestOracleIsALowerBound(t *testing.T) {
 	opt := options(t)
 	opt.Keep = true
-	const loss = .5
-	each(2, func(name string, s *simulator.Session, p actr.Pool) {
+	const loss = .17
+	each(12, func(name string, s *simulator.Session, p actr.Pool) {
 		best := simulator.Optimum(s, p, true, loss, 200_000)
 		if best != best {
 			return

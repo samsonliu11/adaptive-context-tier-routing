@@ -1,0 +1,613 @@
+pool,policy,against,K_usd,low,high,share_of_resamples_that_cross
+R-anthropic-tok30,B-widest,A-stateless,9.59331,4.92113,20.7812,0.996
+R-anthropic-tok30,C-recent,A-stateless,9.59331,4.92113,20.7812,0.996
+R-anthropic-tok30,D-minfit,A-stateless,same decisions,,,
+R-anthropic-tok30,E-cost,A-stateless,inf,inf,inf,0
+R-anthropic-tok30,F-hysteresis,A-stateless,9.40048,8.11534,inf,0.6395
+R-anthropic-tok30,G-rolling,A-stateless,8.61268,8.09404,inf,0.6395
+R-anthropic-tok30,H-quantile,A-stateless,7.58495,2.2496,12.65,1
+R-anthropic-tok30,I-utility,A-stateless,1.0829,0,inf,0.6395
+R-anthropic-tok30,J-utility+risk,A-stateless,8.01182,1.31644,13.7798,1
+R-anthropic-tok30,K-confident,A-stateless,7.504,1.17393,13.6306,1
+R-anthropic-tok30,L-selective,A-stateless,8.21078,2.12387,14.446,1
+R-anthropic-tok30,M-hybrid,A-stateless,7.52935,2.08917,12.088,1
+R-anthropic-tok30,J*-foresight,A-stateless,6.91739,2.28569,11.8791,1
+R-anthropic-tok30,M*-foresight,A-stateless,7.04433,2.20885,12.1095,1
+R-anthropic-tok30,x-payback,A-stateless,inf,inf,inf,0
+R-anthropic-tok30,x-resample,A-stateless,8.84454,8.84454,inf,0.6365
+R-anthropic-tok30,x-release,A-stateless,7.85995,1.24893,13.7846,1
+R-anthropic-tok30,A-stateless,B-widest,inf,inf,inf,0.0025
+R-anthropic-tok30,C-recent,B-widest,same decisions,,,
+R-anthropic-tok30,D-minfit,B-widest,inf,inf,inf,0.0025
+R-anthropic-tok30,E-cost,B-widest,inf,inf,inf,0.0025
+R-anthropic-tok30,F-hysteresis,B-widest,inf,inf,inf,0
+R-anthropic-tok30,G-rolling,B-widest,inf,inf,inf,0
+R-anthropic-tok30,H-quantile,B-widest,7.04215,2.06908,13.6184,1
+R-anthropic-tok30,I-utility,B-widest,inf,inf,inf,0.0025
+R-anthropic-tok30,J-utility+risk,B-widest,7.64136,0,14.4736,1
+R-anthropic-tok30,K-confident,B-widest,6.93975,0,14.5184,1
+R-anthropic-tok30,L-selective,B-widest,7.77186,0,15.2381,1
+R-anthropic-tok30,M-hybrid,B-widest,7.01435,0,12.7921,1
+R-anthropic-tok30,J*-foresight,B-widest,6.4125,2.08406,12.4169,1
+R-anthropic-tok30,M*-foresight,B-widest,6.54938,2.02251,12.6281,1
+R-anthropic-tok30,x-payback,B-widest,inf,inf,inf,0.0025
+R-anthropic-tok30,x-resample,B-widest,inf,inf,inf,0.014
+R-anthropic-tok30,x-release,B-widest,7.48199,0,14.5426,1
+R-anthropic-tok30,A-stateless,I-utility,inf,0,inf,0.322
+R-anthropic-tok30,B-widest,I-utility,10.5389,4.78564,20.7433,0.996
+R-anthropic-tok30,C-recent,I-utility,10.5389,4.78564,20.7433,0.996
+R-anthropic-tok30,D-minfit,I-utility,inf,0,inf,0.322
+R-anthropic-tok30,E-cost,I-utility,inf,0,inf,0.322
+R-anthropic-tok30,F-hysteresis,I-utility,12.7275,11.3945,inf,0.6395
+R-anthropic-tok30,G-rolling,I-utility,11.6246,0,inf,0.702
+R-anthropic-tok30,H-quantile,I-utility,7.7263,2.24502,12.6636,1
+R-anthropic-tok30,J-utility+risk,I-utility,8.14586,1.18294,13.7883,1
+R-anthropic-tok30,K-confident,I-utility,7.64351,1.12045,13.6589,1
+R-anthropic-tok30,L-selective,I-utility,8.38679,2.11419,14.4798,1
+R-anthropic-tok30,M-hybrid,I-utility,7.6607,2.07827,12.1463,1
+R-anthropic-tok30,J*-foresight,I-utility,7.0115,2.28569,11.92,1
+R-anthropic-tok30,M*-foresight,I-utility,7.14287,2.19119,12.1279,1
+R-anthropic-tok30,x-payback,I-utility,inf,0,inf,0.2795
+R-anthropic-tok30,x-resample,I-utility,inf,0,inf,0.352
+R-anthropic-tok30,x-release,I-utility,7.98348,1.16925,13.7918,1
+R-openai-maxin,B-widest,A-stateless,19.5206,13.8834,inf,0.878
+R-openai-maxin,C-recent,A-stateless,19.5206,13.8834,inf,0.878
+R-openai-maxin,D-minfit,A-stateless,same decisions,,,
+R-openai-maxin,E-cost,A-stateless,same decisions,,,
+R-openai-maxin,F-hysteresis,A-stateless,15.1682,14.8877,inf,0.6395
+R-openai-maxin,G-rolling,A-stateless,8.4346,7.50831,inf,0.6395
+R-openai-maxin,H-quantile,A-stateless,18.0934,8.97646,30.7508,0.9965
+R-openai-maxin,I-utility,A-stateless,inf,inf,inf,0
+R-openai-maxin,J-utility+risk,A-stateless,25.992,2,53.4933,0.995
+R-openai-maxin,K-confident,A-stateless,23.3411,5,50.6954,0.9965
+R-openai-maxin,L-selective,A-stateless,24.1076,2.41818,56.533,0.99
+R-openai-maxin,M-hybrid,A-stateless,23.1788,5.87113,50.3439,0.9965
+R-openai-maxin,J*-foresight,A-stateless,24.1714,7.90698,47.2646,0.9965
+R-openai-maxin,M*-foresight,A-stateless,24.0862,7.98592,47.2646,0.9965
+R-openai-maxin,x-payback,A-stateless,same decisions,,,
+R-openai-maxin,x-resample,A-stateless,same decisions,,,
+R-openai-maxin,x-release,A-stateless,25.8657,5.22025,52.7829,0.9965
+R-openai-maxin,A-stateless,B-widest,inf,0,inf,0.0815
+R-openai-maxin,C-recent,B-widest,same decisions,,,
+R-openai-maxin,D-minfit,B-widest,inf,0,inf,0.0815
+R-openai-maxin,E-cost,B-widest,inf,0,inf,0.0815
+R-openai-maxin,F-hysteresis,B-widest,inf,0,inf,0.0815
+R-openai-maxin,G-rolling,B-widest,inf,inf,inf,0
+R-openai-maxin,H-quantile,B-widest,17.5676,8.67638,51.6254,0.9965
+R-openai-maxin,I-utility,B-widest,inf,0,inf,0.0815
+R-openai-maxin,J-utility+risk,B-widest,27.9614,2,63.6681,0.9945
+R-openai-maxin,K-confident,B-widest,25.11,5,55.7721,0.9965
+R-openai-maxin,L-selective,B-widest,25.7371,2.41818,77.0873,0.98
+R-openai-maxin,M-hybrid,B-widest,25.3955,5.85055,57.1433,0.9965
+R-openai-maxin,J*-foresight,B-widest,25.294,7.81984,50.5367,0.9965
+R-openai-maxin,M*-foresight,B-widest,25.294,7.98592,50.5367,0.9965
+R-openai-maxin,x-payback,B-widest,inf,0,inf,0.0815
+R-openai-maxin,x-resample,B-widest,inf,0,inf,0.0815
+R-openai-maxin,x-release,B-widest,27.7418,5.22025,61.0687,0.9965
+R-openai-maxin,A-stateless,I-utility,0,0,inf,0.878
+R-openai-maxin,B-widest,I-utility,19.4652,13.8435,inf,0.878
+R-openai-maxin,C-recent,I-utility,19.4652,13.8435,inf,0.878
+R-openai-maxin,D-minfit,I-utility,0,0,inf,0.878
+R-openai-maxin,E-cost,I-utility,0,0,inf,0.878
+R-openai-maxin,F-hysteresis,I-utility,15.0714,14.8279,inf,0.6395
+R-openai-maxin,G-rolling,I-utility,8.04703,7.26925,inf,0.6395
+R-openai-maxin,H-quantile,I-utility,18.0785,8.97646,30.7375,0.9965
+R-openai-maxin,J-utility+risk,I-utility,25.9791,2,53.4933,0.995
+R-openai-maxin,K-confident,I-utility,23.3231,5,50.6866,0.9965
+R-openai-maxin,L-selective,I-utility,24.0923,2.41818,56.533,0.99
+R-openai-maxin,M-hybrid,I-utility,23.1547,5.87113,50.3404,0.9965
+R-openai-maxin,J*-foresight,I-utility,24.1606,7.90698,47.2563,0.9965
+R-openai-maxin,M*-foresight,I-utility,24.0744,7.98592,47.2563,0.9965
+R-openai-maxin,x-payback,I-utility,0,0,inf,0.878
+R-openai-maxin,x-resample,I-utility,0,0,inf,0.878
+R-openai-maxin,x-release,I-utility,25.853,5.22025,52.7829,0.9965
+S-mono,B-widest,A-stateless,2.70632,1.09937,3.32201,1
+S-mono,C-recent,A-stateless,2.70632,1.09937,3.32201,1
+S-mono,D-minfit,A-stateless,same decisions,,,
+S-mono,E-cost,A-stateless,inf,inf,inf,0
+S-mono,F-hysteresis,A-stateless,1.98563,1.03172,2.95006,1
+S-mono,G-rolling,A-stateless,1.51228,1.14985,2.71502,0.997
+S-mono,H-quantile,A-stateless,2.70251,0.95011,4.18861,1
+S-mono,I-utility,A-stateless,1.31419,0.63926,2.1148,0.9995
+S-mono,J-utility+risk,A-stateless,0.819139,0.462563,1.71189,1
+S-mono,K-confident,A-stateless,1.04218,0.503468,2.79946,1
+S-mono,L-selective,A-stateless,1.58616,0.716041,3.03347,1
+S-mono,M-hybrid,A-stateless,0.846481,0.501181,1.48848,1
+S-mono,J*-foresight,A-stateless,2.94381,0.539881,5.26758,1
+S-mono,M*-foresight,A-stateless,0.701266,0.363411,3.31876,1
+S-mono,x-payback,A-stateless,1.3589,0.663032,1.97695,0.9995
+S-mono,x-resample,A-stateless,3.93064,0.902102,10.5626,1
+S-mono,x-release,A-stateless,0.802388,0.498601,5.11044,1
+S-mono,A-stateless,B-widest,inf,inf,inf,0
+S-mono,C-recent,B-widest,same decisions,,,
+S-mono,D-minfit,B-widest,inf,inf,inf,0
+S-mono,E-cost,B-widest,inf,inf,inf,0
+S-mono,F-hysteresis,B-widest,inf,1.2282,inf,0.0315
+S-mono,G-rolling,B-widest,inf,inf,inf,0
+S-mono,H-quantile,B-widest,2.70099,0.810093,4.94941,1
+S-mono,I-utility,B-widest,inf,inf,inf,0.0005
+S-mono,J-utility+risk,B-widest,0,0,0.839,1
+S-mono,K-confident,B-widest,0,0,2.89192,1
+S-mono,L-selective,B-widest,0,0,3.18211,1
+S-mono,M-hybrid,B-widest,0,0,0.845819,1
+S-mono,J*-foresight,B-widest,3.00736,0,6.00658,1
+S-mono,M*-foresight,B-widest,0,0,4.54892,1
+S-mono,x-payback,B-widest,inf,inf,inf,0.0005
+S-mono,x-resample,B-widest,inf,48.9803,inf,0.039
+S-mono,x-release,B-widest,0,0,5.81332,1
+S-mono,A-stateless,I-utility,inf,inf,inf,0.0005
+S-mono,B-widest,I-utility,3.3766,0.885201,4.50157,0.9995
+S-mono,C-recent,I-utility,3.3766,0.885201,4.50157,0.9995
+S-mono,D-minfit,I-utility,inf,inf,inf,0.0005
+S-mono,E-cost,I-utility,inf,inf,inf,0.0005
+S-mono,F-hysteresis,I-utility,2.51465,0.831765,4.5108,0.9995
+S-mono,G-rolling,I-utility,2.24803,1.38682,inf,0.834
+S-mono,H-quantile,I-utility,2.84406,0.943409,4.58118,1
+S-mono,J-utility+risk,I-utility,0.747143,0.411236,1.71348,1
+S-mono,K-confident,I-utility,0.99685,0.448126,2.95605,1
+S-mono,L-selective,I-utility,1.62163,0.713489,3.21651,1
+S-mono,M-hybrid,I-utility,0.779758,0.361437,1.4182,1
+S-mono,J*-foresight,I-utility,3.06384,0.512122,5.64974,1
+S-mono,M*-foresight,I-utility,0.636921,0.272687,3.99029,1
+S-mono,x-payback,I-utility,inf,0,inf,0.0335
+S-mono,x-resample,I-utility,6.19823,0.830894,21.844,0.9995
+S-mono,x-release,I-utility,0.728423,0.398339,5.41697,1
+R-anthropic-now,B-widest,A-stateless,same decisions,,,
+R-anthropic-now,C-recent,A-stateless,same decisions,,,
+R-anthropic-now,D-minfit,A-stateless,same decisions,,,
+R-anthropic-now,E-cost,A-stateless,same decisions,,,
+R-anthropic-now,F-hysteresis,A-stateless,same decisions,,,
+R-anthropic-now,G-rolling,A-stateless,same decisions,,,
+R-anthropic-now,H-quantile,A-stateless,same decisions,,,
+R-anthropic-now,I-utility,A-stateless,same decisions,,,
+R-anthropic-now,J-utility+risk,A-stateless,same decisions,,,
+R-anthropic-now,K-confident,A-stateless,same decisions,,,
+R-anthropic-now,L-selective,A-stateless,same decisions,,,
+R-anthropic-now,M-hybrid,A-stateless,same decisions,,,
+R-anthropic-now,J*-foresight,A-stateless,same decisions,,,
+R-anthropic-now,M*-foresight,A-stateless,same decisions,,,
+R-anthropic-now,x-payback,A-stateless,same decisions,,,
+R-anthropic-now,x-resample,A-stateless,same decisions,,,
+R-anthropic-now,x-release,A-stateless,same decisions,,,
+R-anthropic-now,A-stateless,B-widest,same decisions,,,
+R-anthropic-now,C-recent,B-widest,same decisions,,,
+R-anthropic-now,D-minfit,B-widest,same decisions,,,
+R-anthropic-now,E-cost,B-widest,same decisions,,,
+R-anthropic-now,F-hysteresis,B-widest,same decisions,,,
+R-anthropic-now,G-rolling,B-widest,same decisions,,,
+R-anthropic-now,H-quantile,B-widest,same decisions,,,
+R-anthropic-now,I-utility,B-widest,same decisions,,,
+R-anthropic-now,J-utility+risk,B-widest,same decisions,,,
+R-anthropic-now,K-confident,B-widest,same decisions,,,
+R-anthropic-now,L-selective,B-widest,same decisions,,,
+R-anthropic-now,M-hybrid,B-widest,same decisions,,,
+R-anthropic-now,J*-foresight,B-widest,same decisions,,,
+R-anthropic-now,M*-foresight,B-widest,same decisions,,,
+R-anthropic-now,x-payback,B-widest,same decisions,,,
+R-anthropic-now,x-resample,B-widest,same decisions,,,
+R-anthropic-now,x-release,B-widest,same decisions,,,
+R-anthropic-now,A-stateless,I-utility,same decisions,,,
+R-anthropic-now,B-widest,I-utility,same decisions,,,
+R-anthropic-now,C-recent,I-utility,same decisions,,,
+R-anthropic-now,D-minfit,I-utility,same decisions,,,
+R-anthropic-now,E-cost,I-utility,same decisions,,,
+R-anthropic-now,F-hysteresis,I-utility,same decisions,,,
+R-anthropic-now,G-rolling,I-utility,same decisions,,,
+R-anthropic-now,H-quantile,I-utility,same decisions,,,
+R-anthropic-now,J-utility+risk,I-utility,same decisions,,,
+R-anthropic-now,K-confident,I-utility,same decisions,,,
+R-anthropic-now,L-selective,I-utility,same decisions,,,
+R-anthropic-now,M-hybrid,I-utility,same decisions,,,
+R-anthropic-now,J*-foresight,I-utility,same decisions,,,
+R-anthropic-now,M*-foresight,I-utility,same decisions,,,
+R-anthropic-now,x-payback,I-utility,same decisions,,,
+R-anthropic-now,x-resample,I-utility,same decisions,,,
+R-anthropic-now,x-release,I-utility,same decisions,,,
+R-anthropic,B-widest,A-stateless,6.57847,2.43842,18.4605,0.9845
+R-anthropic,C-recent,A-stateless,6.57847,2.43842,18.4605,0.9845
+R-anthropic,D-minfit,A-stateless,same decisions,,,
+R-anthropic,E-cost,A-stateless,same decisions,,,
+R-anthropic,F-hysteresis,A-stateless,9.55941,5.74605,inf,0.878
+R-anthropic,G-rolling,A-stateless,0.722485,0.29192,inf,0.6395
+R-anthropic,H-quantile,A-stateless,5.41858,1.45548,9.42537,1
+R-anthropic,I-utility,A-stateless,0.451774,0.199877,inf,0.6395
+R-anthropic,J-utility+risk,A-stateless,5.69616,1.20025,10.4048,1
+R-anthropic,K-confident,A-stateless,5.48087,0.612175,10.4141,1
+R-anthropic,L-selective,A-stateless,5.98193,1.28969,10.2236,1
+R-anthropic,M-hybrid,A-stateless,5.29397,1.21088,10.3117,1
+R-anthropic,J*-foresight,A-stateless,5.06765,1.45646,8.83266,1
+R-anthropic,M*-foresight,A-stateless,5.0894,1.33732,8.96349,1
+R-anthropic,x-payback,A-stateless,inf,inf,inf,0
+R-anthropic,x-resample,A-stateless,6.24949,6.24949,inf,0.6365
+R-anthropic,x-release,A-stateless,5.59763,1.2104,10.5629,1
+R-anthropic,A-stateless,B-widest,inf,inf,inf,0.0105
+R-anthropic,C-recent,B-widest,same decisions,,,
+R-anthropic,D-minfit,B-widest,inf,inf,inf,0.0105
+R-anthropic,E-cost,B-widest,inf,inf,inf,0.0105
+R-anthropic,F-hysteresis,B-widest,inf,0,inf,0.031
+R-anthropic,G-rolling,B-widest,inf,inf,inf,0
+R-anthropic,H-quantile,B-widest,5.14387,1.37059,10.2185,1
+R-anthropic,I-utility,B-widest,inf,inf,inf,0.0105
+R-anthropic,J-utility+risk,B-widest,5.53718,0,10.8308,1
+R-anthropic,K-confident,B-widest,5.26939,0,10.8482,1
+R-anthropic,L-selective,B-widest,5.88543,0,10.6969,1
+R-anthropic,M-hybrid,B-widest,5.02995,0,10.8137,1
+R-anthropic,J*-foresight,B-widest,4.80865,1.40421,9.27695,1
+R-anthropic,M*-foresight,B-widest,4.83167,1.27526,9.3549,1
+R-anthropic,x-payback,B-widest,inf,inf,inf,0.0105
+R-anthropic,x-resample,B-widest,inf,17.6827,inf,0.0265
+R-anthropic,x-release,B-widest,5.41526,1.04926,10.9368,1
+R-anthropic,A-stateless,I-utility,inf,0,inf,0.3215
+R-anthropic,B-widest,I-utility,7.34431,2.32061,18.3515,0.9845
+R-anthropic,C-recent,I-utility,7.34431,2.32061,18.3515,0.9845
+R-anthropic,D-minfit,I-utility,inf,0,inf,0.3215
+R-anthropic,E-cost,I-utility,inf,0,inf,0.3215
+R-anthropic,F-hysteresis,I-utility,11.8363,7.96453,inf,0.878
+R-anthropic,G-rolling,I-utility,1.26391,0.476005,inf,0.6395
+R-anthropic,H-quantile,I-utility,5.52655,1.44744,9.60566,1
+R-anthropic,J-utility+risk,I-utility,5.78666,1.1952,10.4616,1
+R-anthropic,K-confident,I-utility,5.5728,0.561565,10.4889,1
+R-anthropic,L-selective,I-utility,6.06882,1.27986,10.3133,1
+R-anthropic,M-hybrid,I-utility,5.38747,1.20042,10.3097,1
+R-anthropic,J*-foresight,I-utility,5.14394,1.45646,8.9679,1
+R-anthropic,M*-foresight,I-utility,5.16669,1.33056,9.02746,1
+R-anthropic,x-payback,I-utility,inf,0,inf,0.232
+R-anthropic,x-resample,I-utility,inf,0,inf,0.377
+R-anthropic,x-release,I-utility,5.68886,1.20448,10.6605,1
+R-openai,B-widest,A-stateless,35.7724,30.441,inf,0.878
+R-openai,C-recent,A-stateless,35.7724,30.441,inf,0.878
+R-openai,D-minfit,A-stateless,same decisions,,,
+R-openai,E-cost,A-stateless,same decisions,,,
+R-openai,F-hysteresis,A-stateless,25.7469,25.2114,inf,0.6395
+R-openai,G-rolling,A-stateless,inf,inf,inf,0
+R-openai,H-quantile,A-stateless,46.7605,32.4095,inf,0.9595
+R-openai,I-utility,A-stateless,inf,inf,inf,0
+R-openai,J-utility+risk,A-stateless,43.1752,31.3879,inf,0.9595
+R-openai,K-confident,A-stateless,42.9689,30.2733,inf,0.9595
+R-openai,L-selective,A-stateless,43.31,30.5739,inf,0.9595
+R-openai,M-hybrid,A-stateless,43.2031,27.2798,inf,0.9595
+R-openai,J*-foresight,A-stateless,37.5102,22.8136,inf,0.9595
+R-openai,M*-foresight,A-stateless,32.4609,22.8136,inf,0.9595
+R-openai,x-payback,A-stateless,same decisions,,,
+R-openai,x-resample,A-stateless,9.42579,9.42579,inf,0.6365
+R-openai,x-release,A-stateless,49.3736,32.4907,inf,0.9595
+R-openai,A-stateless,B-widest,inf,inf,inf,0
+R-openai,C-recent,B-widest,same decisions,,,
+R-openai,D-minfit,B-widest,inf,inf,inf,0
+R-openai,E-cost,B-widest,inf,inf,inf,0
+R-openai,F-hysteresis,B-widest,inf,inf,inf,0
+R-openai,G-rolling,B-widest,inf,inf,inf,0
+R-openai,H-quantile,B-widest,52.2545,46.0832,inf,0.874
+R-openai,I-utility,B-widest,inf,inf,inf,0
+R-openai,J-utility+risk,B-widest,45.605,35.488,inf,0.939
+R-openai,K-confident,B-widest,46.3894,29.5874,inf,0.9595
+R-openai,L-selective,B-widest,46.9197,31.1104,inf,0.9595
+R-openai,M-hybrid,B-widest,47.0043,0,inf,0.9595
+R-openai,J*-foresight,B-widest,37.9447,11.3726,inf,0.9595
+R-openai,M*-foresight,B-widest,31.1676,11.3726,inf,0.9595
+R-openai,x-payback,B-widest,inf,inf,inf,0
+R-openai,x-resample,B-widest,inf,0,inf,0.2235
+R-openai,x-release,B-widest,53.2421,43.8686,inf,0.9525
+R-openai,A-stateless,I-utility,0,0,inf,0.6395
+R-openai,B-widest,I-utility,35.7127,30.3613,inf,0.878
+R-openai,C-recent,I-utility,35.7127,30.3613,inf,0.878
+R-openai,D-minfit,I-utility,0,0,inf,0.6395
+R-openai,E-cost,I-utility,0,0,inf,0.6395
+R-openai,F-hysteresis,I-utility,25.5079,24.9723,inf,0.6395
+R-openai,G-rolling,I-utility,inf,inf,inf,0
+R-openai,H-quantile,I-utility,46.7406,32.3298,inf,0.9595
+R-openai,J-utility+risk,I-utility,43.1604,31.3231,inf,0.9595
+R-openai,K-confident,I-utility,42.9496,30.2092,inf,0.9595
+R-openai,L-selective,I-utility,43.2907,30.51,inf,0.9595
+R-openai,M-hybrid,I-utility,43.1828,27.2087,inf,0.9595
+R-openai,J*-foresight,I-utility,37.4983,22.7658,inf,0.9595
+R-openai,M*-foresight,I-utility,32.4441,22.7658,inf,0.9595
+R-openai,x-payback,I-utility,0,0,inf,0.6395
+R-openai,x-resample,I-utility,9.18673,0,inf,0.876
+R-openai,x-release,I-utility,49.3535,32.4223,inf,0.9595
+R-mixed,B-widest,A-stateless,same decisions,,,
+R-mixed,C-recent,A-stateless,same decisions,,,
+R-mixed,D-minfit,A-stateless,inf,inf,inf,0
+R-mixed,E-cost,A-stateless,same decisions,,,
+R-mixed,F-hysteresis,A-stateless,same decisions,,,
+R-mixed,G-rolling,A-stateless,same decisions,,,
+R-mixed,H-quantile,A-stateless,same decisions,,,
+R-mixed,I-utility,A-stateless,same decisions,,,
+R-mixed,J-utility+risk,A-stateless,same decisions,,,
+R-mixed,K-confident,A-stateless,same decisions,,,
+R-mixed,L-selective,A-stateless,same decisions,,,
+R-mixed,M-hybrid,A-stateless,same decisions,,,
+R-mixed,J*-foresight,A-stateless,same decisions,,,
+R-mixed,M*-foresight,A-stateless,same decisions,,,
+R-mixed,x-payback,A-stateless,same decisions,,,
+R-mixed,x-resample,A-stateless,same decisions,,,
+R-mixed,x-release,A-stateless,same decisions,,,
+R-mixed,A-stateless,B-widest,same decisions,,,
+R-mixed,C-recent,B-widest,same decisions,,,
+R-mixed,D-minfit,B-widest,inf,inf,inf,0
+R-mixed,E-cost,B-widest,same decisions,,,
+R-mixed,F-hysteresis,B-widest,same decisions,,,
+R-mixed,G-rolling,B-widest,same decisions,,,
+R-mixed,H-quantile,B-widest,same decisions,,,
+R-mixed,I-utility,B-widest,same decisions,,,
+R-mixed,J-utility+risk,B-widest,same decisions,,,
+R-mixed,K-confident,B-widest,same decisions,,,
+R-mixed,L-selective,B-widest,same decisions,,,
+R-mixed,M-hybrid,B-widest,same decisions,,,
+R-mixed,J*-foresight,B-widest,same decisions,,,
+R-mixed,M*-foresight,B-widest,same decisions,,,
+R-mixed,x-payback,B-widest,same decisions,,,
+R-mixed,x-resample,B-widest,same decisions,,,
+R-mixed,x-release,B-widest,same decisions,,,
+R-mixed,A-stateless,I-utility,same decisions,,,
+R-mixed,B-widest,I-utility,same decisions,,,
+R-mixed,C-recent,I-utility,same decisions,,,
+R-mixed,D-minfit,I-utility,inf,inf,inf,0
+R-mixed,E-cost,I-utility,same decisions,,,
+R-mixed,F-hysteresis,I-utility,same decisions,,,
+R-mixed,G-rolling,I-utility,same decisions,,,
+R-mixed,H-quantile,I-utility,same decisions,,,
+R-mixed,J-utility+risk,I-utility,same decisions,,,
+R-mixed,K-confident,I-utility,same decisions,,,
+R-mixed,L-selective,I-utility,same decisions,,,
+R-mixed,M-hybrid,I-utility,same decisions,,,
+R-mixed,J*-foresight,I-utility,same decisions,,,
+R-mixed,M*-foresight,I-utility,same decisions,,,
+R-mixed,x-payback,I-utility,same decisions,,,
+R-mixed,x-resample,I-utility,same decisions,,,
+R-mixed,x-release,I-utility,same decisions,,,
+S-steep,B-widest,A-stateless,9.36232,1.26635,12.0957,1
+S-steep,C-recent,A-stateless,9.36232,1.26635,12.0957,1
+S-steep,D-minfit,A-stateless,same decisions,,,
+S-steep,E-cost,A-stateless,inf,inf,inf,0
+S-steep,F-hysteresis,A-stateless,5.2425,1.13514,11.4771,1
+S-steep,G-rolling,A-stateless,2.60739,1.613,4.64916,0.997
+S-steep,H-quantile,A-stateless,9.93781,2.45607,15.8668,1
+S-steep,I-utility,A-stateless,1.72301,1.1961,2.87457,0.9995
+S-steep,J-utility+risk,A-stateless,0.930318,0.514621,2.02231,1
+S-steep,K-confident,A-stateless,1.36481,0.539686,2.02231,1
+S-steep,L-selective,A-stateless,1.35597,0.733001,8.32444,1
+S-steep,M-hybrid,A-stateless,1.03815,0.538796,2.02238,1
+S-steep,J*-foresight,A-stateless,11.0802,0.539779,20.6458,1
+S-steep,M*-foresight,A-stateless,0.809224,0.41392,1.17396,1
+S-steep,x-payback,A-stateless,1.35889,0.663032,1.97695,0.9995
+S-steep,x-resample,A-stateless,14.7971,1.71089,42.9645,1
+S-steep,x-release,A-stateless,0.893664,0.508419,2.0727,1
+S-steep,A-stateless,B-widest,inf,inf,inf,0
+S-steep,C-recent,B-widest,same decisions,,,
+S-steep,D-minfit,B-widest,inf,inf,inf,0
+S-steep,E-cost,B-widest,inf,inf,inf,0
+S-steep,F-hysteresis,B-widest,inf,1.2282,inf,0.0415
+S-steep,G-rolling,B-widest,inf,inf,inf,0
+S-steep,H-quantile,B-widest,10.1669,1.85401,19.6378,1
+S-steep,I-utility,B-widest,inf,inf,inf,0.0005
+S-steep,J-utility+risk,B-widest,0,0,0.823587,1
+S-steep,K-confident,B-widest,0,0,1.07914,1
+S-steep,L-selective,B-widest,0,0,9.22694,1
+S-steep,M-hybrid,B-widest,0,0,1.00473,1
+S-steep,J*-foresight,B-widest,11.5383,0,24.4961,1
+S-steep,M*-foresight,B-widest,0,0,0.736632,1
+S-steep,x-payback,B-widest,inf,inf,inf,0.0005
+S-steep,x-resample,B-widest,inf,inf,inf,0.016
+S-steep,x-release,B-widest,0,0,0.804911,1
+S-steep,A-stateless,I-utility,inf,inf,inf,0.0005
+S-steep,B-widest,I-utility,11.9088,0.885201,17.9965,0.9995
+S-steep,C-recent,I-utility,11.9088,0.885201,17.9965,0.9995
+S-steep,D-minfit,I-utility,inf,inf,inf,0.0005
+S-steep,E-cost,I-utility,inf,inf,inf,0.0005
+S-steep,F-hysteresis,I-utility,7.04737,0.956322,13.063,0.9995
+S-steep,G-rolling,I-utility,3.96797,2.01658,inf,0.878
+S-steep,H-quantile,I-utility,10.5673,2.45472,17.6317,1
+S-steep,J-utility+risk,I-utility,0.848608,0.42869,2.06639,1
+S-steep,K-confident,I-utility,1.34302,0.475667,2.06639,1
+S-steep,L-selective,I-utility,1.33336,0.713489,9.46608,1
+S-steep,M-hybrid,I-utility,0.964509,0.394266,2.07453,1
+S-steep,J*-foresight,I-utility,11.6,0.503275,22.3303,1
+S-steep,M*-foresight,I-utility,0.737177,0.272687,1.14198,1
+S-steep,x-payback,I-utility,inf,0,inf,0.1085
+S-steep,x-resample,I-utility,22.0605,1.67355,96.0561,0.9845
+S-steep,x-release,I-utility,0.811354,0,2.14168,1
+S-widecheap,B-widest,A-stateless,same decisions,,,
+S-widecheap,C-recent,A-stateless,same decisions,,,
+S-widecheap,D-minfit,A-stateless,inf,inf,inf,0
+S-widecheap,E-cost,A-stateless,same decisions,,,
+S-widecheap,F-hysteresis,A-stateless,same decisions,,,
+S-widecheap,G-rolling,A-stateless,same decisions,,,
+S-widecheap,H-quantile,A-stateless,same decisions,,,
+S-widecheap,I-utility,A-stateless,same decisions,,,
+S-widecheap,J-utility+risk,A-stateless,same decisions,,,
+S-widecheap,K-confident,A-stateless,same decisions,,,
+S-widecheap,L-selective,A-stateless,same decisions,,,
+S-widecheap,M-hybrid,A-stateless,same decisions,,,
+S-widecheap,J*-foresight,A-stateless,same decisions,,,
+S-widecheap,M*-foresight,A-stateless,same decisions,,,
+S-widecheap,x-payback,A-stateless,same decisions,,,
+S-widecheap,x-resample,A-stateless,same decisions,,,
+S-widecheap,x-release,A-stateless,same decisions,,,
+S-widecheap,A-stateless,B-widest,same decisions,,,
+S-widecheap,C-recent,B-widest,same decisions,,,
+S-widecheap,D-minfit,B-widest,inf,inf,inf,0
+S-widecheap,E-cost,B-widest,same decisions,,,
+S-widecheap,F-hysteresis,B-widest,same decisions,,,
+S-widecheap,G-rolling,B-widest,same decisions,,,
+S-widecheap,H-quantile,B-widest,same decisions,,,
+S-widecheap,I-utility,B-widest,same decisions,,,
+S-widecheap,J-utility+risk,B-widest,same decisions,,,
+S-widecheap,K-confident,B-widest,same decisions,,,
+S-widecheap,L-selective,B-widest,same decisions,,,
+S-widecheap,M-hybrid,B-widest,same decisions,,,
+S-widecheap,J*-foresight,B-widest,same decisions,,,
+S-widecheap,M*-foresight,B-widest,same decisions,,,
+S-widecheap,x-payback,B-widest,same decisions,,,
+S-widecheap,x-resample,B-widest,same decisions,,,
+S-widecheap,x-release,B-widest,same decisions,,,
+S-widecheap,A-stateless,I-utility,same decisions,,,
+S-widecheap,B-widest,I-utility,same decisions,,,
+S-widecheap,C-recent,I-utility,same decisions,,,
+S-widecheap,D-minfit,I-utility,inf,inf,inf,0
+S-widecheap,E-cost,I-utility,same decisions,,,
+S-widecheap,F-hysteresis,I-utility,same decisions,,,
+S-widecheap,G-rolling,I-utility,same decisions,,,
+S-widecheap,H-quantile,I-utility,same decisions,,,
+S-widecheap,J-utility+risk,I-utility,same decisions,,,
+S-widecheap,K-confident,I-utility,same decisions,,,
+S-widecheap,L-selective,I-utility,same decisions,,,
+S-widecheap,M-hybrid,I-utility,same decisions,,,
+S-widecheap,J*-foresight,I-utility,same decisions,,,
+S-widecheap,M*-foresight,I-utility,same decisions,,,
+S-widecheap,x-payback,I-utility,same decisions,,,
+S-widecheap,x-resample,I-utility,same decisions,,,
+S-widecheap,x-release,I-utility,same decisions,,,
+S-flat,B-widest,A-stateless,0.138523,0.00841992,0.43405,0.999
+S-flat,C-recent,A-stateless,0.138523,0.00841992,0.43405,0.999
+S-flat,D-minfit,A-stateless,same decisions,,,
+S-flat,E-cost,A-stateless,0.0137187,0,0.0889824,0.9985
+S-flat,F-hysteresis,A-stateless,0.0803199,0,0.179941,0.9985
+S-flat,G-rolling,A-stateless,0.101272,0.0304867,inf,0.9675
+S-flat,H-quantile,A-stateless,0.636597,0.222945,1.12511,1
+S-flat,I-utility,A-stateless,0.0803199,0,0.179941,0.9985
+S-flat,J-utility+risk,A-stateless,0.551299,0.155295,1.04472,1
+S-flat,K-confident,A-stateless,0.551299,0.155295,1.04472,1
+S-flat,L-selective,A-stateless,0.551299,0.155295,1.04472,1
+S-flat,M-hybrid,A-stateless,0.46253,0.034573,1.20666,1
+S-flat,J*-foresight,A-stateless,0.559901,0.171682,1.08864,1
+S-flat,M*-foresight,A-stateless,0.559699,0.119216,1.08864,1
+S-flat,x-payback,A-stateless,same decisions,,,
+S-flat,x-resample,A-stateless,0.160608,0,0.207295,0.999
+S-flat,x-release,A-stateless,0.551299,0.155295,1.04472,1
+S-flat,A-stateless,B-widest,inf,inf,inf,0
+S-flat,C-recent,B-widest,same decisions,,,
+S-flat,D-minfit,B-widest,inf,inf,inf,0
+S-flat,E-cost,B-widest,inf,inf,inf,0
+S-flat,F-hysteresis,B-widest,inf,0.581885,inf,0.0345
+S-flat,G-rolling,B-widest,inf,inf,inf,0
+S-flat,H-quantile,B-widest,0.725726,0.258105,1.24094,1
+S-flat,I-utility,B-widest,inf,0.581885,inf,0.0345
+S-flat,J-utility+risk,B-widest,0.598713,0.165747,1.11648,1
+S-flat,K-confident,B-widest,0.598713,0.165747,1.11648,1
+S-flat,L-selective,B-widest,0.598713,0.165747,1.11648,1
+S-flat,M-hybrid,B-widest,0.546837,0,1.28303,1
+S-flat,J*-foresight,B-widest,0.61238,0.185491,1.17273,1
+S-flat,M*-foresight,B-widest,0.61218,0.16041,1.17273,1
+S-flat,x-payback,B-widest,inf,inf,inf,0
+S-flat,x-resample,B-widest,inf,0,inf,0.1545
+S-flat,x-release,B-widest,0.598713,0.165747,1.11648,1
+S-flat,A-stateless,I-utility,inf,inf,inf,0
+S-flat,B-widest,I-utility,0.190259,0,inf,0.95
+S-flat,C-recent,I-utility,0.190259,0,inf,0.95
+S-flat,D-minfit,I-utility,inf,inf,inf,0
+S-flat,E-cost,I-utility,inf,inf,inf,0
+S-flat,F-hysteresis,I-utility,same decisions,,,
+S-flat,G-rolling,I-utility,inf,inf,inf,0
+S-flat,H-quantile,I-utility,0.679388,0.240976,1.17455,1
+S-flat,J-utility+risk,I-utility,0.575298,0.161991,1.08408,1
+S-flat,K-confident,I-utility,0.575298,0.161991,1.08408,1
+S-flat,L-selective,I-utility,0.575298,0.161991,1.08408,1
+S-flat,M-hybrid,I-utility,0.501619,0.01,1.2483,1
+S-flat,J*-foresight,I-utility,0.586269,0.177947,1.1361,1
+S-flat,M*-foresight,I-utility,0.58607,0.134371,1.1361,1
+S-flat,x-payback,I-utility,inf,inf,inf,0
+S-flat,x-resample,I-utility,0.344125,0.0869081,inf,0.8715
+S-flat,x-release,I-utility,0.575298,0.161991,1.08408,1
+S-narrowcache,B-widest,A-stateless,0.576898,0.286807,1.51771,0.998
+S-narrowcache,C-recent,A-stateless,0.576898,0.286807,1.51771,0.998
+S-narrowcache,D-minfit,A-stateless,same decisions,,,
+S-narrowcache,E-cost,A-stateless,0.967507,0.284013,inf,0.8925
+S-narrowcache,F-hysteresis,A-stateless,0.659653,0.214958,1.44819,0.9895
+S-narrowcache,G-rolling,A-stateless,0.751442,0.223138,inf,0.9485
+S-narrowcache,H-quantile,A-stateless,1.03475,0.508747,1.69807,1
+S-narrowcache,I-utility,A-stateless,0.613246,0.211422,1.39999,0.9895
+S-narrowcache,J-utility+risk,A-stateless,1.06592,0.603618,1.69656,1
+S-narrowcache,K-confident,A-stateless,1.06592,0.603618,1.69656,1
+S-narrowcache,L-selective,A-stateless,1.06592,0.603618,1.69656,1
+S-narrowcache,M-hybrid,A-stateless,1.06592,0.279465,1.69656,1
+S-narrowcache,J*-foresight,A-stateless,0.940104,0.444959,1.62796,1
+S-narrowcache,M*-foresight,A-stateless,0.903181,0.319316,1.62016,1
+S-narrowcache,x-payback,A-stateless,0.855608,0.484559,inf,0.961
+S-narrowcache,x-resample,A-stateless,0.555773,0.34076,1.41803,0.997
+S-narrowcache,x-release,A-stateless,1.06592,0.599723,1.69656,1
+S-narrowcache,A-stateless,B-widest,inf,inf,inf,0.0015
+S-narrowcache,C-recent,B-widest,same decisions,,,
+S-narrowcache,D-minfit,B-widest,inf,inf,inf,0.0015
+S-narrowcache,E-cost,B-widest,inf,inf,inf,0.0035
+S-narrowcache,F-hysteresis,B-widest,inf,1.24553,inf,0.0345
+S-narrowcache,G-rolling,B-widest,inf,inf,inf,0
+S-narrowcache,H-quantile,B-widest,1.11668,0.539187,1.81604,1
+S-narrowcache,I-utility,B-widest,inf,inf,inf,0.0095
+S-narrowcache,J-utility+risk,B-widest,1.12209,0.636225,1.7843,1
+S-narrowcache,K-confident,B-widest,1.12209,0.636225,1.7843,1
+S-narrowcache,L-selective,B-widest,1.12209,0.636225,1.7843,1
+S-narrowcache,M-hybrid,B-widest,1.12209,0.255201,1.7843,1
+S-narrowcache,J*-foresight,B-widest,0.985672,0.454839,1.69583,1
+S-narrowcache,M*-foresight,B-widest,0.959172,0.300641,1.68317,1
+S-narrowcache,x-payback,B-widest,inf,inf,inf,0.0035
+S-narrowcache,x-resample,B-widest,inf,0,inf,0.051
+S-narrowcache,x-release,B-widest,1.12209,0.630958,1.7843,1
+S-narrowcache,A-stateless,I-utility,inf,inf,inf,0.01
+S-narrowcache,B-widest,I-utility,0.551453,0.301248,1.88617,0.989
+S-narrowcache,C-recent,I-utility,0.551453,0.301248,1.88617,0.989
+S-narrowcache,D-minfit,I-utility,inf,inf,inf,0.01
+S-narrowcache,E-cost,I-utility,inf,0,inf,0.0495
+S-narrowcache,F-hysteresis,I-utility,0.984497,0.335554,inf,0.853
+S-narrowcache,G-rolling,I-utility,inf,inf,inf,0
+S-narrowcache,H-quantile,I-utility,1.06285,0.51416,1.72839,1
+S-narrowcache,J-utility+risk,I-utility,1.08597,0.614775,1.72767,1
+S-narrowcache,K-confident,I-utility,1.08597,0.614775,1.72767,1
+S-narrowcache,L-selective,I-utility,1.08597,0.614775,1.72767,1
+S-narrowcache,M-hybrid,I-utility,1.08597,0.273998,1.72767,1
+S-narrowcache,J*-foresight,I-utility,0.955829,0.444873,1.66045,1
+S-narrowcache,M*-foresight,I-utility,0.921789,0.304979,1.65038,1
+S-narrowcache,x-payback,I-utility,inf,0,inf,0.1245
+S-narrowcache,x-resample,I-utility,0.421669,0,inf,0.901
+S-narrowcache,x-release,I-utility,1.08597,0.610759,1.72767,1
+S-two,B-widest,A-stateless,1.98104,1.10722,4.75384,0.998
+S-two,C-recent,A-stateless,1.98104,1.10722,4.75384,0.998
+S-two,D-minfit,A-stateless,same decisions,,,
+S-two,E-cost,A-stateless,same decisions,,,
+S-two,F-hysteresis,A-stateless,2.42305,0.988618,5.50544,0.9895
+S-two,G-rolling,A-stateless,2.66003,0.977668,inf,0.9485
+S-two,H-quantile,A-stateless,2.95555,1.65,4.58298,1
+S-two,I-utility,A-stateless,inf,inf,inf,0
+S-two,J-utility+risk,A-stateless,2.39335,1.22692,4.71429,1
+S-two,K-confident,A-stateless,2.18497,1.02932,4.5751,1
+S-two,L-selective,A-stateless,3.23919,2.08338,4.89436,1
+S-two,M-hybrid,A-stateless,2.38702,1.05999,4.74577,1
+S-two,J*-foresight,A-stateless,2.68456,1.46462,4.40086,1
+S-two,M*-foresight,A-stateless,2.56557,1.14161,4.30462,1
+S-two,x-payback,A-stateless,same decisions,,,
+S-two,x-resample,A-stateless,1.78186,1.29605,4.57578,0.997
+S-two,x-release,A-stateless,2.57796,1.31735,4.76608,1
+S-two,A-stateless,B-widest,inf,inf,inf,0.0015
+S-two,C-recent,B-widest,same decisions,,,
+S-two,D-minfit,B-widest,inf,inf,inf,0.0015
+S-two,E-cost,B-widest,inf,inf,inf,0.0015
+S-two,F-hysteresis,B-widest,inf,3.65219,inf,0.0345
+S-two,G-rolling,B-widest,inf,inf,inf,0
+S-two,H-quantile,B-widest,3.12994,1.68287,4.86205,1
+S-two,I-utility,B-widest,inf,inf,inf,0.001
+S-two,J-utility+risk,B-widest,2.47333,0,5.12065,1
+S-two,K-confident,B-widest,2.22839,0,5.12065,1
+S-two,L-selective,B-widest,3.39303,2.18019,5.09812,1
+S-two,M-hybrid,B-widest,2.46753,0,5.13245,1
+S-two,J*-foresight,B-widest,2.77315,1.432,4.55199,1
+S-two,M*-foresight,B-widest,2.64384,1.01434,4.48109,1
+S-two,x-payback,B-widest,inf,inf,inf,0.0015
+S-two,x-resample,B-widest,inf,0,inf,0.0395
+S-two,x-release,B-widest,2.68417,1.25701,5.12065,1
+S-two,A-stateless,I-utility,0,0,inf,0.9475
+S-two,B-widest,I-utility,1.94731,1.09021,4.63825,0.998
+S-two,C-recent,I-utility,1.94731,1.09021,4.63825,0.998
+S-two,D-minfit,I-utility,0,0,inf,0.9475
+S-two,E-cost,I-utility,0,0,inf,0.9475
+S-two,F-hysteresis,I-utility,2.35138,0.951428,5.12421,0.9895
+S-two,G-rolling,I-utility,2.54535,0.946536,inf,0.9485
+S-two,H-quantile,I-utility,2.95043,1.64384,4.57899,1
+S-two,J-utility+risk,I-utility,2.38787,1.22408,4.69561,1
+S-two,K-confident,I-utility,2.17904,1.01868,4.55434,1
+S-two,L-selective,I-utility,3.23552,2.07756,4.88308,1
+S-two,M-hybrid,I-utility,2.38144,1.04865,4.7274,1
+S-two,J*-foresight,I-utility,2.68078,1.46073,4.40086,1
+S-two,M*-foresight,I-utility,2.56158,1.13641,4.2984,1
+S-two,x-payback,I-utility,0,0,inf,0.9475
+S-two,x-resample,I-utility,1.71571,1.23493,4.31469,0.997
+S-two,x-release,I-utility,2.57287,1.30712,4.75483,1

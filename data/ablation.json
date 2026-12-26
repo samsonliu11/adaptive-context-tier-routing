@@ -1,0 +1,93 @@
+[
+ {
+  "Policy": "A-stateless",
+  "Label": "A-stateless"
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "M",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "gate off",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": false
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "interval, z=1",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "Z": 1
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "10 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 10
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "40 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 40
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "margin 0",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "Margin": 1e-09
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "margin $0.10",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "Margin": 0.1
+ },
+ {
+  "Policy": "L-selective",
+  "Label": "added term, logistic",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Gate": true,
+  "Span": 1
+ },
+ {
+  "Policy": "K-confident",
+  "Label": "added term, session share",
+  "Loss": 1,
+  "Forecast": "session",
+  "Weight": 32
+ },
+ {
+  "Policy": "J-utility+risk",
+  "Label": "added term, curve",
+  "Loss": 1,
+  "Forecast": "curve",
+  "Span": 1
+ },
+ {
+  "Policy": "I-utility",
+  "Label": "no overflow term"
+ }
+]

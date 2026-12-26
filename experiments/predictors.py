@@ -201,6 +201,8 @@ def models(tr):
             bins.append(dict(upto=e, growth=round(float(tr["growth"][k].mean()), 1), requests=round(float(tr["length"][k].mean()), 2)))
         prev = e
     client = json.loads((ROOT / "data/client.json").read_text())
+    # The same forecast without its inputs, for the ablation.
+    out["reduced"] = {"curve": [round(float(c), 6) for c in fit(x, y, free=[0, 1])], "nosession": [round(float(c), 6) for c in fit(x, y, free=[0, 1, 6, 7])]}
     risk = dict(client=client, bins=bins, growth=[int(g[(2 * i + 1) * len(g) // 32]) for i in range(16)], tail=t, coef=[round(float(c), 6) for c in rich], tau=tau)
     return out, risk, groups
 
@@ -221,7 +223,8 @@ def reserve(d, growth, q, adapt):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--starts", default="build/starts_restored.csv")
-    ap.add_argument("--final", help="CSV with the test and out-of-distribution loop starts")
+    ap.add_argument("--final", help="directory with the starts-*.csv of scripts/evaluate.sh")
+    ap.add_argument("--out", help="with --final: the JSON to write")
     ap.add_argument("--only-fit", help="fit on every row of --starts and write this file")
     a = ap.parse_args()
     if a.only_fit:
@@ -229,11 +232,20 @@ if __name__ == "__main__":
         raise SystemExit
     tr = load(ROOT / a.starts, ["train"])
     fitted, risk, groups = models(tr)
+    reduced = fitted.pop("reduced")
     rng = np.random.default_rng(3)
     result = dict(risk=risk, groups_behind_tau=groups, train_starts=len(tr["est"]), sets={}, reserve={})
-    names = ["dev", "validation"] if not a.final else ["test", "test-early", "test-later", "pi", "agentlogs"]
+    names = ["dev", "validation"] if not a.final else ["test", "test-early", "test-later", "pi", "agentlogs", "validation"]
     for s in names:
-        d = load(ROOT / a.starts, [s]) if not a.final else load(a.final, [s])
+        if not a.final:
+            d = load(ROOT / a.starts, [s])
+        elif s in ("pi", "agentlogs"):
+            f = Path(a.final) / f"starts-{s}.csv"
+            if not f.exists():
+                continue
+            d = load(f, None)
+        else:
+            d = load(Path(a.final) / "starts-swechat.csv", [s])
         if not len(d["est"]):
             continue
         p = pairs(d)
@@ -253,5 +265,7 @@ if __name__ == "__main__":
         print("  reserve coverage, mean size", result["reserve"][s])
     if not a.final:
         (ROOT / "data/risk.json").write_text(json.dumps(risk) + "\n")
+        for n, c in reduced.items():
+            (ROOT / f"data/risk_{n}.json").write_text(json.dumps(dict(risk, coef=c)) + "\n")
         print(risk, "groups", groups)
-    (ROOT / f"results/predictors_{'final' if a.final else 'dev'}.json").write_text(json.dumps(result, indent=1) + "\n")
+    Path(a.out or ROOT / "results/validation/predictors_dev.json").write_text(json.dumps(result, indent=1) + "\n")

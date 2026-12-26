@@ -49,19 +49,17 @@ func (r *oracle) value(i, held int, st ostate) float64 {
 	if len(r.memo) > r.limit {
 		return math.NaN()
 	}
-	allowed := ^(r.s.Deny | q.Down)
-	fit := uint32(0)
-	for m := range r.mod {
-		if allowed>>m&1 == 1 && q.In+q.Reserve <= r.mod[m].Window {
-			fit |= 1 << m
-		}
-	}
+	allowed := ^(r.s.Deny | q.Down) & (1<<len(r.mod) - 1)
+	fit := Holding(r.mod, allowed, q.In+q.Reserve)
+	// A router that underestimates the prompt may open on a model that then
+	// refuses it, so the oracle may too.
+	open := fit | Holding(r.mod, allowed, max(int(float64(q.In)*q.Est), 1)+q.Reserve)
 	charged := st.over
 	st.over = false
 	locked := held >= 0 && allowed>>held&1 == 1 && (q.Tool && r.lock || q.Bound)
 	best := math.Inf(1)
 	for m := range r.mod {
-		if allowed>>m&1 == 0 || locked && m != held || !locked && fit != 0 && fit>>m&1 == 0 {
+		if allowed>>m&1 == 0 || locked && m != held || !locked && open != 0 && open>>m&1 == 0 {
 			continue
 		}
 		in, pen := q.In, 0.0
@@ -71,7 +69,7 @@ func (r *oracle) value(i, held int, st ostate) float64 {
 				pen = 0
 			}
 		}
-		c := pen + r.mod[m].Cost(in, st.cov[m], min(q.Out, q.Reserve))
+		c := pen + r.mod[m].Cost(in, min(st.cov[m], in), min(q.Out, q.Reserve))
 		next := st
 		next.anc[m], next.cov[m], next.over = int32(i), q.In, fit>>m&1 == 0
 		for _, k := range r.kids[i] {
