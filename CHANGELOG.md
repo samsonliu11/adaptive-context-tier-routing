@@ -2,6 +2,16 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.8.0 - 2026-12-26
+
+- New tests: window boundary, order of candidates, long sessions with a restart, missing forecast, and fuzzing of every policy's choice.
+- Fixed: M-hybrid returned no model when offered one that the prompt already exceeded. Fuzzing found it. The simulator never offers such a model, so no recorded result changes.
+- Fixed: the ninth digit of a sum depended on the order in which workers finished.
+- A full rerun reproduces all 29 result files. The tables rebuilt from the recorded rows are identical.
+- Adversarial demand again, with O-netloss: up to 4.00 times the offline optimum.
+- Correction to 0.4.0: O-netloss is not harmless everywhere. On the made-up pool S-mono at $0.17 it costs up to 4.3% more than stateless routing on five of six recorded sets. At list prices it stays within 0.1% on the confirmation split.
+- `scripts/posthoc.sh` now makes `results/heldout/posthoc.csv`, which had come from an unsaved script. The file is the same.
+
 ## 0.7.0 - 2026-12-26
 
 - Time per decision, throughput and memory for nine policies, O-netloss included; the router's own decision step with the option off, in shadow and applied (6.2, 9.5 and 9.6 µs).
