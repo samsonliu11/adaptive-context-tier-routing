@@ -1,4 +1,4 @@
-"""Fill report/src/report.*.md from report/numbers.json and typeset them.
+"""Fill report/src/report.*.md and the README from report/numbers.json and typeset the reports.
 
 Usage: report.py [--no-pdf]. Needs markdown-it-py, and XeLaTeX for the PDFs.
 Stops if a name is unknown, or if the languages do not cite the same numbers, tables, figures and sections.
@@ -151,7 +151,7 @@ def latex(text, font):
 \setmainfont{{Times New Roman}}\newfontfamily\codefont[Scale=.84]{{Menlo}}\setmonofont[Scale=.84]{{Menlo}}
 {cjk}
 \usepackage{{xcolor}}\definecolor{{link}}{{HTML}}{{1F5FAD}}\usepackage[colorlinks,urlcolor=link,linkcolor=black,pdftitle={{{title}}},pdfauthor={{Samson Liu}}]{{hyperref}}
-\setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{5.5pt plus 1pt}}\setlist{{itemsep=2pt,parsep=0pt,topsep=3pt,leftmargin=1.5em}}
+\setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{4.8pt plus 1pt}}\setlist{{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=1.5em}}
 \emergencystretch=6em \pagestyle{{fancy}}\fancyhf{{}}\renewcommand{{\headrulewidth}}{{0pt}}\cfoot{{\thepage}}
 \begin{{document}}
 """ + "\n".join(out) + "\n\\end{document}\n"
@@ -186,6 +186,7 @@ def main():
             (ROOT / f"report/report.{k}.pdf").write_bytes((Path(tmp) / "r.pdf").read_bytes())
             pages = re.search(r"Output written on r\.pdf \((\d+ pages?)", r.stdout)[1]
             print(f"{k}: {pages}, missing glyphs {sorted(missing) or 'none'}, lines too wide by more than 3pt: {sum(x > 3 for x in wide)}")
+    (ROOT / "README.md").write_text(fill((ROOT / "report/src/readme.template.md").read_text()))
     print(f"{len(want['names'])} names, {sum(want['names'].values())} uses, the same in {', '.join(sources)}")
 
 

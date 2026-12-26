@@ -1,8 +1,7 @@
 # Datasets
 
 Numeric features of three public collections of coding-agent logs, one row per model request. No prompt, answer, tool
-output, name or path is stored. Sessions and repository groups carry sequence numbers; the mapping stays in `raw/`, which is
-not committed.
+output, name or path is stored. The features keep their sources' licenses; [LICENSES.md](../LICENSES.md) has the notices.
 
 | Set | Source | License | Role |
 | --- | --- | --- | --- |
@@ -52,6 +51,21 @@ Revisions are pinned in `revisions.json`. `manifest.json` holds every count belo
 - **Shared prefixes** are inferred: a prompt extends the last one unless it shrank, followed a compaction, or read less than
   half of it from a cache that should still be warm.
 - **Tool results** over 10 KB are cut in the SWE-chat copy. Token counts are not affected.
+
+## Privacy
+
+- **Stored per request:** seconds since the session began, the date, token and character counts, cache reads and writes, prefix
+  length, counts of tool results, marks for instructions and compactions, and the model's name.
+- **Not stored:** any text, and any name of a person, repository, file or tool. Logs are reduced in memory while they are read.
+- **Pseudonymous, not anonymous.** Sequence numbers replace the sources' identifiers, and the mapping is not published. But the
+  counts are unchanged, so whoever holds a public source can match its sessions to rows here. The rows reveal nothing that the
+  source does not. Please do not use them to identify people.
+- **Removal.** The authors of SWE-chat accept
+  [removal requests](https://huggingface.co/datasets/SALT-NLP/SWE-chat#data-removal-requests). For rows in this repository, open an
+  issue here.
+
+The original SWE-chat page asks visitors to share their account details before a download. The copy used here is public, states
+that its files are unchanged, and carries the same license.
 
 ## Splits
 

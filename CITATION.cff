@@ -1,10 +1,18 @@
 cff-version: 1.2.0
 message: If you use this report, its data or its simulator, please cite it as below. Please also cite the datasets listed in datasets/README.md.
 type: software
-title: "Pricing Context Overflow When Routing Long Agent Sessions"
+title: "Cost-Aware Adaptive Context-Tier Routing for Long-Running LLM Agent Sessions"
+abstract: >-
+  An offline study of whether a router that serves long agent sessions from several models should price the risk that a
+  tool loop outgrows its model's context window. The risk can be forecast, but at the estimated loss of about $0.17 per
+  refusal, routing on it is not measurably cheaper than stateless routing at vendor list prices. All costs are simulated
+  and no model was called. Includes numeric features of public agent logs, a simulator, frozen plans, results, and a
+  shadow-mode option for vLLM Semantic Router.
 version: 1.0.0
 date-released: "2026-12-26"
 license: MIT
+repository-code: "https://github.com/samsonliu11/adaptive-context-tier-routing"
+url: "https://github.com/samsonliu11/adaptive-context-tier-routing/releases/tag/v1.0.0"
 authors:
   - family-names: Liu
     given-names: Samson
@@ -15,3 +23,4 @@ keywords:
   - context window
   - context compaction
   - prompt caching
+  - reproducible research

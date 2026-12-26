@@ -1,13 +1,21 @@
 # Changelog
 
-Versions are local milestones. Nothing here has been published.
+Versions 0.1.0 to 0.9.0 were local milestones. They were first published together with 1.0.0.
 
 ## 1.0.0 - 2026-12-26
 
-- `scripts/audit.py` recomputes every published J on the recorded sets, the break-even brackets, one interval and the dataset totals from the raw rows, with code of its own. All agree.
+First public release.
+
+- Final audit, recorded in `evidence/publication-audit.md`: datasets, results, printed tables, reports, citations, history and archive.
+- `scripts/audit.py` recomputes every published J on the recorded sets, the break-even brackets, one interval and the dataset totals from the raw rows, with code of its own. `scripts/audit_tables.py` does the same for the values printed in the report's tables.
+- The title of the study is now that of the research project. The README is filled from the same numbers as the reports.
+- The reports say what shadow validation does not show, name the limits of the $0.17 and of the timings, and give the full upstream commit.
+- Licenses: the features are offered under their sources' licenses, with the notice that ODC-BY asks for. The dataset notes explain why the features are pseudonymous and not anonymous.
+- Corrected the title of reference 12.
+- Removed the comment draft. It was a working note.
 - `SHA256SUMS` over every file, and an archive checked after extraction.
 
-Result in one line: the overflow risk can be forecast, but at the measured cost of a refusal, $0.17, routing on it does not pay at list prices. The router option is meant for shadow mode.
+Result in one line: the overflow risk can be forecast, but at the measured cost of a refusal, $0.17, routing on it does not pay at list prices. The router option is meant for shadow mode only.
 
 ## 0.9.0 - 2026-12-26
 

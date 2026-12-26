@@ -19,7 +19,7 @@ or the NeurIPS proceedings. The search was not systematic, so this list cannot s
 9. J. Xue, M. Zheng, H. Huang, Q. Lou. MultiTurnRoute: A Platform for Building and Evaluating Multi-Turn LLM Routers. [arXiv:2611.10848](https://arxiv.org/abs/2611.10848), 2026.
 10. M. Wang, J. Zuo, Z. Dai, Z. Wang, F. Kong. MARS: Memory-Aware Routing for Session-Level LLM Assistants. [arXiv:2610.23583](https://arxiv.org/abs/2610.23583), 2026.
 11. Y. Wang et al. SWRouter: Similarity-Contractive Window Routing for Multi-Turn Large Language Model Conversations. [arXiv:2609.11414](https://arxiv.org/abs/2609.11414), 2026.
-12. LiteLLM. Auto-router: more routing configurations. <https://docs.litellm.ai/blog/auto-router-more-routing-configurations>
+12. LiteLLM. Auto-Router: Route on Context Size and Modality. 2026. <https://docs.litellm.ai/blog/auto-router-more-routing-configurations>
 
 ## Agent workloads, caches and context
 
@@ -31,7 +31,7 @@ or the NeurIPS proceedings. The search was not systematic, so this list cannot s
 ## Data and prior work of the author
 
 17. SemiAnalysis. `cc-traces-weka-with-subagents-060526`, revision `8a5df339ba3c31a48dd79a2f5ceb81e08679266b`, Apache-2.0. <https://huggingface.co/datasets/semianalysisai/cc-traces-weka-with-subagents-060526>. Used by v0.1 only.
-18. S. Liu. Jev-BAH: Budget-Aware Hybrid Retrieval for Cost-Efficient Agent Skill Selection. Version 1.0.0rc5.
+18. S. Liu. Jev-BAH: Budget-Aware Hybrid Retrieval for Cost-Efficient Agent Skill Selection. Version 1.0.0rc5, 2026. <https://github.com/samsonliu11/Jev-BAH>
 
 ## Added for this version
 

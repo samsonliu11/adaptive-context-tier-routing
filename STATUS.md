@@ -1,26 +1,16 @@
-# Status, 2026-12-26
+# Status
 
-Version 1.0.0 is complete. Nothing has been pushed, published or posted. All commits and tags are local.
+Version 1.0.0, 2026-12-26: complete as a research release.
 
-## Where things are
+| Part | State |
+| --- | --- |
+| Study and reports | finished; the main result is negative |
+| Router option | tested with mock backends at one upstream commit; not merged, not proposed upstream, not deployed |
+| Recommendation | shadow mode only |
 
-- Report: `report/`. Router option: `integration/`. Versions: `CHANGELOG.md`.
-- The router commits are on branch `research/overflow-risk` in `../semantic-router-overflow-risk`, three signed-off commits on
-  upstream `16d403f32`. `integration/patches/` holds the same commits.
-- Archive: `../adaptive-context-tier-routing-v1.0.0.zip`. The archive without a version in its name is the original v0.1.
-
-## Needs the author's decision
-
-1. Whether to publish this repository. The comment draft needs a public link.
-2. Whether to post `integration/comment-draft-8533.md` on #8533.
-3. Whether to propose the router patches upstream. The proposal asks for shadow mode only.
-
-## Open questions for later work
+## Open questions
 
 - What a refused loop does to the task itself. Every break-even value in the report depends on it.
+- How well the forecast fits a real deployment. Shadow records would show it.
 - Every split has now been read. A new policy needs new sessions for its confirmation.
-- The PDFs' figure labels are in English in all three editions.
-
-## Check
-
-    PYTHON=.venv/bin/python scripts/verify.sh
+- The figures' labels are in English in all three editions.

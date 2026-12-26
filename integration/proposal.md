@@ -1,6 +1,6 @@
 # Integration proposal: record the overflow risk in shadow mode
 
-Status: draft, not posted. For the owners of [#8533](https://github.com/vllm-project/semantic-router/issues/8533).
+Status: not submitted. Written for the owners of [#8533](https://github.com/vllm-project/semantic-router/issues/8533).
 
 **Ask.** Let the session policy record, per step of a ladder, the chance that the coming tool loop outgrows the step's window.
 Do not route on it. Decide later from recorded chances and real refusals.

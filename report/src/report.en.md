@@ -1,6 +1,6 @@
-# Pricing Context Overflow When Routing Long Agent Sessions
+# Cost-Aware Adaptive Context-Tier Routing for Long-Running LLM Agent Sessions
 
-An offline study with recorded coding sessions, and a shadow-mode option for vLLM Semantic Router.
+An offline study of pricing context overflow with recorded coding sessions, and a shadow-mode option for vLLM Semantic Router.
 
 Samson Liu. Version 1.0.0, 26 December 2026.
 
@@ -76,7 +76,7 @@ J = \text{token cost} + K \times \text{refusals}
 
 *Figure 1. The request path. The new part is shaded.*
 
-The study builds on `main` at `16d403f32`. For each new instruction, the router matches a decision, drops the models that fail a hard constraint and, where a decision offers a ladder of models, lets the *session policy* rank the steps. Its utility has terms for expected quality, tokens, cache, latency, friction and hysteresis. The policy stays one instruction after a switch and needs a gain of at least $0.02 to move.
+The study builds on `main` at `16d403f32146c5a4401e2b9c313f95bdcc34b228`. For each new instruction, the router matches a decision, drops the models that fail a hard constraint and, where a decision offers a ladder of models, lets the *session policy* rank the steps. Its utility has terms for expected quality, tokens, cache, latency, friction and hysteresis. The policy stays one instruction after a switch and needs a gain of at least $0.02 to move.
 
 It has no term for a window. A request that is already too large is caught by the hard constraints. A request that fits now but starts a loop that will not fit is not noticed.
 
@@ -180,9 +180,9 @@ Since *p*<sub>a</sub> − *p*<sub>b</sub> is at most 1, no forecast, however goo
 
 A dash means that the source does not record the field.
 
-SWE-chat [29] holds real sessions of open-source developers, mostly with Claude Code. The copy we used leaves out 707 of its 5,850 transcripts, in formats its viewer cannot show. pi is another agent, used with other models. AgentLogs holds cloud agents with one instruction per session. The licenses are ODC-BY, MIT or Apache-2.0, and CC-BY-4.0.
+SWE-chat [29] holds real sessions of open-source developers, mostly with Claude Code. The copy we used leaves out 707 of its 5,850 transcripts, in formats its viewer cannot show. pi is another agent, used with other models. AgentLogs holds cloud agents with one instruction per session. The licenses are ODC-BY, MIT or Apache-2.0, and CC-BY-4.0. This report contains information from [SWE-chat](https://huggingface.co/datasets/SALT-NLP/SWE-chat), which is made available under the [ODC Attribution License](https://opendatacommons.org/licenses/by/1-0/).
 
-Only numbers were kept: times, token counts, prefix lengths and event marks. The repository contains no prompt, answer, tool output, path or name. Every SWE-chat and pi log was read twice with the same result, and no line failed to parse.
+Only numbers were kept: times, token counts, prefix lengths and event marks. The repository contains no prompt, answer, tool output, path or name. Sessions and repositories carry sequence numbers instead of their identifiers. This is not full anonymity: whoever holds a public source can match its token counts to a row. Every SWE-chat and pi log was read twice with the same result, and no line failed to parse.
 
 *Table 2. Splits of SWE-chat. Repositories that share an owner or a developer are in one group, and a group is in one split only.*
 
@@ -326,6 +326,7 @@ The option `overflow_risk` implements O with the curve forecast, in the modes di
 - **Apply works.** A long instruction moves to the wide model and its loop completes. On the narrow model it ends in a 400.
 - **Isolation.** 24 concurrent sessions keep their own state, without a data race.
 - **Same numbers.** 60 reference decisions from the simulator match.
+- **What this does not show.** These tests validate shadow mode in the router's code. They are not a production deployment. They say nothing about how well the forecast fits real traffic, what the option costs under load, or whether apply mode is safe for users. The option has not been deployed anywhere.
 
 *Table 11. The router's complete `pkg/extproc` test suite.*
 
@@ -445,7 +446,9 @@ The adversary raises demand as soon as a policy steps down, or tries random phas
 ## 16. Limitations
 
 - No model was called. No claim is made about answer quality or task success.
+- The $0.17 rests on compactions that were mostly not overflows, on one price of time, and on waiting alone.
 - No production traffic. The router tests use mock backends on one machine.
+- Times were measured on one laptop with other work running. They show an order of magnitude and a ranking, not more.
 - The router option uses the curve, not the better logistic forecast, and does not know about a configured mid-loop handoff (#10110).
 - The cost of a refusal to a user's work is unknown. An operator who knows it can use Table 6.
 - The literature search was not systematic.

@@ -15,8 +15,8 @@ scripts/verify.sh
 ```
 
 It runs the tests, checks the frozen hashes at their commits, rebuilds every number, table and Markdown report from the
-results, and compares them with the files here. It also recomputes the headline results from the raw rows with separate
-code, `scripts/audit.py`.
+results, and compares them with the files here. It also recomputes the results and the
+printed tables from the raw rows with separate code, `scripts/audit.py` and `scripts/audit_tables.py`.
 
 ## Rerun the study
 

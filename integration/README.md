@@ -2,7 +2,8 @@
 
 An optional term for the session policy of [vLLM Semantic Router](https://github.com/vllm-project/semantic-router). It
 prices the chance that a tool loop outgrows the model it starts on. The option is off by default. It exists as three local
-commits on `16d403f32146c5a4401e2b9c313f95bdcc34b228`; nothing has been pushed or proposed upstream.
+commits on `16d403f32146c5a4401e2b9c313f95bdcc34b228`, published here as patches. They are not merged and have not been proposed
+upstream.
 
 **Recommendation: shadow mode only.** At the measured cost of a refusal, about $0.17, the study found no gain from letting
 the term route ([report](../report/report.en.md)).
@@ -53,8 +54,9 @@ Real request handlers, scripted decision answers and deterministic mock backends
 | `main` + #9261 + this option | 2,952 | 2,946 | 3 | 3 |
 <!-- end -->
 
-Two tests fail on unmodified `main` on this machine as well, for reasons outside this work: one needs a TLS root the machine
-does not trust, one compares gzip bytes that Go 1.27 writes differently.
+Two tests fail on unmodified `main` on this machine as well, for reasons outside this work:
+`TestFallbackHTTPDispatchTrustsTheBackendCA` needs a TLS root the machine does not trust, and
+`TestRoutingSessionMatchesExtProcAdapter` compares gzip bytes that Go 1.27 writes differently.
 
 ### Together with pull request #9261
 
@@ -89,7 +91,9 @@ One instruction on a five-step ladder, median of 15 runs on a laptop with other 
 
 ## Limits
 
-- One machine, mock backends, no Envoy, no production traffic.
+- One machine, mock backends, no Envoy, no production traffic. This validates shadow mode in the Router's code. It is not a
+  production deployment, and it does not show that `apply` is safe for users.
+- Tested at one upstream commit, named above. `main` has moved since.
 - The built-in growth curve comes from one public dataset of coding sessions. Other work needs its own `growth` points.
 - The option does not know about #10110's optional `handoff`, which can move a loop to a cheaper model midway.
 - The token estimate may be off by the proxy tokenizer's margin. Within that margin the backend decides on a refusal, not

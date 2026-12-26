@@ -16,3 +16,5 @@ Before a change is done:
 ```
 scripts/verify.sh
 ```
+
+`README.md` is filled from `report/src/readme.template.md`. Edit the template.
