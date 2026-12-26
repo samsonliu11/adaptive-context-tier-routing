@@ -1,0 +1,241 @@
+data,pool,K,variant,J_vs_A,low,high
+test,R-anthropic-tok30,0.17,M,9.07462e-05,0,0.000285134
+test,R-anthropic-tok30,0.17,40 requests after the loop,9.07462e-05,0,0.000285134
+test,R-anthropic-tok30,0.17,80 requests after the loop,9.07462e-05,0,0.000285134
+test,R-anthropic-tok30,0.17,160 requests after the loop,9.07462e-05,0,0.000285134
+test,R-anthropic-tok30,0.17,320 requests after the loop,0.000110712,0,0.000306357
+test,R-anthropic-tok30,0.5,M,0.000497703,0,0.00179868
+test,R-anthropic-tok30,0.5,40 requests after the loop,8.66218e-05,0,0.000272894
+test,R-anthropic-tok30,0.5,80 requests after the loop,8.66218e-05,0,0.000272894
+test,R-anthropic-tok30,0.5,160 requests after the loop,8.66218e-05,0,0.000272894
+test,R-anthropic-tok30,0.5,320 requests after the loop,0.00010568,0,0.000292151
+test,R-anthropic-tok30,2,M,0.136167,0.0299217,0.248488
+test,R-anthropic-tok30,2,40 requests after the loop,0.0549466,0.00654504,0.111516
+test,R-anthropic-tok30,2,80 requests after the loop,7.17904e-05,0,0.000224665
+test,R-anthropic-tok30,2,160 requests after the loop,7.17904e-05,0,0.000224665
+test,R-anthropic-tok30,2,320 requests after the loop,7.17904e-05,0,0.000224665
+test,R-anthropic-tok30,10,M,-0.222962,-0.31518,-0.157879
+test,R-anthropic-tok30,10,40 requests after the loop,-0.216285,-0.313578,-0.152731
+test,R-anthropic-tok30,10,80 requests after the loop,-0.215875,-0.314788,-0.152882
+test,R-anthropic-tok30,10,160 requests after the loop,-0.201105,-0.305108,-0.133784
+test,R-anthropic-tok30,10,320 requests after the loop,-0.118764,-0.161027,-0.0849248
+test,R-openai-maxin,0.17,M,0,0,0
+test,R-openai-maxin,0.17,40 requests after the loop,0,0,0
+test,R-openai-maxin,0.17,80 requests after the loop,0,0,0
+test,R-openai-maxin,0.17,160 requests after the loop,0,0,0
+test,R-openai-maxin,0.17,320 requests after the loop,0,0,0
+test,R-openai-maxin,0.5,M,0,0,0
+test,R-openai-maxin,0.5,40 requests after the loop,0,0,0
+test,R-openai-maxin,0.5,80 requests after the loop,0,0,0
+test,R-openai-maxin,0.5,160 requests after the loop,0,0,0
+test,R-openai-maxin,0.5,320 requests after the loop,0,0,0
+test,R-openai-maxin,2,M,0.0577527,0,0.220494
+test,R-openai-maxin,2,40 requests after the loop,0,0,0
+test,R-openai-maxin,2,80 requests after the loop,0,0,0
+test,R-openai-maxin,2,160 requests after the loop,0,0,0
+test,R-openai-maxin,2,320 requests after the loop,0,0,0
+test,R-openai-maxin,10,M,0.306471,0.0393542,0.663105
+test,R-openai-maxin,10,40 requests after the loop,0.10743,-0.0111779,0.329067
+test,R-openai-maxin,10,80 requests after the loop,0,0,0
+test,R-openai-maxin,10,160 requests after the loop,0,0,0
+test,R-openai-maxin,10,320 requests after the loop,0,0,0
+test,S-mono,0.17,M,0.0276958,0.0124798,0.0781785
+test,S-mono,0.17,40 requests after the loop,0.00898019,0.00495101,0.0147655
+test,S-mono,0.17,80 requests after the loop,0.00311166,0.0015767,0.00736161
+test,S-mono,0.17,160 requests after the loop,0.00161315,0.000679485,0.00329268
+test,S-mono,0.17,320 requests after the loop,0.000834845,0.000177384,0.00155895
+test,S-mono,0.5,M,0.0487502,0.0148458,0.10395
+test,S-mono,0.5,40 requests after the loop,0.0162559,0.00569885,0.0507562
+test,S-mono,0.5,80 requests after the loop,0.0144094,0.0042049,0.0482037
+test,S-mono,0.5,160 requests after the loop,0.001795,0.00096794,0.00336383
+test,S-mono,0.5,320 requests after the loop,0.000691662,0.000134337,0.00133777
+test,S-mono,2,M,-0.244613,-0.371307,-0.146788
+test,S-mono,2,40 requests after the loop,-0.303037,-0.407748,-0.243158
+test,S-mono,2,80 requests after the loop,-0.300041,-0.406125,-0.237161
+test,S-mono,2,160 requests after the loop,-0.1352,-0.186763,-0.0904605
+test,S-mono,2,320 requests after the loop,0.000772851,-0.00061429,0.00209985
+test,S-mono,10,M,-0.667407,-0.761931,-0.59525
+test,S-mono,10,40 requests after the loop,-0.671139,-0.76553,-0.597085
+test,S-mono,10,80 requests after the loop,-0.670221,-0.76369,-0.599579
+test,S-mono,10,160 requests after the loop,-0.67239,-0.7565,-0.600672
+test,S-mono,10,320 requests after the loop,-0.667724,-0.754623,-0.586866
+test-early,R-anthropic-tok30,0.17,M,1.66899e-05,0,6.8124e-05
+test-early,R-anthropic-tok30,0.17,40 requests after the loop,1.66899e-05,0,6.8124e-05
+test-early,R-anthropic-tok30,0.17,80 requests after the loop,1.66899e-05,0,6.8124e-05
+test-early,R-anthropic-tok30,0.17,160 requests after the loop,1.66899e-05,0,6.8124e-05
+test-early,R-anthropic-tok30,0.17,320 requests after the loop,1.66899e-05,0,6.8124e-05
+test-early,R-anthropic-tok30,0.5,M,1.59468e-05,0,6.58044e-05
+test-early,R-anthropic-tok30,0.5,40 requests after the loop,1.59468e-05,0,6.58044e-05
+test-early,R-anthropic-tok30,0.5,80 requests after the loop,1.59468e-05,0,6.58044e-05
+test-early,R-anthropic-tok30,0.5,160 requests after the loop,1.59468e-05,0,6.58044e-05
+test-early,R-anthropic-tok30,0.5,320 requests after the loop,1.59468e-05,0,6.58044e-05
+test-early,R-anthropic-tok30,2,M,0.00515651,-0.00705863,0.0157006
+test-early,R-anthropic-tok30,2,40 requests after the loop,0.00115982,-0.00404767,0.0114427
+test-early,R-anthropic-tok30,2,80 requests after the loop,1.32627e-05,0,5.66726e-05
+test-early,R-anthropic-tok30,2,160 requests after the loop,1.32627e-05,0,5.66726e-05
+test-early,R-anthropic-tok30,2,320 requests after the loop,1.32627e-05,0,5.66726e-05
+test-early,R-anthropic-tok30,10,M,-0.179444,-0.276478,-0.0949666
+test-early,R-anthropic-tok30,10,40 requests after the loop,-0.178369,-0.273584,-0.0981042
+test-early,R-anthropic-tok30,10,80 requests after the loop,-0.174152,-0.278563,-0.0857632
+test-early,R-anthropic-tok30,10,160 requests after the loop,-0.178833,-0.284097,-0.093221
+test-early,R-anthropic-tok30,10,320 requests after the loop,-0.0956471,-0.16533,-0.0431658
+test-early,R-openai-maxin,0.17,M,0,0,0
+test-early,R-openai-maxin,0.17,40 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.17,80 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.17,160 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.17,320 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.5,M,0,0,0
+test-early,R-openai-maxin,0.5,40 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.5,80 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.5,160 requests after the loop,0,0,0
+test-early,R-openai-maxin,0.5,320 requests after the loop,0,0,0
+test-early,R-openai-maxin,2,M,0,0,0
+test-early,R-openai-maxin,2,40 requests after the loop,0,0,0
+test-early,R-openai-maxin,2,80 requests after the loop,0,0,0
+test-early,R-openai-maxin,2,160 requests after the loop,0,0,0
+test-early,R-openai-maxin,2,320 requests after the loop,0,0,0
+test-early,R-openai-maxin,10,M,0.00457569,0,0.0102552
+test-early,R-openai-maxin,10,40 requests after the loop,0,0,0
+test-early,R-openai-maxin,10,80 requests after the loop,0,0,0
+test-early,R-openai-maxin,10,160 requests after the loop,0,0,0
+test-early,R-openai-maxin,10,320 requests after the loop,0,0,0
+test-early,S-mono,0.17,M,0.0202187,0.00892954,0.0320978
+test-early,S-mono,0.17,40 requests after the loop,0.0116782,0.0032894,0.0175086
+test-early,S-mono,0.17,80 requests after the loop,0.00840872,0.00258568,0.013344
+test-early,S-mono,0.17,160 requests after the loop,0.00677004,0.00126043,0.0118629
+test-early,S-mono,0.17,320 requests after the loop,0.00289573,0.00125125,0.00434502
+test-early,S-mono,0.5,M,-0.0189463,-0.0348645,-0.00711165
+test-early,S-mono,0.5,40 requests after the loop,0.00312682,0.000285002,0.00884814
+test-early,S-mono,0.5,80 requests after the loop,0.00296187,-1.31084e-05,0.00784918
+test-early,S-mono,0.5,160 requests after the loop,0.00158447,-0.000420485,0.00527925
+test-early,S-mono,0.5,320 requests after the loop,0.000623808,-0.000813516,0.00270944
+test-early,S-mono,2,M,-0.531109,-0.574396,-0.451814
+test-early,S-mono,2,40 requests after the loop,-0.531109,-0.574396,-0.451814
+test-early,S-mono,2,80 requests after the loop,-0.528863,-0.571833,-0.449399
+test-early,S-mono,2,160 requests after the loop,-0.236812,-0.279544,-0.17327
+test-early,S-mono,2,320 requests after the loop,-0.00614857,-0.0127499,0.00192746
+test-early,S-mono,10,M,-0.846242,-0.855222,-0.825758
+test-early,S-mono,10,40 requests after the loop,-0.848564,-0.856827,-0.829442
+test-early,S-mono,10,80 requests after the loop,-0.849788,-0.857752,-0.830742
+test-early,S-mono,10,160 requests after the loop,-0.85015,-0.858067,-0.831297
+test-early,S-mono,10,320 requests after the loop,-0.85015,-0.858067,-0.831297
+test-later,R-anthropic-tok30,0.17,M,0.00160594,0,0.00297211
+test-later,R-anthropic-tok30,0.17,40 requests after the loop,0.000615051,0,0.00182413
+test-later,R-anthropic-tok30,0.17,80 requests after the loop,0.000615051,0,0.00182413
+test-later,R-anthropic-tok30,0.17,160 requests after the loop,0.000615051,0,0.00182413
+test-later,R-anthropic-tok30,0.17,320 requests after the loop,0.000615051,0,0.00182413
+test-later,R-anthropic-tok30,0.5,M,0.00104396,0,0.00202475
+test-later,R-anthropic-tok30,0.5,40 requests after the loop,0.000581869,0,0.00172282
+test-later,R-anthropic-tok30,0.5,80 requests after the loop,0.000581869,0,0.00172282
+test-later,R-anthropic-tok30,0.5,160 requests after the loop,0.000581869,0,0.00172282
+test-later,R-anthropic-tok30,0.5,320 requests after the loop,0.000581869,0,0.00172282
+test-later,R-anthropic-tok30,2,M,0.00714446,-0.0104453,0.0350087
+test-later,R-anthropic-tok30,2,40 requests after the loop,0.000204604,-0.0102123,0.020054
+test-later,R-anthropic-tok30,2,80 requests after the loop,-0.000896753,-0.00317262,0.00131744
+test-later,R-anthropic-tok30,2,160 requests after the loop,0.000467278,0,0.00136114
+test-later,R-anthropic-tok30,2,320 requests after the loop,0.000467278,0,0.00136114
+test-later,R-anthropic-tok30,10,M,-0.322681,-0.38992,-0.242405
+test-later,R-anthropic-tok30,10,40 requests after the loop,-0.325837,-0.393733,-0.246738
+test-later,R-anthropic-tok30,10,80 requests after the loop,-0.327894,-0.392337,-0.253247
+test-later,R-anthropic-tok30,10,160 requests after the loop,-0.305188,-0.35709,-0.24653
+test-later,R-anthropic-tok30,10,320 requests after the loop,-0.163321,-0.195227,-0.12836
+test-later,R-openai-maxin,0.17,M,0,0,0
+test-later,R-openai-maxin,0.17,40 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.17,80 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.17,160 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.17,320 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.5,M,0,0,0
+test-later,R-openai-maxin,0.5,40 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.5,80 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.5,160 requests after the loop,0,0,0
+test-later,R-openai-maxin,0.5,320 requests after the loop,0,0,0
+test-later,R-openai-maxin,2,M,0,0,0
+test-later,R-openai-maxin,2,40 requests after the loop,0,0,0
+test-later,R-openai-maxin,2,80 requests after the loop,0,0,0
+test-later,R-openai-maxin,2,160 requests after the loop,0,0,0
+test-later,R-openai-maxin,2,320 requests after the loop,0,0,0
+test-later,R-openai-maxin,10,M,0.0414589,-0.0400441,0.202239
+test-later,R-openai-maxin,10,40 requests after the loop,0.0339083,-0.00466829,0.137008
+test-later,R-openai-maxin,10,80 requests after the loop,0,0,0
+test-later,R-openai-maxin,10,160 requests after the loop,0,0,0
+test-later,R-openai-maxin,10,320 requests after the loop,0,0,0
+test-later,S-mono,0.17,M,0.0464148,0.016673,0.0832126
+test-later,S-mono,0.17,40 requests after the loop,0.0221423,0.0090977,0.0354796
+test-later,S-mono,0.17,80 requests after the loop,0.0101349,0.00464131,0.0213677
+test-later,S-mono,0.17,160 requests after the loop,0.00802525,0.00256034,0.0197354
+test-later,S-mono,0.17,320 requests after the loop,0.00602453,0.00151359,0.0166888
+test-later,S-mono,0.5,M,0.00275662,-0.0187379,0.0277968
+test-later,S-mono,0.5,40 requests after the loop,-0.00203723,-0.0109223,0.00679078
+test-later,S-mono,0.5,80 requests after the loop,0.000546227,-0.00439589,0.00570565
+test-later,S-mono,0.5,160 requests after the loop,0.000960522,-0.00104163,0.00524263
+test-later,S-mono,0.5,320 requests after the loop,-0.000238316,-0.0014659,0.00264781
+test-later,S-mono,2,M,-0.436232,-0.473169,-0.351651
+test-later,S-mono,2,40 requests after the loop,-0.441069,-0.475016,-0.363233
+test-later,S-mono,2,80 requests after the loop,-0.435066,-0.467222,-0.360547
+test-later,S-mono,2,160 requests after the loop,-0.233055,-0.275418,-0.190901
+test-later,S-mono,2,320 requests after the loop,-0.0163645,-0.0314588,-0.00317227
+test-later,S-mono,10,M,-0.791923,-0.826359,-0.748021
+test-later,S-mono,10,40 requests after the loop,-0.790786,-0.827867,-0.74295
+test-later,S-mono,10,80 requests after the loop,-0.78622,-0.827552,-0.733491
+test-later,S-mono,10,160 requests after the loop,-0.780009,-0.824158,-0.724888
+test-later,S-mono,10,320 requests after the loop,-0.777788,-0.822478,-0.721828
+pi,R-anthropic-tok30,0.17,M,0.00530838,0,0.0122793
+pi,R-anthropic-tok30,0.17,40 requests after the loop,0.00466573,0,0.00922946
+pi,R-anthropic-tok30,0.17,80 requests after the loop,0.00437968,0,0.0079031
+pi,R-anthropic-tok30,0.17,160 requests after the loop,0.00389277,0,0.00783378
+pi,R-anthropic-tok30,0.17,320 requests after the loop,0.00385605,0,0.00782189
+pi,R-anthropic-tok30,0.5,M,0.00398069,0,0.00841327
+pi,R-anthropic-tok30,0.5,40 requests after the loop,0.00357465,0,0.00653781
+pi,R-anthropic-tok30,0.5,80 requests after the loop,0.00350061,0,0.00620436
+pi,R-anthropic-tok30,0.5,160 requests after the loop,0.0030473,0,0.00614885
+pi,R-anthropic-tok30,0.5,320 requests after the loop,0.00301312,0,0.00614791
+pi,R-anthropic-tok30,2,M,-0.0102742,-0.0421061,-0.000971865
+pi,R-anthropic-tok30,2,40 requests after the loop,-0.0127312,-0.042313,-0.00289364
+pi,R-anthropic-tok30,2,80 requests after the loop,-0.000295995,-0.00280228,0.000528534
+pi,R-anthropic-tok30,2,160 requests after the loop,0.000668996,0,0.00140961
+pi,R-anthropic-tok30,2,320 requests after the loop,0.000323943,-3.42284e-05,0.00140742
+pi,R-anthropic-tok30,10,M,-0.351429,-0.395289,-0.149802
+pi,R-anthropic-tok30,10,40 requests after the loop,-0.336878,-0.377366,-0.12924
+pi,R-anthropic-tok30,10,80 requests after the loop,-0.326949,-0.365903,-0.132073
+pi,R-anthropic-tok30,10,160 requests after the loop,-0.305828,-0.350794,-0.117733
+pi,R-anthropic-tok30,10,320 requests after the loop,-0.129997,-0.190277,-0.0565474
+pi,R-openai-maxin,0.17,M,0,0,0
+pi,R-openai-maxin,0.17,40 requests after the loop,0,0,0
+pi,R-openai-maxin,0.17,80 requests after the loop,0,0,0
+pi,R-openai-maxin,0.17,160 requests after the loop,0,0,0
+pi,R-openai-maxin,0.17,320 requests after the loop,0,0,0
+pi,R-openai-maxin,0.5,M,0,0,0
+pi,R-openai-maxin,0.5,40 requests after the loop,0,0,0
+pi,R-openai-maxin,0.5,80 requests after the loop,0,0,0
+pi,R-openai-maxin,0.5,160 requests after the loop,0,0,0
+pi,R-openai-maxin,0.5,320 requests after the loop,0,0,0
+pi,R-openai-maxin,2,M,0,0,0
+pi,R-openai-maxin,2,40 requests after the loop,0,0,0
+pi,R-openai-maxin,2,80 requests after the loop,0,0,0
+pi,R-openai-maxin,2,160 requests after the loop,0,0,0
+pi,R-openai-maxin,2,320 requests after the loop,0,0,0
+pi,R-openai-maxin,10,M,0.0151896,0,0.0198591
+pi,R-openai-maxin,10,40 requests after the loop,0,0,0
+pi,R-openai-maxin,10,80 requests after the loop,0,0,0
+pi,R-openai-maxin,10,160 requests after the loop,0,0,0
+pi,R-openai-maxin,10,320 requests after the loop,0,0,0
+pi,S-mono,0.17,M,0.0891856,0.0176632,0.120571
+pi,S-mono,0.17,40 requests after the loop,0.0363523,0.0103752,0.0470614
+pi,S-mono,0.17,80 requests after the loop,0.0273215,0.00560735,0.0341522
+pi,S-mono,0.17,160 requests after the loop,0.0219463,0.00559784,0.0310752
+pi,S-mono,0.17,320 requests after the loop,0.0146755,0.00287506,0.0175858
+pi,S-mono,0.5,M,-0.00503813,-0.0434279,0.0130134
+pi,S-mono,0.5,40 requests after the loop,0.00758501,-0.0143615,0.020256
+pi,S-mono,0.5,80 requests after the loop,0.00457198,-0.00687284,0.0105026
+pi,S-mono,0.5,160 requests after the loop,0.00564257,-0.00567659,0.020009
+pi,S-mono,0.5,320 requests after the loop,0.00354089,-0.00501816,0.00946326
+pi,S-mono,2,M,-0.519216,-0.615428,-0.464541
+pi,S-mono,2,40 requests after the loop,-0.514696,-0.617991,-0.439073
+pi,S-mono,2,80 requests after the loop,-0.496209,-0.616313,-0.353637
+pi,S-mono,2,160 requests after the loop,-0.26125,-0.28762,-0.165796
+pi,S-mono,2,320 requests after the loop,-0.0223061,-0.0265542,-0.00765709
+pi,S-mono,10,M,-0.828305,-0.858522,-0.813745
+pi,S-mono,10,40 requests after the loop,-0.828927,-0.859127,-0.81459
+pi,S-mono,10,80 requests after the loop,-0.825448,-0.859011,-0.81141
+pi,S-mono,10,160 requests after the loop,-0.812175,-0.8554,-0.79548
+pi,S-mono,10,320 requests after the loop,-0.810657,-0.8554,-0.792946

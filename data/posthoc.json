@@ -1,0 +1,50 @@
+[
+ {
+  "Policy": "A-stateless",
+  "Label": "A-stateless"
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "M",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "40 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 40
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "80 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 80
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "160 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 160
+ },
+ {
+  "Policy": "M-hybrid",
+  "Label": "320 requests after the loop",
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 320
+ }
+]

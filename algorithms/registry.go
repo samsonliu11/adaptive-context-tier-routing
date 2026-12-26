@@ -33,6 +33,7 @@ func Specs(tuned map[string]Params) []Spec {
 		{"K-confident", Params{Loss: .5, Forecast: "session", Weight: 32, Z: 1}, util},
 		{"L-selective", Params{Loss: .5, Forecast: "rich", Gate: true}, util},
 		{"M-hybrid", Params{Loss: .5, Forecast: "rich", Whole: true, Gate: true, After: 10}, util},
+		{"O-netloss", Params{Loss: .5, Forecast: "curve", Net: true, After: 70}, util},
 		{"J*-foresight", Params{Loss: .5, Forecast: "truth"}, util},
 		{"M*-foresight", Params{Loss: .5, Forecast: "truth", Whole: true, After: 10}, util},
 		{"x-payback", Params{}, func(e *Env, _ Params, _ uint64) Policy { return &payback{Env: e} }},

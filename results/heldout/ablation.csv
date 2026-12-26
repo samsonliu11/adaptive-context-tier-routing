@@ -1,0 +1,157 @@
+pool,K,variant,J_vs_M,low,high,forecasts_per_decision
+R-anthropic-tok30,0.17,M,0,0,0,0.888293
+R-anthropic-tok30,0.17,gate off,0,0,0,1
+R-anthropic-tok30,0.17,"interval, z=1",0,0,0,0.888293
+R-anthropic-tok30,0.17,10 requests after the loop,0,0,0,0.888293
+R-anthropic-tok30,0.17,40 requests after the loop,0,0,0,0.888293
+R-anthropic-tok30,0.17,margin 0,1.9964e-05,0,4.83754e-05,0.888293
+R-anthropic-tok30,0.17,margin $0.10,0.00118388,0,0.00417343,0.887592
+R-anthropic-tok30,0.17,"added term, logistic",0,0,0,0.234947
+R-anthropic-tok30,0.17,"added term, session share",0,0,0,1.88829
+R-anthropic-tok30,0.17,"added term, curve",0,0,0,1.88829
+R-anthropic-tok30,0.17,no overflow term,0,0,0,0
+R-anthropic-tok30,0.17,forecast from the curve only,1.9964e-05,0,4.83754e-05,1
+R-anthropic-tok30,0.17,forecast without the session's past,1.9964e-05,0,4.83754e-05,1
+R-anthropic-tok30,0.5,M,0,0,0,0.887995
+R-anthropic-tok30,0.5,gate off,0,0,0,1
+R-anthropic-tok30,0.5,"interval, z=1",-0.000410877,-0.00168766,0,0.888293
+R-anthropic-tok30,0.5,10 requests after the loop,-0.000410877,-0.00168766,0,0.888293
+R-anthropic-tok30,0.5,40 requests after the loop,-0.000410877,-0.00168766,0,0.888293
+R-anthropic-tok30,0.5,margin 0,1.90488e-05,0,4.64962e-05,0.887995
+R-anthropic-tok30,0.5,margin $0.10,0.000600125,-0.00121555,0.00306465,0.887592
+R-anthropic-tok30,0.5,"added term, logistic",-0.000410877,-0.00168766,0,1.15784
+R-anthropic-tok30,0.5,"added term, session share",-0.000410877,-0.00168766,0,1.88829
+R-anthropic-tok30,0.5,"added term, curve",-0.000410877,-0.00168766,0,1.88829
+R-anthropic-tok30,0.5,no overflow term,-0.000410877,-0.00168766,0,0
+R-anthropic-tok30,0.5,forecast from the curve only,-0.000391828,-0.00167686,4.24339e-05,1
+R-anthropic-tok30,0.5,forecast without the session's past,1.90488e-05,0,4.64962e-05,1
+R-anthropic-tok30,2,M,0,0,0,0.750348
+R-anthropic-tok30,2,gate off,0,0,0,1
+R-anthropic-tok30,2,"interval, z=1",-0.0144733,-0.0233375,-0.00349756,0.765751
+R-anthropic-tok30,2,10 requests after the loop,-0.0147304,-0.0239957,-0.00349756,0.765686
+R-anthropic-tok30,2,40 requests after the loop,-0.0714861,-0.132875,-0.0127554,0.843097
+R-anthropic-tok30,2,margin 0,0.000479378,-0.000463411,0.00219787,0.749093
+R-anthropic-tok30,2,margin $0.10,-0.00978023,-0.0161643,-0.00231526,0.763407
+R-anthropic-tok30,2,"added term, logistic",0.000716367,-0.0151028,0.0167795,1.30952
+R-anthropic-tok30,2,"added term, session share",0.00993744,-0.000358767,0.0174284,1.73675
+R-anthropic-tok30,2,"added term, curve",0.00922885,0.000424528,0.0196034,1.74133
+R-anthropic-tok30,2,no overflow term,-0.119784,-0.198997,-0.0289665,0
+R-anthropic-tok30,2,forecast from the curve only,-0.00700477,-0.0181058,0.00265583,1
+R-anthropic-tok30,2,forecast without the session's past,-0.012959,-0.029733,-0.00226651,1
+R-anthropic-tok30,10,M,0,0,0,0.65285
+R-anthropic-tok30,10,gate off,0,0,0,1
+R-anthropic-tok30,10,"interval, z=1",0.00530786,-0.00766054,0.0173935,0.658353
+R-anthropic-tok30,10,10 requests after the loop,-0.000255345,-0.000593562,-6.72102e-05,0.65285
+R-anthropic-tok30,10,40 requests after the loop,0.00859225,-0.00261202,0.0195954,0.658933
+R-anthropic-tok30,10,margin 0,0.000605029,-3.42499e-05,0.00124086,0.65285
+R-anthropic-tok30,10,margin $0.10,0.00785014,-0.00636479,0.0196574,0.658353
+R-anthropic-tok30,10,"added term, logistic",-0.0249503,-0.112396,0.0554166,0.619401
+R-anthropic-tok30,10,"added term, session share",-0.0110796,-0.0301674,0.00696338,1.64407
+R-anthropic-tok30,10,"added term, curve",0.000139457,-0.0132468,0.0089859,1.64504
+R-anthropic-tok30,10,no overflow term,0.286986,0.187506,0.460348,0
+R-anthropic-tok30,10,forecast from the curve only,0.0174526,-0.0222441,0.0548533,1
+R-anthropic-tok30,10,forecast without the session's past,0.012829,-0.0278921,0.0522658,1
+R-openai-maxin,0.17,M,0,0,0,0.918673
+R-openai-maxin,0.17,gate off,0,0,0,1
+R-openai-maxin,0.17,"interval, z=1",0,0,0,0.918673
+R-openai-maxin,0.17,10 requests after the loop,0,0,0,0.918673
+R-openai-maxin,0.17,40 requests after the loop,0,0,0,0.918673
+R-openai-maxin,0.17,margin 0,0,0,0,0.918673
+R-openai-maxin,0.17,margin $0.10,0,0,0,0.918673
+R-openai-maxin,0.17,"added term, logistic",0,0,0,0.235905
+R-openai-maxin,0.17,"added term, session share",0,0,0,1.91867
+R-openai-maxin,0.17,"added term, curve",0,0,0,1.91867
+R-openai-maxin,0.17,no overflow term,0,0,0,0
+R-openai-maxin,0.17,forecast from the curve only,0,0,0,1
+R-openai-maxin,0.17,forecast without the session's past,0,0,0,1
+R-openai-maxin,0.5,M,0,0,0,0.918673
+R-openai-maxin,0.5,gate off,0,0,0,1
+R-openai-maxin,0.5,"interval, z=1",0,0,0,0.918673
+R-openai-maxin,0.5,10 requests after the loop,0,0,0,0.918673
+R-openai-maxin,0.5,40 requests after the loop,0,0,0,0.918673
+R-openai-maxin,0.5,margin 0,0,0,0,0.918673
+R-openai-maxin,0.5,margin $0.10,0,0,0,0.918673
+R-openai-maxin,0.5,"added term, logistic",0,0,0,0.862293
+R-openai-maxin,0.5,"added term, session share",0,0,0,1.91867
+R-openai-maxin,0.5,"added term, curve",0,0,0,1.91867
+R-openai-maxin,0.5,no overflow term,0,0,0,0
+R-openai-maxin,0.5,forecast from the curve only,0,0,0,1
+R-openai-maxin,0.5,forecast without the session's past,0,0,0,1
+R-openai-maxin,2,M,0,0,0,0.905243
+R-openai-maxin,2,gate off,0,0,0,1
+R-openai-maxin,2,"interval, z=1",0,0,0,0.905243
+R-openai-maxin,2,10 requests after the loop,-0.0545994,-0.18066,0,0.918673
+R-openai-maxin,2,40 requests after the loop,-0.0545994,-0.18066,0,0.918673
+R-openai-maxin,2,margin 0,0,0,0,0.905243
+R-openai-maxin,2,margin $0.10,0,0,0,0.905243
+R-openai-maxin,2,"added term, logistic",0.0552705,0.00089936,0.18607,1.5791
+R-openai-maxin,2,"added term, session share",0.0587264,0.000862719,0.183421,1.8824
+R-openai-maxin,2,"added term, curve",0.0581279,0.000862719,0.183517,1.88258
+R-openai-maxin,2,no overflow term,-0.0545994,-0.18066,0,0
+R-openai-maxin,2,forecast from the curve only,-0.0545994,-0.18066,0,1
+R-openai-maxin,2,forecast without the session's past,0,0,0,1
+R-openai-maxin,10,M,0,0,0,0.791005
+R-openai-maxin,10,gate off,0,0,0,1
+R-openai-maxin,10,"interval, z=1",-0.0336653,-0.0574178,-0.0014719,0.800118
+R-openai-maxin,10,10 requests after the loop,-0.0262129,-0.0576761,0.0133106,0.800473
+R-openai-maxin,10,40 requests after the loop,-0.15235,-0.244995,-0.0178042,0.864079
+R-openai-maxin,10,margin 0,0.000390921,0,0.000702672,0.791005
+R-openai-maxin,10,margin $0.10,-0.0293797,-0.0554024,-0.000586364,0.797391
+R-openai-maxin,10,"added term, logistic",-0.0222197,-0.0539157,0.00484603,1.39124
+R-openai-maxin,10,"added term, session share",-0.0154646,-0.055427,0.0281643,1.78747
+R-openai-maxin,10,"added term, curve",-0.0159302,-0.0797395,0.0471384,1.78866
+R-openai-maxin,10,no overflow term,-0.234579,-0.398715,-0.0378641,0
+R-openai-maxin,10,forecast from the curve only,-0.0461706,-0.0655533,-0.0155088,1
+R-openai-maxin,10,forecast without the session's past,-0.0531695,-0.0956491,-0.00753597,1
+S-mono,0.17,M,0,0,0,0.925476
+S-mono,0.17,gate off,0,0,0,1
+S-mono,0.17,"interval, z=1",0.000573323,0.000147924,0.00129963,0.925425
+S-mono,0.17,10 requests after the loop,-0.00228955,-0.00519554,-7.02615e-05,0.925643
+S-mono,0.17,40 requests after the loop,-0.0182112,-0.0623118,-0.00487528,0.929074
+S-mono,0.17,margin 0,-0.0162486,-0.0606085,-0.00171935,0.928867
+S-mono,0.17,margin $0.10,0.00453684,0.00210672,0.00918382,0.925206
+S-mono,0.17,"added term, logistic",-0.00483813,-0.0144658,-0.000453856,0.994607
+S-mono,0.17,"added term, session share",-0.00448525,-0.0138649,-0.000350544,2.75407
+S-mono,0.17,"added term, curve",-0.0043642,-0.0134944,-0.000238485,2.75402
+S-mono,0.17,no overflow term,-0.00549445,-0.0153417,-0.00116678,0
+S-mono,0.17,forecast from the curve only,-0.0122466,-0.0541212,-0.000529799,1
+S-mono,0.17,forecast without the session's past,0.000642194,5.42305e-05,0.0018815,1
+S-mono,0.5,M,0,0,0,0.919258
+S-mono,0.5,gate off,0,0,0,1
+S-mono,0.5,"interval, z=1",-0.00196625,-0.00472288,-0.000526286,0.920222
+S-mono,0.5,10 requests after the loop,-0.00174877,-0.0100658,0.00344678,0.916497
+S-mono,0.5,40 requests after the loop,-0.0309839,-0.0638156,-0.00272772,0.925559
+S-mono,0.5,margin 0,0.00504227,-0.00577311,0.0238084,0.915881
+S-mono,0.5,margin $0.10,-0.00561977,-0.0156171,0.00328481,0.918031
+S-mono,0.5,"added term, logistic",0.0391554,-0.0355072,0.167669,1.51487
+S-mono,0.5,"added term, session share",-0.00286912,-0.0156889,0.00728877,2.59128
+S-mono,0.5,"added term, curve",-0.00384408,-0.0142253,0.00369354,2.59806
+S-mono,0.5,no overflow term,-0.0333987,-0.0698715,-0.00331493,0
+S-mono,0.5,forecast from the curve only,0.00261183,-0.00207591,0.00602629,1
+S-mono,0.5,forecast without the session's past,-0.00178417,-0.00569949,0.00108929,1
+S-mono,2,M,0,0,0,0.863852
+S-mono,2,gate off,0,0,0,1
+S-mono,2,"interval, z=1",-0.00332985,-0.011127,0,0.865757
+S-mono,2,10 requests after the loop,-0.0250763,-0.0570091,-0.00130065,0.876411
+S-mono,2,40 requests after the loop,-0.0773429,-0.16019,-0.00815117,0.905019
+S-mono,2,margin 0,3.51225e-05,-0.000446662,0.000468998,0.863852
+S-mono,2,margin $0.10,-0.00332985,-0.011127,0,0.865757
+S-mono,2,"added term, logistic",0.0248353,-0.00826712,0.0615394,1.9505
+S-mono,2,"added term, session share",0.0314438,0.00239399,0.0636089,2.30663
+S-mono,2,"added term, curve",0.0294154,0.00238949,0.0587643,2.31433
+S-mono,2,no overflow term,0.318668,0.172036,0.585048,0
+S-mono,2,forecast from the curve only,0.0606753,0.00413617,0.131442,1
+S-mono,2,forecast without the session's past,0.00550971,0.000199232,0.0103691,1
+S-mono,10,M,0,0,0,0.738099
+S-mono,10,gate off,0,0,0,1
+S-mono,10,"interval, z=1",-0.00530809,-0.0176947,0.00458046,0.748482
+S-mono,10,10 requests after the loop,-0.00555381,-0.0102531,-0.00173279,0.744331
+S-mono,10,40 requests after the loop,-0.0112206,-0.0369146,0.008329,0.753958
+S-mono,10,margin 0,0.000904339,0.00024948,0.00151979,0.738099
+S-mono,10,margin $0.10,-0.00595488,-0.0116492,-0.00193289,0.744331
+S-mono,10,"added term, logistic",-0.0122632,-0.0309708,0.0016797,1.6215
+S-mono,10,"added term, session share",0.0110344,-0.00303542,0.036234,2.15096
+S-mono,10,"added term, curve",0.0275474,-0.00316457,0.0590923,2.15333
+S-mono,10,no overflow term,1.94738,1.39579,3.13656,0
+S-mono,10,forecast from the curve only,0.0271081,-0.00489684,0.0536667,1
+S-mono,10,forecast without the session's past,0.0113426,-0.0152744,0.042294,1

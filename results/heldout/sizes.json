@@ -1,0 +1,32 @@
+{
+ "test": {
+  "clusters": 30,
+  "sessions": 750,
+  "requests": 83911
+ },
+ "test-early": {
+  "clusters": 36,
+  "sessions": 783,
+  "requests": 45917
+ },
+ "test-later": {
+  "clusters": 37,
+  "sessions": 984,
+  "requests": 58663
+ },
+ "pi": {
+  "clusters": 10,
+  "sessions": 809,
+  "requests": 78994
+ },
+ "agentlogs": {
+  "clusters": 4815,
+  "sessions": 9104,
+  "requests": 301382
+ },
+ "synthetic": {
+  "clusters": 42,
+  "sessions": 100800,
+  "requests": 0
+ }
+}

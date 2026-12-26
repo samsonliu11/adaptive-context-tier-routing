@@ -19,7 +19,8 @@ type Params struct {
 	Z        float64 `json:",omitempty"` // a switch must win at both ends of this interval
 	Span     float64 `json:",omitempty"` // loops a switch's saving is counted over
 	Whole    bool    `json:",omitempty"` // price the whole loop, a compaction inside it included
-	After    float64 `json:",omitempty"` // Whole: requests that follow the loop at its final size
+	After    float64 `json:",omitempty"` // Whole, Net: requests that follow the loop at its final size
+	Net      bool    `json:",omitempty"` // take off the loss what a compaction saves on the After requests
 	Gate     bool    `json:",omitempty"` // compute the forecast only where it can change the choice
 	Margin   float64 `json:",omitempty"` // USD a switch must win by; upstream uses 0.02
 }
@@ -30,6 +31,9 @@ type Params struct {
 // the candidate's window: J. Z asks for a switch to hold at both ends of that
 // chance's interval: K. Gate skips the forecast where no value of it can
 // change the choice: L.
+//
+// Net charges only what a refusal costs after its relief: a compacted history
+// is cheaper to send for the rest of the session: O.
 //
 // Whole replaces both the token and the overflow term by the expected cost of
 // the coming loop: M. Loops that overflow are long ones, and a compaction makes
@@ -88,6 +92,21 @@ func (p *Utility) chance(o *Obs, m int) float64 {
 	return p.Risk.Curve(room)
 }
 
+// loss is what the coming loop outgrowing candidate m costs. A compaction
+// leaves a short history that the cheapest model can hold; without it the next
+// requests stay beyond m's window. The relief never turns a loss into a gain.
+func (p *Utility) loss(o *Obs, m int) float64 {
+	if !p.Net {
+		return p.Loss * max(p.Span, 1)
+	}
+	long := p.cheapest(o, float64(p.Models[m].Window-o.Reserve+1), NewPerReq)
+	if long == 0 { // no candidate is wider
+		return p.Loss
+	}
+	small := p.cheapest(o, float64(p.Risk.Client.Static+p.Risk.Client.Summary), NewPerReq)
+	return max(p.Loss-p.After*(long-small), 0)
+}
+
 func (p *Utility) Choose(o *Obs) int {
 	p.Begin(o)
 	mask := o.Feasible & p.Known
@@ -100,7 +119,7 @@ func (p *Utility) Choose(o *Obs) int {
 	if p.Whole {
 		return p.chooseWhole(o, mask)
 	}
-	loss := p.Loss * max(p.Span, 1)
+	var loss [MaxModels]float64
 	risky := p.Lock && p.Loss > 0
 	if risky {
 		p.Asked++
@@ -111,18 +130,19 @@ func (p *Utility) Choose(o *Obs) int {
 			base[m] = p.price(o, m)
 			lo[m], hi[m] = base[m], base[m]
 			if risky {
-				hi[m] += loss
+				loss[m] = p.loss(o, m)
+				hi[m] += loss[m]
 			}
 		}
 	}
-	if risky && !(p.Gate && p.settled(mask, o.Held, &lo, &hi)) {
+	if risky && !(p.Gate && !p.Net && p.settled(mask, o.Held, &lo, &hi)) {
 		for m := range p.Models {
 			if Has(mask, m) {
 				c := p.chance(o, m)
-				lo[m], hi[m] = base[m]+loss*c, base[m]+loss*c
+				lo[m], hi[m] = base[m]+loss[m]*c, base[m]+loss[m]*c
 				if p.Z > 0 {
 					a, b := p.Risk.Interval(&p.Loops, c, p.Z)
-					lo[m], hi[m] = base[m]+loss*a, base[m]+loss*b
+					lo[m], hi[m] = base[m]+loss[m]*a, base[m]+loss[m]*b
 				}
 			}
 		}
