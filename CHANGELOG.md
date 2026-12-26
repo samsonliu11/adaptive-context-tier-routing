@@ -2,6 +2,15 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.4.0 - 2026-12-26
+
+- Held-out evaluation under a plan and hashes frozen first: three test splits, two other datasets, 100,800 synthetic sessions.
+- The forecast beats the plain growth curve on all five held-out sets.
+- The routing gain does not appear at the measured loss of about $0.17 per refusal: M equals the stateless baseline on both main pools. At $2 it is 13.6% worse on the Claude pool; at $10 it is 22.3% better.
+- M shows no significant gain over the one-term policy J.
+- Follow-up policy O-netloss, confirmed on a split nothing had read: it does no harm, but does not beat J.
+- `evidence/changes_after_freeze.md` lists what changed after each freeze.
+
 ## 0.3.0 - 2026-12-26
 
 - Policies A to M, two perfect-foresight bounds and the offline optimum N in one engine; `experiments/tune.py` tunes them by one criterion.
