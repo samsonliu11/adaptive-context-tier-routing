@@ -1,0 +1,8 @@
+--- PASS: TestTheOverflowRiskThroughTheGateway (406.99s)
+    --- PASS: TestTheOverflowRiskThroughTheGateway/sessions/v1/messages/stream=true/anthropic.messages.v1 (406.96s)
+    session_policy_overflow_gateway_test.go:361: 24 sessions in 58.623552095s
+--- PASS: TestConcurrentSessionsKeepTheirOwnOverflowRisk (58.85s)
+--- PASS: TestTheOverflowRiskRoutesOnlyInApplyMode (4.92s)
+PASS
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	520.823s
+exit 0

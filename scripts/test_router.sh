@@ -7,7 +7,7 @@ tree=${1:a} name=$2 out=${3:a} what=${4:-all}
 [ -z "$(git -C $tree status --porcelain)" ] || echo "warning: $tree has uncommitted changes" >&2
 mkdir -p $out; work=$(mktemp -d); trap 'rm -rf $work' EXIT
 cd $tree/src/semantic-router; go test -c -vet=off -o $work/t ./pkg/extproc; cd pkg/extproc
-keep() { grep -E '^ *--- (PASS|FAIL|SKIP)|^panic:|requests: |sessions in ' $work/$1-*.log | sed -E 's/^[^:]*\.log://' ; }
+keep() { grep -E '^ *--- (PASS|FAIL|SKIP)|^panic:|requests: |sessions in ' $work/$1-*.log | sed -E 's/^[^:]*\.log://; s/^ *[a-z_]+_test\.go:[0-9]+: //' ; }
 if [[ $what = (suite|all) ]]; then
   tests=($($work/t -test.list . | grep '^Test'))
   for i in 1 2 3 4; do

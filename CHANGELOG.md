@@ -2,6 +2,12 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.5.0 - 2026-12-26
+
+- Router option `overflow_risk` with a shadow mode, as patches on semantic-router `16d403f32`. It records the chance, its price and the choice it would lead to.
+- In 24 of 24 combinations of adapter, API, streaming and backend format, shadow mode changes no status, header, body, backend call or stored memory.
+- The full `pkg/extproc` suite has the same two failures as unmodified `main` on this machine, and five more tests, which pass.
+
 ## 0.4.0 - 2026-12-26
 
 - Held-out evaluation under a plan and hashes frozen first: three test splits, two other datasets, 100,800 synthetic sessions.
