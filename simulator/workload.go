@@ -122,6 +122,7 @@ var Scenarios = []string{
 	"06-long-tool-loops", "07-compaction", "08-resets", "09-concurrent-users", "10-failures",
 	"11-missing-price", "12-cache-invalidation", "13-bad-estimates", "14-output-budgets", "15-expensive-wide",
 	"16-wide-cheaper", "17-adversarial", "18-out-of-order", "19-memory-loss", "20-non-portable",
+	"21-retrieval", "22-reasoning", "23-bursts", "24-marathon",
 }
 
 // ScenarioPool is the candidate pool a scenario runs on.
@@ -227,6 +228,36 @@ func Generate(name string, seed uint64, k int) Session {
 				g.loop(g.between(1, 4), 500, .8)
 			}
 		}
+	case "21-retrieval":
+		// Each instruction brings its own documents and drops the last ones.
+		for i, n := 0, g.between(8, 25); i < n; i++ {
+			g.shrink(g.static + 700*i + g.between(4_000, 90_000))
+			g.loop(g.turns(2.5), 1200, 1)
+		}
+	case "22-reasoning":
+		// Few tools; the growth is the model's own text.
+		for i, n := 0, g.between(8, 20); i < n; i++ {
+			for j, m := 0, g.turns(4); j < m; j++ {
+				g.call(g.between(50, 600), j > 0)
+				q := &g.s.Reqs[g.last]
+				q.Out = min(int(g.logn(3500, .8)), g.reserve)
+				g.ctx = q.In + q.Out
+			}
+		}
+	case "23-bursts":
+		// Quiet loops, and now and then one that reads a great deal.
+		for i, n := 0, g.between(12, 30); i < n; i++ {
+			if g.r.Float64() < .12 {
+				g.loop(g.between(8, 25), 9_000, .7)
+			} else {
+				g.loop(g.turns(4), 500, 1)
+			}
+			if g.ctx > limit {
+				g.shrink(g.static + g.between(6_000, 20_000))
+			}
+		}
+	case "24-marathon":
+		g.agent(g.between(1, 3), 300, 900, 900_000, nil)
 	default:
 		coding(nil)
 	}
