@@ -203,7 +203,7 @@ func (p *Utility) loop(o *Obs, m int, f Future) float64 {
 		return p.Models[k].Cost(int(size), int(max(size-step, 0)), OutPerReq)
 	}
 	est := float64(o.Est)
-	room := float64(mod.Window - o.Est - o.Reserve)
+	room := float64(max(mod.Window-o.Est-o.Reserve, 0))
 	if f.Growth <= room || !p.Lock {
 		return f.Requests*at(m, est+f.Growth/2) + p.After*p.cheapest(o, est+f.Growth, step)
 	}

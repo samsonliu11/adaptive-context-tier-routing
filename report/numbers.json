@@ -1,0 +1,2999 @@
+{
+ "numbers": {
+  "d.swechat.repositories": {
+   "text": "186",
+   "value": 186,
+   "source": "datasets/manifest.json: sets.swechat.all.repositories"
+  },
+  "d.swechat.sessions": {
+   "text": "5,087",
+   "value": 5087,
+   "source": "datasets/manifest.json: sets.swechat.all.sessions"
+  },
+  "d.swechat.requests": {
+   "text": "377,055",
+   "value": 377055,
+   "source": "datasets/manifest.json: sets.swechat.all.requests"
+  },
+  "d.swechat.instructions": {
+   "text": "35,275",
+   "value": 35275,
+   "source": "datasets/manifest.json: sets.swechat.all.instructions"
+  },
+  "d.swechat.tokens_in": {
+   "text": "47.8",
+   "value": 47784047224,
+   "source": "datasets/manifest.json: sets.swechat.all.tokens_in, billions"
+  },
+  "d.pi.repositories": {
+   "text": "10",
+   "value": 10,
+   "source": "datasets/manifest.json: sets.pi.all.repositories"
+  },
+  "d.pi.sessions": {
+   "text": "809",
+   "value": 809,
+   "source": "datasets/manifest.json: sets.pi.all.sessions"
+  },
+  "d.pi.requests": {
+   "text": "78,994",
+   "value": 78994,
+   "source": "datasets/manifest.json: sets.pi.all.requests"
+  },
+  "d.pi.instructions": {
+   "text": "5,295",
+   "value": 5295,
+   "source": "datasets/manifest.json: sets.pi.all.instructions"
+  },
+  "d.pi.tokens_in": {
+   "text": "7.7",
+   "value": 7719273389,
+   "source": "datasets/manifest.json: sets.pi.all.tokens_in, billions"
+  },
+  "d.agentlogs.repositories": {
+   "text": "4,815",
+   "value": 4815,
+   "source": "datasets/manifest.json: sets.agentlogs.all.repositories"
+  },
+  "d.agentlogs.sessions": {
+   "text": "9,104",
+   "value": 9104,
+   "source": "datasets/manifest.json: sets.agentlogs.all.sessions"
+  },
+  "d.agentlogs.requests": {
+   "text": "301,382",
+   "value": 301382,
+   "source": "datasets/manifest.json: sets.agentlogs.all.requests"
+  },
+  "d.agentlogs.instructions": {
+   "text": "9,104",
+   "value": 9104,
+   "source": "datasets/manifest.json: sets.agentlogs.all.instructions"
+  },
+  "d.agentlogs.tokens_in": {
+   "text": "23.6",
+   "value": 23644777422,
+   "source": "datasets/manifest.json: sets.agentlogs.all.tokens_in, billions"
+  },
+  "d.all.sessions": {
+   "text": "15,000",
+   "value": 15000,
+   "source": "datasets/manifest.json: sets.*.all.sessions"
+  },
+  "d.all.requests": {
+   "text": "757,431",
+   "value": 757431,
+   "source": "datasets/manifest.json: sets.*.all.requests"
+  },
+  "d.all.repositories": {
+   "text": "5,011",
+   "value": 5011,
+   "source": "datasets/manifest.json: sets.*.all.repositories"
+  },
+  "d.all.tokens_in": {
+   "text": "79.1",
+   "value": 79148098035,
+   "source": "datasets/manifest.json: sets.*.all.tokens_in, billions"
+  },
+  "held.sessions": {
+   "text": "12,430",
+   "value": 12430,
+   "source": "results/heldout/sizes.json: sessions of the five recorded sets"
+  },
+  "held.requests": {
+   "text": "568,867",
+   "value": 568867,
+   "source": "results/heldout/sizes.json: requests of the five recorded sets"
+  },
+  "held.synthetic": {
+   "text": "100,800",
+   "value": 100800,
+   "source": "results/heldout/sizes.json: synthetic.sessions"
+  },
+  "test.groups": {
+   "text": "30",
+   "value": 30,
+   "source": "results/heldout/sizes.json: test.clusters"
+  },
+  "test.requests": {
+   "text": "83,911",
+   "value": 83911,
+   "source": "results/heldout/sizes.json: test.requests"
+  },
+  "c.auto.n": {
+   "text": "528",
+   "value": 528,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].gross.n"
+  },
+  "c.auto.summary_call": {
+   "text": "$0.19",
+   "value": 0.19309,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].summary_call.mean"
+  },
+  "c.auto.summary_call.ci": {
+   "text": "[$0.18, $0.22]",
+   "value": [
+    0.18027,
+    0.2242
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].summary_call.low, high"
+  },
+  "c.auto.rebuild": {
+   "text": "$0.23",
+   "value": 0.23263,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].rebuild.mean"
+  },
+  "c.auto.rebuild.ci": {
+   "text": "[$0.19, $0.25]",
+   "value": [
+    0.18943,
+    0.25091
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].rebuild.low, high"
+  },
+  "c.auto.reread": {
+   "text": "$0.035",
+   "value": 0.03538,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].reread.mean"
+  },
+  "c.auto.reread.ci": {
+   "text": "[$0.03, $0.04]",
+   "value": [
+    0.02784,
+    0.03935
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].reread.low, high"
+  },
+  "c.auto.gross": {
+   "text": "$0.46",
+   "value": 0.4611,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].gross.mean"
+  },
+  "c.auto.gross.ci": {
+   "text": "[$0.42, $0.49]",
+   "value": [
+    0.41913,
+    0.49147
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].gross.low, high"
+  },
+  "c.auto.saved_per_request": {
+   "text": "$0.056",
+   "value": 0.05575,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].saved_per_request.mean"
+  },
+  "c.auto.saved_per_request.ci": {
+   "text": "[$0.05, $0.06]",
+   "value": [
+    0.05263,
+    0.06426
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].saved_per_request.low, high"
+  },
+  "c.auto.net": {
+   "text": "−$3.68",
+   "value": -3.68227,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].net.mean"
+  },
+  "c.auto.net.ci": {
+   "text": "[−$5.39, −$2.92]",
+   "value": [
+    -5.38915,
+    -2.92193
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].net.low, high"
+  },
+  "c.auto.before": {
+   "text": "163K",
+   "value": 163261.52652,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].before.mean"
+  },
+  "c.auto.after": {
+   "text": "50K",
+   "value": 49975.45644,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].after.mean"
+  },
+  "c.auto.repaid_after": {
+   "text": "8",
+   "value": 7.95963,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].repaid_after.p50"
+  },
+  "c.auto.requests_after": {
+   "text": "68",
+   "value": 68,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].requests_after.p50"
+  },
+  "c.auto.wait": {
+   "text": "95",
+   "value": 95.16608,
+   "source": "results/compaction_development.json: own[Claude Code, automatic].wait.mean, seconds"
+  },
+  "c.auto.wait.ci": {
+   "text": "[87, 119]",
+   "value": [
+    87.11887,
+    118.87234
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic].wait.low, high"
+  },
+  "c.loop.n": {
+   "text": "305",
+   "value": 305,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].gross.n"
+  },
+  "c.loop.summary_call": {
+   "text": "$0.19",
+   "value": 0.18859,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].summary_call.mean"
+  },
+  "c.loop.summary_call.ci": {
+   "text": "[$0.17, $0.24]",
+   "value": [
+    0.17141,
+    0.23699
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].summary_call.low, high"
+  },
+  "c.loop.rebuild": {
+   "text": "$0.23",
+   "value": 0.22673,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].rebuild.mean"
+  },
+  "c.loop.rebuild.ci": {
+   "text": "[$0.19, $0.25]",
+   "value": [
+    0.19247,
+    0.25292
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].rebuild.low, high"
+  },
+  "c.loop.reread": {
+   "text": "$0.035",
+   "value": 0.03541,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].reread.mean"
+  },
+  "c.loop.reread.ci": {
+   "text": "[$0.03, $0.04]",
+   "value": [
+    0.02954,
+    0.04005
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].reread.low, high"
+  },
+  "c.loop.gross": {
+   "text": "$0.45",
+   "value": 0.45073,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].gross.mean"
+  },
+  "c.loop.gross.ci": {
+   "text": "[$0.42, $0.50]",
+   "value": [
+    0.41598,
+    0.50488
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].gross.low, high"
+  },
+  "c.loop.saved_per_request": {
+   "text": "$0.056",
+   "value": 0.05613,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].saved_per_request.mean"
+  },
+  "c.loop.saved_per_request.ci": {
+   "text": "[$0.05, $0.07]",
+   "value": [
+    0.05109,
+    0.06924
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].saved_per_request.low, high"
+  },
+  "c.loop.net": {
+   "text": "−$3.69",
+   "value": -3.68879,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].net.mean"
+  },
+  "c.loop.net.ci": {
+   "text": "[−$6.19, −$2.61]",
+   "value": [
+    -6.19374,
+    -2.6107
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].net.low, high"
+  },
+  "c.loop.before": {
+   "text": "162K",
+   "value": 162254.42295,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].before.mean"
+  },
+  "c.loop.after": {
+   "text": "50K",
+   "value": 50421.58689,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].after.mean"
+  },
+  "c.loop.repaid_after": {
+   "text": "8",
+   "value": 7.85187,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].repaid_after.p50"
+  },
+  "c.loop.requests_after": {
+   "text": "70",
+   "value": 70,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].requests_after.p50"
+  },
+  "c.loop.wait": {
+   "text": "86",
+   "value": 86.2651,
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].wait.mean, seconds"
+  },
+  "c.loop.wait.ci": {
+   "text": "[77, 111]",
+   "value": [
+    77.09544,
+    110.91036
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, automatic, inside a loop].wait.low, high"
+  },
+  "c.manual.n": {
+   "text": "36",
+   "value": 36,
+   "source": "results/compaction_development.json: own[Claude Code, manual].gross.n"
+  },
+  "c.manual.summary_call": {
+   "text": "$0.43",
+   "value": 0.43345,
+   "source": "results/compaction_development.json: own[Claude Code, manual].summary_call.mean"
+  },
+  "c.manual.summary_call.ci": {
+   "text": "[$0.17, $0.56]",
+   "value": [
+    0.16541,
+    0.56102
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].summary_call.low, high"
+  },
+  "c.manual.rebuild": {
+   "text": "$0.27",
+   "value": 0.26742,
+   "source": "results/compaction_development.json: own[Claude Code, manual].rebuild.mean"
+  },
+  "c.manual.rebuild.ci": {
+   "text": "[$0.17, $0.29]",
+   "value": [
+    0.17302,
+    0.29162
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].rebuild.low, high"
+  },
+  "c.manual.reread": {
+   "text": "$0.025",
+   "value": 0.02506,
+   "source": "results/compaction_development.json: own[Claude Code, manual].reread.mean"
+  },
+  "c.manual.reread.ci": {
+   "text": "[$0.01, $0.03]",
+   "value": [
+    0.00842,
+    0.02912
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].reread.low, high"
+  },
+  "c.manual.gross": {
+   "text": "$0.73",
+   "value": 0.72593,
+   "source": "results/compaction_development.json: own[Claude Code, manual].gross.mean"
+  },
+  "c.manual.gross.ci": {
+   "text": "[$0.39, $0.83]",
+   "value": [
+    0.39375,
+    0.82588
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].gross.low, high"
+  },
+  "c.manual.saved_per_request": {
+   "text": "$0.048",
+   "value": 0.04844,
+   "source": "results/compaction_development.json: own[Claude Code, manual].saved_per_request.mean"
+  },
+  "c.manual.saved_per_request.ci": {
+   "text": "[$0.04, $0.05]",
+   "value": [
+    0.03964,
+    0.05192
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].saved_per_request.low, high"
+  },
+  "c.manual.net": {
+   "text": "−$2.63",
+   "value": -2.63204,
+   "source": "results/compaction_development.json: own[Claude Code, manual].net.mean"
+  },
+  "c.manual.net.ci": {
+   "text": "[−$3.86, −$1.88]",
+   "value": [
+    -3.85733,
+    -1.88306
+   ],
+   "source": "results/compaction_development.json: own[Claude Code, manual].net.low, high"
+  },
+  "c.manual.before": {
+   "text": "153K",
+   "value": 152934.25,
+   "source": "results/compaction_development.json: own[Claude Code, manual].before.mean"
+  },
+  "c.manual.after": {
+   "text": "53K",
+   "value": 53409.22222,
+   "source": "results/compaction_development.json: own[Claude Code, manual].after.mean"
+  },
+  "c.manual.repaid_after": {
+   "text": "10",
+   "value": 9.86656,
+   "source": "results/compaction_development.json: own[Claude Code, manual].repaid_after.p50"
+  },
+  "c.manual.requests_after": {
+   "text": "66",
+   "value": 66,
+   "source": "results/compaction_development.json: own[Claude Code, manual].requests_after.p50"
+  },
+  "c.pi.n": {
+   "text": "97",
+   "value": 97,
+   "source": "results/compaction_development.json: own[pi, Claude].gross.n"
+  },
+  "c.pi.summary_call": {
+   "text": "$0.32",
+   "value": 0.32202,
+   "source": "results/compaction_development.json: own[pi, Claude].summary_call.mean"
+  },
+  "c.pi.summary_call.ci": {
+   "text": "[$0.29, $0.58]",
+   "value": [
+    0.28591,
+    0.57943
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].summary_call.low, high"
+  },
+  "c.pi.rebuild": {
+   "text": "$0.18",
+   "value": 0.18194,
+   "source": "results/compaction_development.json: own[pi, Claude].rebuild.mean"
+  },
+  "c.pi.rebuild.ci": {
+   "text": "[$0.16, $0.19]",
+   "value": [
+    0.16175,
+    0.19015
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].rebuild.low, high"
+  },
+  "c.pi.reread": {
+   "text": "$0.026",
+   "value": 0.02613,
+   "source": "results/compaction_development.json: own[pi, Claude].reread.mean"
+  },
+  "c.pi.reread.ci": {
+   "text": "[$0.01, $0.06]",
+   "value": [
+    0.01336,
+    0.056
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].reread.low, high"
+  },
+  "c.pi.gross": {
+   "text": "$0.53",
+   "value": 0.5301,
+   "source": "results/compaction_development.json: own[pi, Claude].gross.mean"
+  },
+  "c.pi.gross.ci": {
+   "text": "[$0.49, $0.80]",
+   "value": [
+    0.49364,
+    0.79514
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].gross.low, high"
+  },
+  "c.pi.saved_per_request": {
+   "text": "$0.035",
+   "value": 0.03459,
+   "source": "results/compaction_development.json: own[pi, Claude].saved_per_request.mean"
+  },
+  "c.pi.saved_per_request.ci": {
+   "text": "[$0.03, $0.05]",
+   "value": [
+    0.03245,
+    0.05206
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].saved_per_request.low, high"
+  },
+  "c.pi.net": {
+   "text": "−$3.05",
+   "value": -3.0507,
+   "source": "results/compaction_development.json: own[pi, Claude].net.mean"
+  },
+  "c.pi.net.ci": {
+   "text": "[−$4.43, −$1.34]",
+   "value": [
+    -4.43259,
+    -1.34174
+   ],
+   "source": "results/compaction_development.json: own[pi, Claude].net.low, high"
+  },
+  "c.pi.before": {
+   "text": "108K",
+   "value": 108486.72165,
+   "source": "results/compaction_development.json: own[pi, Claude].before.mean"
+  },
+  "c.pi.after": {
+   "text": "39K",
+   "value": 39314.15464,
+   "source": "results/compaction_development.json: own[pi, Claude].after.mean"
+  },
+  "c.pi.repaid_after": {
+   "text": "16",
+   "value": 16.3096,
+   "source": "results/compaction_development.json: own[pi, Claude].repaid_after.p50"
+  },
+  "c.pi.requests_after": {
+   "text": "65",
+   "value": 65,
+   "source": "results/compaction_development.json: own[pi, Claude].requests_after.p50"
+  },
+  "k.measured": {
+   "text": "$0.17",
+   "value": 0.17253020000000002,
+   "source": "0.002 USD/s × results/compaction_development.json: wait inside a loop"
+  },
+  "k.range": {
+   "text": "[$0.15, $0.22]",
+   "value": null,
+   "source": "0.002 USD/s × low and high of the same wait"
+  },
+  "k.wage": {
+   "text": "$1.44",
+   "value": 1.4377516666666668,
+   "source": "60 USD/h × the same wait"
+  },
+  "c.events": {
+   "text": "902",
+   "value": 902,
+   "source": "results/compaction_development.json: as_if groups, without the subset inside loops"
+  },
+  "c.failed.before": {
+   "text": "4.7%",
+   "value": 0.0474,
+   "source": "results/compaction_development.json: around.failed.before"
+  },
+  "c.failed.after": {
+   "text": "5.3%",
+   "value": 0.053,
+   "source": "results/compaction_development.json: around.failed.after"
+  },
+  "c.failed.ci": {
+   "text": "[−0.3%, +1.8%]",
+   "value": [
+    -0.0026,
+    0.0179
+   ],
+   "source": "results/compaction_development.json: around.failed, difference"
+  },
+  "c.read_again.before": {
+   "text": "13.9%",
+   "value": 0.139,
+   "source": "results/compaction_development.json: around.read_again.before"
+  },
+  "c.read_again.after": {
+   "text": "24.2%",
+   "value": 0.2422,
+   "source": "results/compaction_development.json: around.read_again.after"
+  },
+  "c.read_again.ci": {
+   "text": "[+7.9%, +11.5%]",
+   "value": [
+    0.079,
+    0.1151
+   ],
+   "source": "results/compaction_development.json: around.read_again, difference"
+  },
+  "c.pi.refused": {
+   "text": "25",
+   "value": 25,
+   "source": "results/compaction_development.json: overflow.pi.refusals"
+  },
+  "c.pi.went_on": {
+   "text": "23",
+   "value": 23,
+   "source": "results/compaction_development.json: overflow.pi.compacted_and_went_on"
+  },
+  "f.test.curve": {
+   "text": "0.0375",
+   "value": 0.037515,
+   "source": "results/heldout/predictors.json: sets.test.curve.brier"
+  },
+  "f.test.logistic": {
+   "text": "0.0347",
+   "value": 0.03474,
+   "source": "results/heldout/predictors.json: sets.test.logistic.brier"
+  },
+  "f.test.ece": {
+   "text": "0.0118",
+   "value": 0.01182,
+   "source": "results/heldout/predictors.json: sets.test.logistic.ece"
+  },
+  "f.test-early.curve": {
+   "text": "0.0300",
+   "value": 0.03004,
+   "source": "results/heldout/predictors.json: sets.test-early.curve.brier"
+  },
+  "f.test-early.logistic": {
+   "text": "0.0277",
+   "value": 0.027718,
+   "source": "results/heldout/predictors.json: sets.test-early.logistic.brier"
+  },
+  "f.test-early.ece": {
+   "text": "0.0029",
+   "value": 0.00294,
+   "source": "results/heldout/predictors.json: sets.test-early.logistic.ece"
+  },
+  "f.test-later.curve": {
+   "text": "0.0287",
+   "value": 0.028714,
+   "source": "results/heldout/predictors.json: sets.test-later.curve.brier"
+  },
+  "f.test-later.logistic": {
+   "text": "0.0264",
+   "value": 0.026372,
+   "source": "results/heldout/predictors.json: sets.test-later.logistic.brier"
+  },
+  "f.test-later.ece": {
+   "text": "0.0023",
+   "value": 0.00231,
+   "source": "results/heldout/predictors.json: sets.test-later.logistic.ece"
+  },
+  "f.pi.curve": {
+   "text": "0.0436",
+   "value": 0.043572,
+   "source": "results/heldout/predictors.json: sets.pi.curve.brier"
+  },
+  "f.pi.logistic": {
+   "text": "0.0398",
+   "value": 0.039845,
+   "source": "results/heldout/predictors.json: sets.pi.logistic.brier"
+  },
+  "f.pi.ece": {
+   "text": "0.0192",
+   "value": 0.01915,
+   "source": "results/heldout/predictors.json: sets.pi.logistic.ece"
+  },
+  "f.agentlogs.curve": {
+   "text": "0.0703",
+   "value": 0.070277,
+   "source": "results/heldout/predictors.json: sets.agentlogs.curve.brier"
+  },
+  "f.agentlogs.logistic": {
+   "text": "0.0523",
+   "value": 0.052308,
+   "source": "results/heldout/predictors.json: sets.agentlogs.logistic.brier"
+  },
+  "f.agentlogs.ece": {
+   "text": "0.0291",
+   "value": 0.02911,
+   "source": "results/heldout/predictors.json: sets.agentlogs.logistic.ece"
+  },
+  "m.cl.0.17": {
+   "text": "0.0%",
+   "value": 9.07462e-05,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.17"
+  },
+  "m.cl.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000285134
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.17"
+  },
+  "m.cl.0.17.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.17, p_holm"
+  },
+  "b.cl.0.17": {
+   "text": "+4.9%",
+   "value": 0.0488309,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=0.17"
+  },
+  "b.cl.0.17.ci": {
+   "text": "[+2.4%, +7.8%]",
+   "value": [
+    0.0237267,
+    0.0782809
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=0.17"
+  },
+  "i.cl.0.17": {
+   "text": "0.0%",
+   "value": 9.07462e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=0.17"
+  },
+  "i.cl.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000285134
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=0.17"
+  },
+  "j.cl.0.17": {
+   "text": "0.0%",
+   "value": 9.07462e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=0.17"
+  },
+  "j.cl.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000285134
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=0.17"
+  },
+  "m.cl.0.5": {
+   "text": "0.0%",
+   "value": 0.000497703,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.5"
+  },
+  "m.cl.0.5.ci": {
+   "text": "[0.0%, +0.2%]",
+   "value": [
+    0.0,
+    0.00179868
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.5"
+  },
+  "m.cl.0.5.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=0.5, p_holm"
+  },
+  "b.cl.0.5": {
+   "text": "+4.1%",
+   "value": 0.0409154,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=0.5"
+  },
+  "b.cl.0.5.ci": {
+   "text": "[+1.9%, +6.9%]",
+   "value": [
+    0.018565,
+    0.0694356
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=0.5"
+  },
+  "i.cl.0.5": {
+   "text": "0.0%",
+   "value": 8.66218e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=0.5"
+  },
+  "i.cl.0.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000272894
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=0.5"
+  },
+  "j.cl.0.5": {
+   "text": "0.0%",
+   "value": 8.66218e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=0.5"
+  },
+  "j.cl.0.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000272894
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=0.5"
+  },
+  "m.cl.2": {
+   "text": "+13.6%",
+   "value": 0.136167,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=2"
+  },
+  "m.cl.2.ci": {
+   "text": "[+3.0%, +24.8%]",
+   "value": [
+    0.0299217,
+    0.248488
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=2"
+  },
+  "m.cl.2.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=2, p_holm"
+  },
+  "b.cl.2": {
+   "text": "+1.2%",
+   "value": 0.0124514,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=2"
+  },
+  "b.cl.2.ci": {
+   "text": "[−1.2%, +4.0%]",
+   "value": [
+    -0.0115854,
+    0.0401994
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=2"
+  },
+  "i.cl.2": {
+   "text": "0.0%",
+   "value": 7.17904e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=2"
+  },
+  "i.cl.2.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000224665
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=2"
+  },
+  "j.cl.2": {
+   "text": "+14.7%",
+   "value": 0.146652,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=2"
+  },
+  "j.cl.2.ci": {
+   "text": "[+3.3%, +26.9%]",
+   "value": [
+    0.0330957,
+    0.268639
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=2"
+  },
+  "m.cl.10": {
+   "text": "−22.3%",
+   "value": -0.222962,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=10"
+  },
+  "m.cl.10.ci": {
+   "text": "[−31.5%, −15.8%]",
+   "value": [
+    -0.31518,
+    -0.157879
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=10"
+  },
+  "m.cl.10.p": {
+   "text": "0.0062",
+   "value": 0.00624969,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-anthropic-tok30, K=10, p_holm"
+  },
+  "b.cl.10": {
+   "text": "−5.3%",
+   "value": -0.053311,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=10"
+  },
+  "b.cl.10.ci": {
+   "text": "[−12.1%, −0.8%]",
+   "value": [
+    -0.120773,
+    -0.00841863
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=10"
+  },
+  "i.cl.10": {
+   "text": "0.0%",
+   "value": 3.75242e-05,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=10"
+  },
+  "i.cl.10.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.000115743
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=I-utility, K=10"
+  },
+  "j.cl.10": {
+   "text": "−22.3%",
+   "value": -0.222853,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=10"
+  },
+  "j.cl.10.ci": {
+   "text": "[−32.1%, −15.7%]",
+   "value": [
+    -0.321317,
+    -0.157054
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=10"
+  },
+  "m.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.17"
+  },
+  "m.gp.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.17"
+  },
+  "m.gp.0.17.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.17, p_holm"
+  },
+  "b.gp.0.17": {
+   "text": "+2.6%",
+   "value": 0.0255899,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=0.17"
+  },
+  "b.gp.0.17.ci": {
+   "text": "[+1.1%, +4.4%]",
+   "value": [
+    0.0105962,
+    0.0441434
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=0.17"
+  },
+  "i.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=0.17"
+  },
+  "i.gp.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=0.17"
+  },
+  "j.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=0.17"
+  },
+  "j.gp.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=0.17"
+  },
+  "m.gp.0.5": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.5"
+  },
+  "m.gp.0.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.5"
+  },
+  "m.gp.0.5.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=0.5, p_holm"
+  },
+  "b.gp.0.5": {
+   "text": "+2.4%",
+   "value": 0.0241875,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=0.5"
+  },
+  "b.gp.0.5.ci": {
+   "text": "[+1.0%, +4.2%]",
+   "value": [
+    0.010289,
+    0.0417367
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=0.5"
+  },
+  "i.gp.0.5": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=0.5"
+  },
+  "i.gp.0.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=0.5"
+  },
+  "j.gp.0.5": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=0.5"
+  },
+  "j.gp.0.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=0.5"
+  },
+  "m.gp.2": {
+   "text": "+5.8%",
+   "value": 0.0577527,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=2"
+  },
+  "m.gp.2.ci": {
+   "text": "[0.0%, +22.0%]",
+   "value": [
+    0.0,
+    0.220494
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=2"
+  },
+  "m.gp.2.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=2, p_holm"
+  },
+  "b.gp.2": {
+   "text": "+1.8%",
+   "value": 0.0183156,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=2"
+  },
+  "b.gp.2.ci": {
+   "text": "[+0.9%, +3.3%]",
+   "value": [
+    0.00896702,
+    0.0329401
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=2"
+  },
+  "i.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=2"
+  },
+  "i.gp.2.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=2"
+  },
+  "j.gp.2": {
+   "text": "+11.9%",
+   "value": 0.119238,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=2"
+  },
+  "j.gp.2.ci": {
+   "text": "[+0.7%, +44.6%]",
+   "value": [
+    0.00665706,
+    0.446051
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=2"
+  },
+  "m.gp.10": {
+   "text": "+30.6%",
+   "value": 0.306471,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=10"
+  },
+  "m.gp.10.ci": {
+   "text": "[+3.9%, +66.3%]",
+   "value": [
+    0.0393542,
+    0.663105
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=10"
+  },
+  "m.gp.10.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=R-openai-maxin, K=10, p_holm"
+  },
+  "b.gp.10": {
+   "text": "−0.3%",
+   "value": -0.00346853,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=10"
+  },
+  "b.gp.10.ci": {
+   "text": "[−1.5%, +0.8%]",
+   "value": [
+    -0.0150512,
+    0.00792624
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=10"
+  },
+  "i.gp.10": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=10"
+  },
+  "i.gp.10.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=I-utility, K=10"
+  },
+  "j.gp.10": {
+   "text": "+28.6%",
+   "value": 0.285659,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=10"
+  },
+  "j.gp.10.ci": {
+   "text": "[−0.4%, +68.3%]",
+   "value": [
+    -0.00384323,
+    0.683464
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=10"
+  },
+  "m.sm.0.17": {
+   "text": "+2.8%",
+   "value": 0.0276958,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.17"
+  },
+  "m.sm.0.17.ci": {
+   "text": "[+1.2%, +7.8%]",
+   "value": [
+    0.0124798,
+    0.0781785
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.17"
+  },
+  "m.sm.0.17.p": {
+   "text": "0.0039",
+   "value": 0.00389981,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.17, p_holm"
+  },
+  "b.sm.0.17": {
+   "text": "+8.4%",
+   "value": 0.0842863,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=0.17"
+  },
+  "b.sm.0.17.ci": {
+   "text": "[+5.8%, +15.3%]",
+   "value": [
+    0.0575773,
+    0.153014
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=0.17"
+  },
+  "i.sm.0.17": {
+   "text": "+2.2%",
+   "value": 0.0220492,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=0.17"
+  },
+  "i.sm.0.17.ci": {
+   "text": "[+0.7%, +6.9%]",
+   "value": [
+    0.00650452,
+    0.069206
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=0.17"
+  },
+  "j.sm.0.17": {
+   "text": "+2.3%",
+   "value": 0.0232107,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=0.17"
+  },
+  "j.sm.0.17.ci": {
+   "text": "[+0.8%, +7.1%]",
+   "value": [
+    0.00767384,
+    0.0711088
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=0.17"
+  },
+  "m.sm.0.5": {
+   "text": "+4.9%",
+   "value": 0.0487502,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.5"
+  },
+  "m.sm.0.5.ci": {
+   "text": "[+1.5%, +10.4%]",
+   "value": [
+    0.0148458,
+    0.10395
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.5"
+  },
+  "m.sm.0.5.p": {
+   "text": "1",
+   "value": 1.0,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=0.5, p_holm"
+  },
+  "b.sm.0.5": {
+   "text": "+4.9%",
+   "value": 0.0494548,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=0.5"
+  },
+  "b.sm.0.5.ci": {
+   "text": "[+3.1%, +9.0%]",
+   "value": [
+    0.0312694,
+    0.0902521
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=0.5"
+  },
+  "i.sm.0.5": {
+   "text": "+1.4%",
+   "value": 0.0137233,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=0.5"
+  },
+  "i.sm.0.5.ci": {
+   "text": "[+0.3%, +4.7%]",
+   "value": [
+    0.0029033,
+    0.047101
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=0.5"
+  },
+  "j.sm.0.5": {
+   "text": "+4.5%",
+   "value": 0.0447187,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=0.5"
+  },
+  "j.sm.0.5.ci": {
+   "text": "[+1.2%, +9.9%]",
+   "value": [
+    0.0123438,
+    0.0987057
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=0.5"
+  },
+  "m.sm.2": {
+   "text": "−24.5%",
+   "value": -0.244613,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=2"
+  },
+  "m.sm.2.ci": {
+   "text": "[−37.1%, −14.7%]",
+   "value": [
+    -0.371307,
+    -0.146788
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=2"
+  },
+  "m.sm.2.p": {
+   "text": "0.0015",
+   "value": 0.00149993,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=2, p_holm"
+  },
+  "b.sm.2": {
+   "text": "−2.4%",
+   "value": -0.0242541,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=2"
+  },
+  "b.sm.2.ci": {
+   "text": "[−4.1%, −0.5%]",
+   "value": [
+    -0.0409842,
+    -0.00483727
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=2"
+  },
+  "i.sm.2": {
+   "text": "−0.4%",
+   "value": -0.00389543,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=2"
+  },
+  "i.sm.2.ci": {
+   "text": "[−1.0%, +0.9%]",
+   "value": [
+    -0.00979446,
+    0.00867626
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=2"
+  },
+  "j.sm.2": {
+   "text": "−22.2%",
+   "value": -0.222393,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=2"
+  },
+  "j.sm.2.ci": {
+   "text": "[−35.7%, −11.3%]",
+   "value": [
+    -0.357164,
+    -0.112746
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=2"
+  },
+  "m.sm.10": {
+   "text": "−66.7%",
+   "value": -0.667407,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=10"
+  },
+  "m.sm.10.ci": {
+   "text": "[−76.2%, −59.5%]",
+   "value": [
+    -0.761931,
+    -0.59525
+   ],
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=10"
+  },
+  "m.sm.10.p": {
+   "text": "0.0015",
+   "value": 0.00149993,
+   "source": "results/heldout/primary.csv: test=P1, policy=M-hybrid, against=A-stateless, pool=S-mono, K=10, p_holm"
+  },
+  "b.sm.10": {
+   "text": "−9.0%",
+   "value": -0.0904645,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=10"
+  },
+  "b.sm.10.ci": {
+   "text": "[−14.0%, −5.2%]",
+   "value": [
+    -0.140139,
+    -0.0521517
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=10"
+  },
+  "i.sm.10": {
+   "text": "−2.0%",
+   "value": -0.0197218,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=10"
+  },
+  "i.sm.10.ci": {
+   "text": "[−3.6%, −0.5%]",
+   "value": [
+    -0.0362509,
+    -0.00535672
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=I-utility, K=10"
+  },
+  "j.sm.10": {
+   "text": "−65.8%",
+   "value": -0.658245,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=10"
+  },
+  "j.sm.10.ci": {
+   "text": "[−75.9%, −57.8%]",
+   "value": [
+    -0.759365,
+    -0.57803
+   ],
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=10"
+  },
+  "be.cl.B": {
+   "text": "$2.87",
+   "value": 2.87039,
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=B-widest, against=A-stateless"
+  },
+  "be.cl.B.ci": {
+   "text": "[$1.47, $6.61]",
+   "value": [
+    1.46566,
+    6.61295
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=B-widest, against=A-stateless"
+  },
+  "be.cl.H": {
+   "text": "$4.77",
+   "value": 4.76783,
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=H-quantile, against=A-stateless"
+  },
+  "be.cl.H.ci": {
+   "text": "[$2.91, $6.16]",
+   "value": [
+    2.91316,
+    6.1633
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=H-quantile, against=A-stateless"
+  },
+  "be.cl.J": {
+   "text": "$5.11",
+   "value": 5.11256,
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.cl.J.ci": {
+   "text": "[$2.79, $6.41]",
+   "value": [
+    2.79367,
+    6.40934
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.cl.M": {
+   "text": "$5.03",
+   "value": 5.02706,
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=M-hybrid, against=A-stateless"
+  },
+  "be.cl.M.ci": {
+   "text": "[$2.69, $6.35]",
+   "value": [
+    2.69023,
+    6.34773
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-anthropic-tok30, policy=M-hybrid, against=A-stateless"
+  },
+  "be.cl.times": {
+   "text": "29",
+   "value": 29.13727567695394,
+   "source": "break-even of M on R-anthropic-tok30 over the measured loss"
+  },
+  "be.cl.hour": {
+   "text": "$210",
+   "value": 209.7883848740684,
+   "source": "break-even of M on R-anthropic-tok30 over the measured wait, per hour"
+  },
+  "be.gp.B": {
+   "text": "$8.38",
+   "value": 8.37626,
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=B-widest, against=A-stateless"
+  },
+  "be.gp.B.ci": {
+   "text": "[$5.82, $23.20]",
+   "value": [
+    5.81692,
+    23.2036
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=B-widest, against=A-stateless"
+  },
+  "be.gp.H": {
+   "text": "$22.84",
+   "value": 22.8422,
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=H-quantile, against=A-stateless"
+  },
+  "be.gp.H.ci": {
+   "text": "[$10.84, $43.94]",
+   "value": [
+    10.8363,
+    43.9448
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=H-quantile, against=A-stateless"
+  },
+  "be.gp.J": {
+   "text": "$24.01",
+   "value": 24.0142,
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.gp.J.ci": {
+   "text": "[$9.91, $40.91]",
+   "value": [
+    9.9106,
+    40.9076
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.gp.M": {
+   "text": "$24.59",
+   "value": 24.5921,
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=M-hybrid, against=A-stateless"
+  },
+  "be.gp.M.ci": {
+   "text": "[$12.23, $42.18]",
+   "value": [
+    12.2296,
+    42.1772
+   ],
+   "source": "results/heldout/breakeven.csv: pool=R-openai-maxin, policy=M-hybrid, against=A-stateless"
+  },
+  "be.gp.times": {
+   "text": "143",
+   "value": 142.5379440816738,
+   "source": "break-even of M on R-openai-maxin over the measured loss"
+  },
+  "be.gp.hour": {
+   "text": "$1,026",
+   "value": 1026.2731973880514,
+   "source": "break-even of M on R-openai-maxin over the measured wait, per hour"
+  },
+  "be.sm.B": {
+   "text": "$1.30",
+   "value": 1.30096,
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=B-widest, against=A-stateless"
+  },
+  "be.sm.B.ci": {
+   "text": "[$1.05, $1.83]",
+   "value": [
+    1.04507,
+    1.83121
+   ],
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=B-widest, against=A-stateless"
+  },
+  "be.sm.H": {
+   "text": "$2.04",
+   "value": 2.03915,
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=H-quantile, against=A-stateless"
+  },
+  "be.sm.H.ci": {
+   "text": "[$1.18, $2.71]",
+   "value": [
+    1.18136,
+    2.70836
+   ],
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=H-quantile, against=A-stateless"
+  },
+  "be.sm.J": {
+   "text": "$0.72",
+   "value": 0.723659,
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.sm.J.ci": {
+   "text": "[$0.56, $0.91]",
+   "value": [
+    0.561335,
+    0.913969
+   ],
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=J-utility+risk, against=A-stateless"
+  },
+  "be.sm.M": {
+   "text": "$0.88",
+   "value": 0.881711,
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=M-hybrid, against=A-stateless"
+  },
+  "be.sm.M.ci": {
+   "text": "[$0.59, $1.19]",
+   "value": [
+    0.587298,
+    1.19227
+   ],
+   "source": "results/heldout/breakeven.csv: pool=S-mono, policy=M-hybrid, against=A-stateless"
+  },
+  "be.sm.times": {
+   "text": "5",
+   "value": 5.1104734127706335,
+   "source": "break-even of M on S-mono over the measured loss"
+  },
+  "be.sm.hour": {
+   "text": "$37",
+   "value": 36.79540857194856,
+   "source": "break-even of M on S-mono over the measured wait, per hour"
+  },
+  "cost.a.cl.2": {
+   "text": "$2,589",
+   "value": 2589.33,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=2"
+  },
+  "ref.a.cl.2": {
+   "text": "4.56",
+   "value": 4.56436,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=2"
+  },
+  "sw.a.cl.2": {
+   "text": "0.66",
+   "value": 0.655456,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=2"
+  },
+  "cost.a.cl.10": {
+   "text": "$2,589",
+   "value": 2589.33,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=10"
+  },
+  "ref.a.cl.10": {
+   "text": "4.56",
+   "value": 4.56436,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=10"
+  },
+  "sw.a.cl.10": {
+   "text": "0.66",
+   "value": 0.655456,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=A-stateless, K=10"
+  },
+  "cost.a.gp.2": {
+   "text": "$3,181",
+   "value": 3181.34,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=2"
+  },
+  "ref.a.gp.2": {
+   "text": "1.79",
+   "value": 1.78761,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=2"
+  },
+  "sw.a.gp.2": {
+   "text": "0.33",
+   "value": 0.333687,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=2"
+  },
+  "cost.a.gp.10": {
+   "text": "$3,181",
+   "value": 3181.34,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=10"
+  },
+  "ref.a.gp.10": {
+   "text": "1.79",
+   "value": 1.78761,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=10"
+  },
+  "sw.a.gp.10": {
+   "text": "0.33",
+   "value": 0.333687,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=A-stateless, K=10"
+  },
+  "cost.a.sm.2": {
+   "text": "$1,666",
+   "value": 1666.21,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=2"
+  },
+  "ref.a.sm.2": {
+   "text": "13.94",
+   "value": 13.9433,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=2"
+  },
+  "sw.a.sm.2": {
+   "text": "2.20",
+   "value": 2.20472,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=2"
+  },
+  "cost.a.sm.10": {
+   "text": "$1,666",
+   "value": 1666.21,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=10"
+  },
+  "ref.a.sm.10": {
+   "text": "13.94",
+   "value": 13.9433,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=10"
+  },
+  "sw.a.sm.10": {
+   "text": "2.20",
+   "value": 2.20472,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=A-stateless, K=10"
+  },
+  "cost.m.cl.2": {
+   "text": "$3,330",
+   "value": 3330.22,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "ref.m.cl.2": {
+   "text": "2.87",
+   "value": 2.87209,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "sw.m.cl.2": {
+   "text": "1.70",
+   "value": 1.70419,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "cost.m.cl.10": {
+   "text": "$4,078",
+   "value": 4078.07,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "ref.m.cl.10": {
+   "text": "1.08",
+   "value": 1.08448,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "sw.m.cl.10": {
+   "text": "3.65",
+   "value": 3.64672,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "cost.m.gp.2": {
+   "text": "$3,394",
+   "value": 3394.39,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "ref.m.gp.2": {
+   "text": "1.72",
+   "value": 1.7161,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "sw.m.gp.2": {
+   "text": "0.36",
+   "value": 0.357522,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "cost.m.gp.10": {
+   "text": "$5,606",
+   "value": 5606.03,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "ref.m.gp.10": {
+   "text": "0.61",
+   "value": 0.607787,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "sw.m.gp.10": {
+   "text": "1.18",
+   "value": 1.17982,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "cost.m.sm.2": {
+   "text": "$2,698",
+   "value": 2698.24,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "ref.m.sm.2": {
+   "text": "1.95",
+   "value": 1.95445,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "sw.m.sm.2": {
+   "text": "0.62",
+   "value": 0.619704,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "cost.m.sm.10": {
+   "text": "$3,906",
+   "value": 3905.51,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "ref.m.sm.10": {
+   "text": "0.64",
+   "value": 0.643539,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "sw.m.sm.10": {
+   "text": "1.89",
+   "value": 1.89486,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "cost.j.cl.2": {
+   "text": "$3,391",
+   "value": 3391.4,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=2"
+  },
+  "ref.j.cl.2": {
+   "text": "2.72",
+   "value": 2.71716,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=2"
+  },
+  "sw.j.cl.2": {
+   "text": "1.86",
+   "value": 1.85911,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=2"
+  },
+  "cost.j.cl.10": {
+   "text": "$4,159",
+   "value": 4158.76,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=10"
+  },
+  "ref.j.cl.10": {
+   "text": "0.99",
+   "value": 0.989143,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=10"
+  },
+  "sw.j.cl.10": {
+   "text": "3.52",
+   "value": 3.51563,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=J-utility+risk, K=10"
+  },
+  "cost.j.gp.2": {
+   "text": "$3,624",
+   "value": 3624.44,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=2"
+  },
+  "ref.j.gp.2": {
+   "text": "1.62",
+   "value": 1.62076,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=2"
+  },
+  "sw.j.gp.2": {
+   "text": "0.44",
+   "value": 0.440943,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=2"
+  },
+  "cost.j.gp.10": {
+   "text": "$5,599",
+   "value": 5598.6,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=10"
+  },
+  "ref.j.gp.10": {
+   "text": "0.50",
+   "value": 0.50053,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=10"
+  },
+  "sw.j.gp.10": {
+   "text": "1.25",
+   "value": 1.25133,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=J-utility+risk, K=10"
+  },
+  "cost.j.sm.2": {
+   "text": "$2,821",
+   "value": 2821.26,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=2"
+  },
+  "ref.j.sm.2": {
+   "text": "1.75",
+   "value": 1.75186,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=2"
+  },
+  "sw.j.sm.2": {
+   "text": "0.81",
+   "value": 0.810382,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=2"
+  },
+  "cost.j.sm.10": {
+   "text": "$3,928",
+   "value": 3927.97,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=10"
+  },
+  "ref.j.sm.10": {
+   "text": "0.76",
+   "value": 0.762713,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=10"
+  },
+  "sw.j.sm.10": {
+   "text": "1.60",
+   "value": 1.59693,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=J-utility+risk, K=10"
+  },
+  "cost.b.cl.2": {
+   "text": "$2,727",
+   "value": 2727.11,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=2"
+  },
+  "ref.b.cl.2": {
+   "text": "3.99",
+   "value": 3.99233,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=2"
+  },
+  "sw.b.cl.2": {
+   "text": "0.68",
+   "value": 0.679291,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=2"
+  },
+  "cost.b.cl.10": {
+   "text": "$2,727",
+   "value": 2727.11,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=10"
+  },
+  "ref.b.cl.10": {
+   "text": "3.99",
+   "value": 3.99233,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=10"
+  },
+  "sw.b.cl.10": {
+   "text": "0.68",
+   "value": 0.679291,
+   "source": "results/heldout/policies.csv: data=test, pool=R-anthropic-tok30, policy=B-widest, K=10"
+  },
+  "cost.b.gp.2": {
+   "text": "$3,265",
+   "value": 3265.1,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=2"
+  },
+  "ref.b.gp.2": {
+   "text": "1.67",
+   "value": 1.66843,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=2"
+  },
+  "sw.b.gp.2": {
+   "text": "0.42",
+   "value": 0.417109,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=2"
+  },
+  "cost.b.gp.10": {
+   "text": "$3,265",
+   "value": 3265.1,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=10"
+  },
+  "ref.b.gp.10": {
+   "text": "1.67",
+   "value": 1.66843,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=10"
+  },
+  "sw.b.gp.10": {
+   "text": "0.42",
+   "value": 0.417109,
+   "source": "results/heldout/policies.csv: data=test, pool=R-openai-maxin, policy=B-widest, K=10"
+  },
+  "cost.b.sm.2": {
+   "text": "$1,847",
+   "value": 1847.04,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=2"
+  },
+  "ref.b.sm.2": {
+   "text": "12.29",
+   "value": 12.2868,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=2"
+  },
+  "sw.b.sm.2": {
+   "text": "1.93",
+   "value": 1.93062,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=2"
+  },
+  "cost.b.sm.10": {
+   "text": "$1,847",
+   "value": 1847.04,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=10"
+  },
+  "ref.b.sm.10": {
+   "text": "12.29",
+   "value": 12.2868,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=10"
+  },
+  "sw.b.sm.10": {
+   "text": "1.93",
+   "value": 1.93062,
+   "source": "results/heldout/policies.csv: data=test, pool=S-mono, policy=B-widest, K=10"
+  },
+  "violations": {
+   "text": "0",
+   "value": 0.0,
+   "source": "sum of the violations columns of policies, synthetic, sensitivity and followup_policies"
+  },
+  "t.test-early.cl.0.17": {
+   "text": "0.0%",
+   "value": 1.66899e-05,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-anthropic-tok30, policy=M-hybrid, K=0.17"
+  },
+  "t.test-early.cl.2": {
+   "text": "+0.5%",
+   "value": 0.00515651,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "t.test-early.cl.10": {
+   "text": "−17.9%",
+   "value": -0.179444,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "t.test-early.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-openai-maxin, policy=M-hybrid, K=0.17"
+  },
+  "t.test-early.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "t.test-early.gp.10": {
+   "text": "+0.5%",
+   "value": 0.00457569,
+   "source": "results/heldout/policies.csv: data=test-early, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "t.test-early.sm.0.17": {
+   "text": "+2.0%",
+   "value": 0.0202187,
+   "source": "results/heldout/policies.csv: data=test-early, pool=S-mono, policy=M-hybrid, K=0.17"
+  },
+  "t.test-early.sm.2": {
+   "text": "−53.1%",
+   "value": -0.531109,
+   "source": "results/heldout/policies.csv: data=test-early, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "t.test-early.sm.10": {
+   "text": "−84.6%",
+   "value": -0.846242,
+   "source": "results/heldout/policies.csv: data=test-early, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "t.test-later.cl.0.17": {
+   "text": "+0.2%",
+   "value": 0.00160594,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-anthropic-tok30, policy=M-hybrid, K=0.17"
+  },
+  "t.test-later.cl.2": {
+   "text": "+0.7%",
+   "value": 0.00714446,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "t.test-later.cl.10": {
+   "text": "−32.3%",
+   "value": -0.322681,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "t.test-later.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-openai-maxin, policy=M-hybrid, K=0.17"
+  },
+  "t.test-later.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "t.test-later.gp.10": {
+   "text": "+4.1%",
+   "value": 0.0414589,
+   "source": "results/heldout/policies.csv: data=test-later, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "t.test-later.sm.0.17": {
+   "text": "+4.6%",
+   "value": 0.0464148,
+   "source": "results/heldout/policies.csv: data=test-later, pool=S-mono, policy=M-hybrid, K=0.17"
+  },
+  "t.test-later.sm.2": {
+   "text": "−43.6%",
+   "value": -0.436232,
+   "source": "results/heldout/policies.csv: data=test-later, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "t.test-later.sm.10": {
+   "text": "−79.2%",
+   "value": -0.791923,
+   "source": "results/heldout/policies.csv: data=test-later, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "t.pi.cl.0.17": {
+   "text": "+0.5%",
+   "value": 0.00530838,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-anthropic-tok30, policy=M-hybrid, K=0.17"
+  },
+  "t.pi.cl.2": {
+   "text": "−1.0%",
+   "value": -0.0102742,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "t.pi.cl.10": {
+   "text": "−35.1%",
+   "value": -0.351429,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "t.pi.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-openai-maxin, policy=M-hybrid, K=0.17"
+  },
+  "t.pi.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "t.pi.gp.10": {
+   "text": "+1.5%",
+   "value": 0.0151896,
+   "source": "results/heldout/policies.csv: data=pi, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "t.pi.sm.0.17": {
+   "text": "+8.9%",
+   "value": 0.0891856,
+   "source": "results/heldout/policies.csv: data=pi, pool=S-mono, policy=M-hybrid, K=0.17"
+  },
+  "t.pi.sm.2": {
+   "text": "−51.9%",
+   "value": -0.519216,
+   "source": "results/heldout/policies.csv: data=pi, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "t.pi.sm.10": {
+   "text": "−82.8%",
+   "value": -0.828305,
+   "source": "results/heldout/policies.csv: data=pi, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "t.agentlogs.cl.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-anthropic-tok30, policy=M-hybrid, K=0.17"
+  },
+  "t.agentlogs.cl.2": {
+   "text": "+19.8%",
+   "value": 0.19787,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-anthropic-tok30, policy=M-hybrid, K=2"
+  },
+  "t.agentlogs.cl.10": {
+   "text": "−6.1%",
+   "value": -0.0606005,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-anthropic-tok30, policy=M-hybrid, K=10"
+  },
+  "t.agentlogs.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-openai-maxin, policy=M-hybrid, K=0.17"
+  },
+  "t.agentlogs.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-openai-maxin, policy=M-hybrid, K=2"
+  },
+  "t.agentlogs.gp.10": {
+   "text": "+1.3%",
+   "value": 0.013139,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=R-openai-maxin, policy=M-hybrid, K=10"
+  },
+  "t.agentlogs.sm.0.17": {
+   "text": "0.0%",
+   "value": 0.00020427,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=S-mono, policy=M-hybrid, K=0.17"
+  },
+  "t.agentlogs.sm.2": {
+   "text": "−55.6%",
+   "value": -0.556295,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=S-mono, policy=M-hybrid, K=2"
+  },
+  "t.agentlogs.sm.10": {
+   "text": "−85.2%",
+   "value": -0.851756,
+   "source": "results/heldout/policies.csv: data=agentlogs, pool=S-mono, policy=M-hybrid, K=10"
+  },
+  "now.max": {
+   "text": "0.0%",
+   "value": 0,
+   "source": "results/heldout/policies.csv: largest |J_vs_A| of M on R-anthropic-now, all data"
+  },
+  "relief.cl": {
+   "text": "$1.69",
+   "value": [
+    1.6885071000000003
+   ],
+   "source": "70 × price difference per request, prices of R-anthropic-tok30 in simulator/pools.go, 32,000 reserve"
+  },
+  "relief.gp": {
+   "text": "$10.39",
+   "value": [
+    10.390295999999998
+   ],
+   "source": "70 × price difference per request, prices of R-openai-maxin in simulator/pools.go, 32,000 reserve"
+  },
+  "relief.sm": {
+   "text": "$0.61",
+   "value": [
+    -0.11333069999999999,
+    0.6052382000000002,
+    3.6693594000000003
+   ],
+   "source": "70 × price difference per request, prices of S-mono in simulator/pools.go, 32,000 reserve"
+  },
+  "o.cl.0.17": {
+   "text": "+0.1%",
+   "value": 0.000915138,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=0.17"
+  },
+  "o.cl.0.17.ci": {
+   "text": "[0.0%, +0.3%]",
+   "value": [
+    0.0,
+    0.0028616
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=0.17"
+  },
+  "o.cl.2": {
+   "text": "+0.1%",
+   "value": 0.000686995,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=2"
+  },
+  "o.cl.2.ci": {
+   "text": "[0.0%, +0.2%]",
+   "value": [
+    0.0,
+    0.00225286
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=2"
+  },
+  "o.cl.5": {
+   "text": "−16.2%",
+   "value": -0.161855,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=5"
+  },
+  "o.cl.5.ci": {
+   "text": "[−20.3%, −10.1%]",
+   "value": [
+    -0.203482,
+    -0.101136
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=5"
+  },
+  "o.cl.10": {
+   "text": "−30.4%",
+   "value": -0.304316,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=10"
+  },
+  "o.cl.10.ci": {
+   "text": "[−39.0%, −18.9%]",
+   "value": [
+    -0.38991,
+    -0.188546
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-anthropic-tok30, policy=O-netloss, K=10"
+  },
+  "o.gp.0.17": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=0.17"
+  },
+  "o.gp.0.17.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=0.17"
+  },
+  "o.gp.2": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=2"
+  },
+  "o.gp.2.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=2"
+  },
+  "o.gp.5": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=5"
+  },
+  "o.gp.5.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=5"
+  },
+  "o.gp.10": {
+   "text": "0.0%",
+   "value": 0.0,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=10"
+  },
+  "o.gp.10.ci": {
+   "text": "[0.0%, 0.0%]",
+   "value": [
+    0.0,
+    0.0
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=R-openai-maxin, policy=O-netloss, K=10"
+  },
+  "o.sm.0.17": {
+   "text": "+1.0%",
+   "value": 0.0103907,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=0.17"
+  },
+  "o.sm.0.17.ci": {
+   "text": "[+0.2%, +2.3%]",
+   "value": [
+    0.00158652,
+    0.0231211
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=0.17"
+  },
+  "o.sm.2": {
+   "text": "−52.0%",
+   "value": -0.520262,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=2"
+  },
+  "o.sm.2.ci": {
+   "text": "[−59.1%, −44.6%]",
+   "value": [
+    -0.590927,
+    -0.446426
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=2"
+  },
+  "o.sm.5": {
+   "text": "−76.0%",
+   "value": -0.759735,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=5"
+  },
+  "o.sm.5.ci": {
+   "text": "[−78.9%, −72.6%]",
+   "value": [
+    -0.789245,
+    -0.725862
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=5"
+  },
+  "o.sm.10": {
+   "text": "−84.9%",
+   "value": -0.848964,
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=10"
+  },
+  "o.sm.10.ci": {
+   "text": "[−86.8%, −82.9%]",
+   "value": [
+    -0.868006,
+    -0.829115
+   ],
+   "source": "results/followup/followup_policies.csv: data=unused, pool=S-mono, policy=O-netloss, K=10"
+  },
+  "o.worst": {
+   "text": "+0.09%",
+   "value": 0.000915138,
+   "source": "results/followup/followup_policies.csv: unused, O-netloss, largest J_vs_A on the two real pools"
+  },
+  "o.agent": {
+   "text": "+5.4%",
+   "value": 0.0536726,
+   "source": "results/followup/followup_policies.csv: agentlogs, R-anthropic-tok30, K=5, O-netloss"
+  },
+  "f1": {
+   "text": "+2.2%",
+   "value": 0.0221352,
+   "source": "results/followup/followup_tests.csv: test=F1, pool=R-anthropic-tok30"
+  },
+  "f1.ci": {
+   "text": "[+0.7%, +3.5%]",
+   "value": [
+    0.00689579,
+    0.0353893
+   ],
+   "source": "results/followup/followup_tests.csv: test=F1, pool=R-anthropic-tok30"
+  },
+  "f2": {
+   "text": "−2.1%",
+   "value": -0.0208829,
+   "source": "results/followup/followup_tests.csv: test=F2, pool=R-anthropic-tok30"
+  },
+  "f2.ci": {
+   "text": "[−3.3%, −1.3%]",
+   "value": [
+    -0.0333672,
+    -0.0134811
+   ],
+   "source": "results/followup/followup_tests.csv: test=F2, pool=R-anthropic-tok30"
+  },
+  "gate.low": {
+   "text": "7%",
+   "value": 0.07452400000000003,
+   "source": "results/heldout/ablation.csv: 1 − forecasts per decision of M, smallest"
+  },
+  "gate.high": {
+   "text": "35%",
+   "value": 0.34714999999999996,
+   "source": "results/heldout/ablation.csv: 1 − forecasts per decision of M, largest"
+  },
+  "syn.scenarios": {
+   "text": "24",
+   "value": 24,
+   "source": "results/heldout/synthetic.csv"
+  },
+  "syn.worse": {
+   "text": "6",
+   "value": 6,
+   "source": "results/heldout/synthetic.csv: M at K=0.5, scenarios with J_low > 0"
+  },
+  "syn.21-retrieval": {
+   "text": "+60.2%",
+   "value": 0.601783,
+   "source": "results/heldout/synthetic.csv: data=21-retrieval, policy=M-hybrid, K=0.5"
+  },
+  "syn.17-adversarial": {
+   "text": "+25.7%",
+   "value": 0.257336,
+   "source": "results/heldout/synthetic.csv: data=17-adversarial, policy=M-hybrid, K=0.5"
+  },
+  "syn.15-expensive-wide": {
+   "text": "+16.5%",
+   "value": 0.164562,
+   "source": "results/heldout/synthetic.csv: data=15-expensive-wide, policy=M-hybrid, K=0.5"
+  },
+  "syn.08-resets": {
+   "text": "−47.0%",
+   "value": -0.470258,
+   "source": "results/heldout/synthetic.csv: data=08-resets, policy=M-hybrid, K=0.5"
+  },
+  "syn.B.0.17": {
+   "text": "+74.8%",
+   "value": 0.74838,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=B-widest, K=0.17"
+  },
+  "syn.J.0.17": {
+   "text": "+1.3%",
+   "value": 0.0128874,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=J-utility+risk, K=0.17"
+  },
+  "syn.M.0.17": {
+   "text": "+1.1%",
+   "value": 0.0112199,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=M-hybrid, K=0.17"
+  },
+  "syn.B.0.5": {
+   "text": "+27.7%",
+   "value": 0.276991,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=B-widest, K=0.5"
+  },
+  "syn.J.0.5": {
+   "text": "−8.4%",
+   "value": -0.0842989,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=J-utility+risk, K=0.5"
+  },
+  "syn.M.0.5": {
+   "text": "−8.3%",
+   "value": -0.0832709,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=M-hybrid, K=0.5"
+  },
+  "syn.B.2": {
+   "text": "−21.9%",
+   "value": -0.2189,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=B-widest, K=2"
+  },
+  "syn.J.2": {
+   "text": "−46.4%",
+   "value": -0.463894,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=J-utility+risk, K=2"
+  },
+  "syn.M.2": {
+   "text": "−49.6%",
+   "value": -0.495943,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=M-hybrid, K=2"
+  },
+  "syn.B.10": {
+   "text": "−44.3%",
+   "value": -0.443365,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=B-widest, K=10"
+  },
+  "syn.J.10": {
+   "text": "−81.7%",
+   "value": -0.816924,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=J-utility+risk, K=10"
+  },
+  "syn.M.10": {
+   "text": "−80.8%",
+   "value": -0.807874,
+   "source": "results/heldout/synthetic.csv: data=synthetic: all S-mono scenarios, policy=M-hybrid, K=10"
+  },
+  "reg.a.cl.0.5": {
+   "text": "5.4%",
+   "value": 0.0540402,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=0.5, A-stateless"
+  },
+  "reg.j.cl.0.5": {
+   "text": "5.4%",
+   "value": 0.0543585,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=0.5, J-utility+risk"
+  },
+  "reg.m.cl.0.5": {
+   "text": "5.4%",
+   "value": 0.0543547,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=0.5, M-hybrid"
+  },
+  "reg.j*.cl.0.5": {
+   "text": "6.6%",
+   "value": 0.0657113,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=0.5, J*-foresight"
+  },
+  "reg.a.cl.2": {
+   "text": "10.0%",
+   "value": 0.0998244,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=2, A-stateless"
+  },
+  "reg.j.cl.2": {
+   "text": "8.1%",
+   "value": 0.0810215,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=2, J-utility+risk"
+  },
+  "reg.m.cl.2": {
+   "text": "8.4%",
+   "value": 0.084017,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=2, M-hybrid"
+  },
+  "reg.j*.cl.2": {
+   "text": "5.6%",
+   "value": 0.0561754,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=2, J*-foresight"
+  },
+  "reg.a.cl.10": {
+   "text": "39.5%",
+   "value": 0.394984,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=10, A-stateless"
+  },
+  "reg.j.cl.10": {
+   "text": "15.1%",
+   "value": 0.150998,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=10, J-utility+risk"
+  },
+  "reg.m.cl.10": {
+   "text": "16.8%",
+   "value": 0.167791,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=10, M-hybrid"
+  },
+  "reg.j*.cl.10": {
+   "text": "7.6%",
+   "value": 0.0763858,
+   "source": "results/heldout/regret.csv: trace, R-anthropic-tok30, K=10, J*-foresight"
+  },
+  "reg.a.gp.0.5": {
+   "text": "0.4%",
+   "value": 0.0035757,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=0.5, A-stateless"
+  },
+  "reg.j.gp.0.5": {
+   "text": "0.4%",
+   "value": 0.00365268,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=0.5, J-utility+risk"
+  },
+  "reg.m.gp.0.5": {
+   "text": "0.4%",
+   "value": 0.00365268,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=0.5, M-hybrid"
+  },
+  "reg.j*.gp.0.5": {
+   "text": "0.4%",
+   "value": 0.00365268,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=0.5, J*-foresight"
+  },
+  "reg.a.gp.2": {
+   "text": "1.0%",
+   "value": 0.00981893,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=2, A-stateless"
+  },
+  "reg.j.gp.2": {
+   "text": "0.8%",
+   "value": 0.00798573,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=2, J-utility+risk"
+  },
+  "reg.m.gp.2": {
+   "text": "0.9%",
+   "value": 0.00937258,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=2, M-hybrid"
+  },
+  "reg.j*.gp.2": {
+   "text": "3.3%",
+   "value": 0.0326298,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=2, J*-foresight"
+  },
+  "reg.a.gp.10": {
+   "text": "9.2%",
+   "value": 0.0922558,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=10, A-stateless"
+  },
+  "reg.j.gp.10": {
+   "text": "3.2%",
+   "value": 0.032002,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=10, J-utility+risk"
+  },
+  "reg.m.gp.10": {
+   "text": "3.0%",
+   "value": 0.0296332,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=10, M-hybrid"
+  },
+  "reg.j*.gp.10": {
+   "text": "0.7%",
+   "value": 0.00668877,
+   "source": "results/heldout/regret.csv: trace, R-openai-maxin, K=10, J*-foresight"
+  },
+  "reg.a.sm.0.5": {
+   "text": "2.5%",
+   "value": 0.0245339,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=0.5, A-stateless"
+  },
+  "reg.j.sm.0.5": {
+   "text": "1.9%",
+   "value": 0.0190661,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=0.5, J-utility+risk"
+  },
+  "reg.m.sm.0.5": {
+   "text": "2.0%",
+   "value": 0.0195749,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=0.5, M-hybrid"
+  },
+  "reg.j*.sm.0.5": {
+   "text": "1.8%",
+   "value": 0.0183881,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=0.5, J*-foresight"
+  },
+  "reg.a.sm.2": {
+   "text": "19.4%",
+   "value": 0.194021,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=2, A-stateless"
+  },
+  "reg.j.sm.2": {
+   "text": "4.5%",
+   "value": 0.0453906,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=2, J-utility+risk"
+  },
+  "reg.m.sm.2": {
+   "text": "4.9%",
+   "value": 0.0488415,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=2, M-hybrid"
+  },
+  "reg.j*.sm.2": {
+   "text": "5.2%",
+   "value": 0.0520744,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=2, J*-foresight"
+  },
+  "reg.a.sm.10": {
+   "text": "122.4%",
+   "value": 1.22393,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=10, A-stateless"
+  },
+  "reg.j.sm.10": {
+   "text": "10.4%",
+   "value": 0.103919,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=10, J-utility+risk"
+  },
+  "reg.m.sm.10": {
+   "text": "10.8%",
+   "value": 0.107789,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=10, M-hybrid"
+  },
+  "reg.j*.sm.10": {
+   "text": "22.6%",
+   "value": 0.225808,
+   "source": "results/heldout/regret.csv: trace, S-mono, K=10, J*-foresight"
+  },
+  "below": {
+   "text": "0",
+   "value": 0,
+   "source": "results/heldout/regret.csv: sum of below_optimum"
+  },
+  "adv.m": {
+   "text": "2.11",
+   "value": 2.1091,
+   "source": "results/robustness/adversary.csv: largest ratio of M"
+  },
+  "adv.a": {
+   "text": "1.22",
+   "value": 1.2201,
+   "source": "results/robustness/adversary.csv: largest ratio of A"
+  }
+ },
+ "tables": {
+  "data": {
+   "repositories": [
+    "186",
+    "10",
+    "4,815"
+   ],
+   "sessions": [
+    "5,087",
+    "809",
+    "9,104"
+   ],
+   "requests": [
+    "377,055",
+    "78,994",
+    "301,382"
+   ],
+   "instructions": [
+    "35,275",
+    "5,295",
+    "9,104"
+   ],
+   "tokens_in": [
+    "47.8",
+    "7.7",
+    "23.6"
+   ],
+   "tokens_out": [
+    "115.7",
+    "31.7",
+    "111.4"
+   ],
+   "repaired": [
+    "196.6",
+    "–",
+    "–"
+   ],
+   "compactions": [
+    "991 + 75",
+    "413",
+    "–"
+   ],
+   "overflow": [
+    "34",
+    "25",
+    "–"
+   ],
+   "failed": [
+    "16,899 / 422,466",
+    "4,454 / 82,701",
+    "–"
+   ],
+   "copied": [
+    "5,723",
+    "1,994",
+    "0"
+   ],
+   "nousage": [
+    "3,382",
+    "901",
+    "–"
+   ]
+  },
+  "splits": [
+   "| `train` | 38 | 1,459 | 106,708 |",
+   "| `dev` | 18 | 331 | 19,260 |",
+   "| `validation` | 23 | 343 | 33,895 |",
+   "| `test` | 30 | 750 | 83,911 |",
+   "| `test-early` | 36 | 783 | 45,917 |",
+   "| `test-later` | 37 | 984 | 58,663 |",
+   "| `unused` | 27 | 437 | 28,701 |"
+  ],
+  "compaction": {
+   "auto": [
+    "528",
+    "163K → 50K",
+    "$0.19",
+    "$0.23",
+    "$0.035",
+    "$0.46 [$0.42, $0.49]",
+    "−$3.68",
+    "95"
+   ],
+   "loop": [
+    "305",
+    "162K → 50K",
+    "$0.19",
+    "$0.23",
+    "$0.035",
+    "$0.45 [$0.42, $0.50]",
+    "−$3.69",
+    "86"
+   ],
+   "manual": [
+    "36",
+    "153K → 53K",
+    "$0.43",
+    "$0.27",
+    "$0.025",
+    "$0.73 [$0.39, $0.83]",
+    "−$2.63",
+    "–"
+   ],
+   "pi": [
+    "97",
+    "108K → 39K",
+    "$0.32",
+    "$0.18",
+    "$0.026",
+    "$0.53 [$0.49, $0.80]",
+    "−$3.05",
+    "–"
+   ]
+  },
+  "forecast": [
+   "| `test` | 22,763 | 5.9% | 0.0375 | 0.0347 | −0.0028 [−0.0052, −0.0009] | 0.0348 | 0.0129 | 0.0118 |",
+   "| `test-early` | 19,428 | 5.0% | 0.0300 | 0.0277 | −0.0023 [−0.0036, −0.0008] | 0.0276 | 0.0077 | 0.0029 |",
+   "| `test-later` | 27,760 | 4.1% | 0.0287 | 0.0264 | −0.0023 [−0.0039, −0.0009] | 0.0266 | 0.0054 | 0.0023 |",
+   "| `pi` | 26,580 | 5.8% | 0.0436 | 0.0398 | −0.0037 [−0.0072, −0.0023] | 0.0399 | 0.0194 | 0.0192 |",
+   "| `agentlogs` | 48,141 | 11.8% | 0.0703 | 0.0523 | −0.0180 [−0.0192, −0.0167] | 0.0532 | 0.0710 | 0.0291 |"
+  ],
+  "main": [
+   "| Haiku 4.5 / Sonnet 5.6 | $0.17 | +4.9% | 0.0% | 0.0% | **0.0%** [0.0%, 0.0%] | 1 |",
+   "| Haiku 4.5 / Sonnet 5.6 | $0.5 | +4.1% | 0.0% | 0.0% | **0.0%** [0.0%, +0.2%] | 1 |",
+   "| Haiku 4.5 / Sonnet 5.6 | $2 | +1.2% | 0.0% | +14.7% | **+13.6%** [+3.0%, +24.8%] | 1 |",
+   "| Haiku 4.5 / Sonnet 5.6 | $10 | −5.3% | 0.0% | −22.3% | **−22.3%** [−31.5%, −15.8%] | 0.0062 |",
+   "| GPT-5.4 mini / GPT-5.4 | $0.17 | +2.6% | 0.0% | 0.0% | **0.0%** [0.0%, 0.0%] | 1 |",
+   "| GPT-5.4 mini / GPT-5.4 | $0.5 | +2.4% | 0.0% | 0.0% | **0.0%** [0.0%, 0.0%] | 1 |",
+   "| GPT-5.4 mini / GPT-5.4 | $2 | +1.8% | 0.0% | +11.9% | **+5.8%** [0.0%, +22.0%] | 1 |",
+   "| GPT-5.4 mini / GPT-5.4 | $10 | −0.3% | 0.0% | +28.6% | **+30.6%** [+3.9%, +66.3%] | 1 |",
+   "| S-mono | $0.17 | +8.4% | +2.2% | +2.3% | **+2.8%** [+1.2%, +7.8%] | 0.0039 |",
+   "| S-mono | $0.5 | +4.9% | +1.4% | +4.5% | **+4.9%** [+1.5%, +10.4%] | 1 |",
+   "| S-mono | $2 | −2.4% | −0.4% | −22.2% | **−24.5%** [−37.1%, −14.7%] | 0.0015 |",
+   "| S-mono | $10 | −9.0% | −2.0% | −65.8% | **−66.7%** [−76.2%, −59.5%] | 0.0015 |"
+  ],
+  "mj": [
+   "| Haiku 4.5 / Sonnet 5.6 | $2 | −0.9% [−1.9%, 0.0%] | 0.104 | 1 |",
+   "| Haiku 4.5 / Sonnet 5.6 | $10 | 0.0% [−0.9%, +1.3%] | 0.980 | 1 |",
+   "| GPT-5.4 mini / GPT-5.4 | $2 | −5.5% [−15.5%, −0.1%] | 0.065 | 1 |",
+   "| GPT-5.4 mini / GPT-5.4 | $10 | +1.6% [−4.5%, +8.7%] | 0.620 | 1 |",
+   "| S-mono | $2 | −2.9% [−5.6%, −0.2%] | 0.082 | 1 |",
+   "| S-mono | $10 | −2.7% [−5.6%, +0.3%] | 0.171 | 1 |"
+  ],
+  "breakeven": [
+   "| Haiku 4.5 / Sonnet 5.6 | $2.87 [$1.47, $6.61] | $4.77 [$2.91, $6.16] | $5.11 [$2.79, $6.41] | $5.03 [$2.69, $6.35] | 29× | $210 |",
+   "| GPT-5.4 mini / GPT-5.4 | $8.38 [$5.82, $23.20] | $22.84 [$10.84, $43.94] | $24.01 [$9.91, $40.91] | $24.59 [$12.23, $42.18] | 143× | $1,026 |",
+   "| S-mono | $1.30 [$1.05, $1.83] | $2.04 [$1.18, $2.71] | $0.72 [$0.56, $0.91] | $0.88 [$0.59, $1.19] | 5× | $37 |"
+  ],
+  "transfer": [
+   "| `test-early` | Haiku 4.5 / Sonnet 5.6 | 0.0% [0.0%, 0.0%] | +0.5% [−0.7%, +1.6%] | −17.9% [−27.6%, −9.5%] |",
+   "| `test-early` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +0.5% [0.0%, +1.0%] |",
+   "| `test-early` | S-mono | +2.0% [+0.9%, +3.2%] | −53.1% [−57.4%, −45.2%] | −84.6% [−85.5%, −82.6%] |",
+   "| `test-later` | Haiku 4.5 / Sonnet 5.6 | +0.2% [0.0%, +0.3%] | +0.7% [−1.0%, +3.5%] | −32.3% [−39.0%, −24.2%] |",
+   "| `test-later` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +4.1% [−4.0%, +20.2%] |",
+   "| `test-later` | S-mono | +4.6% [+1.7%, +8.3%] | −43.6% [−47.3%, −35.2%] | −79.2% [−82.6%, −74.8%] |",
+   "| `pi` | Haiku 4.5 / Sonnet 5.6 | +0.5% [0.0%, +1.2%] | −1.0% [−4.2%, −0.1%] | −35.1% [−39.5%, −15.0%] |",
+   "| `pi` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +1.5% [0.0%, +2.0%] |",
+   "| `pi` | S-mono | +8.9% [+1.8%, +12.1%] | −51.9% [−61.5%, −46.5%] | −82.8% [−85.9%, −81.4%] |",
+   "| `agentlogs` | Haiku 4.5 / Sonnet 5.6 | 0.0% [0.0%, 0.0%] | +19.8% [+14.6%, +25.7%] | −6.1% [−15.9%, +4.8%] |",
+   "| `agentlogs` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +1.3% [+0.6%, +2.1%] |",
+   "| `agentlogs` | S-mono | 0.0% [0.0%, +0.1%] | −55.6% [−57.5%, −53.7%] | −85.2% [−86.2%, −84.1%] |"
+  ],
+  "follow": [
+   "| `unused` | Haiku 4.5 / Sonnet 5.6 | +0.1% [0.0%, +0.3%] | +0.1% [0.0%, +0.2%] | −16.2% [−20.3%, −10.1%] | −30.4% [−39.0%, −18.9%] |",
+   "| `unused` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |",
+   "| `unused` | S-mono | +1.0% [+0.2%, +2.3%] | −52.0% [−59.1%, −44.6%] | −76.0% [−78.9%, −72.6%] | −84.9% [−86.8%, −82.9%] |",
+   "| `test` | Haiku 4.5 / Sonnet 5.6 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +0.1% [−8.8%, +7.9%] | −20.8% [−32.3%, −13.7%] |",
+   "| `test` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |",
+   "| `test` | S-mono | +2.2% [+0.7%, +6.9%] | −30.2% [−40.7%, −24.2%] | −54.0% [−64.5%, −46.5%] | −66.0% [−76.1%, −58.1%] |",
+   "| `pi` | Haiku 4.5 / Sonnet 5.6 | +0.5% [0.0%, +1.2%] | −0.1% [−0.3%, 0.0%] | −10.6% [−12.7%, −2.8%] | −26.8% [−31.6%, −6.7%] |",
+   "| `pi` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |",
+   "| `pi` | S-mono | +4.3% [+1.3%, +5.7%] | −48.4% [−59.9%, −41.4%] | −72.6% [−77.9%, −69.3%] | −82.3% [−85.8%, −80.9%] |",
+   "| `agentlogs` | Haiku 4.5 / Sonnet 5.6 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | +5.4% [−0.4%, +10.4%] | −2.1% [−11.2%, +7.6%] |",
+   "| `agentlogs` | GPT-5.4 mini / GPT-5.4 | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] | 0.0% [0.0%, 0.0%] |",
+   "| `agentlogs` | S-mono | 0.0% [0.0%, +0.1%] | −55.5% [−57.4%, −53.6%] | −78.0% [−79.2%, −76.7%] | −87.3% [−88.2%, −86.2%] |"
+  ],
+  "ablation": {
+   "no overflow term": [
+    "−12.0%*",
+    "+28.7%*",
+    "−5.5%",
+    "−23.5%*",
+    "+31.9%*",
+    "+194.7%*"
+   ],
+   "added term, curve": [
+    "+0.9%*",
+    "0.0%",
+    "+5.8%*",
+    "−1.6%",
+    "+2.9%*",
+    "+2.8%"
+   ],
+   "added term, logistic": [
+    "+0.1%",
+    "−2.5%",
+    "+5.5%*",
+    "−2.2%",
+    "+2.5%",
+    "−1.2%"
+   ],
+   "forecast from the curve only": [
+    "−0.7%",
+    "+1.7%",
+    "−5.5%",
+    "−4.6%*",
+    "+6.1%*",
+    "+2.7%"
+   ],
+   "forecast without the session's past": [
+    "−1.3%*",
+    "+1.3%",
+    "0.0%",
+    "−5.3%*",
+    "+0.6%*",
+    "+1.1%"
+   ],
+   "interval, z=1": [
+    "−1.4%*",
+    "+0.5%",
+    "0.0%",
+    "−3.4%*",
+    "−0.3%",
+    "−0.5%"
+   ],
+   "10 requests after the loop": [
+    "−1.5%*",
+    "0.0%*",
+    "−5.5%",
+    "−2.6%",
+    "−2.5%*",
+    "−0.6%*"
+   ],
+   "40 requests after the loop": [
+    "−7.1%*",
+    "+0.9%",
+    "−5.5%",
+    "−15.2%*",
+    "−7.7%*",
+    "−1.1%"
+   ],
+   "margin $0.10": [
+    "−1.0%*",
+    "+0.8%",
+    "0.0%",
+    "−2.9%*",
+    "−0.3%",
+    "−0.6%*"
+   ],
+   "gate off": [
+    "0.0%",
+    "0.0%",
+    "0.0%",
+    "0.0%",
+    "0.0%",
+    "0.0%"
+   ]
+  },
+  "sensitivity": {
+   "reserve-0": [
+    "0.0%",
+    "−19.9%",
+    "+0.5%",
+    "+14.8%",
+    "−0.9%",
+    "−70.5%"
+   ],
+   "reserve-8000": [
+    "+0.3%",
+    "−17.6%",
+    "+0.2%",
+    "+22.6%",
+    "+2.1%",
+    "−62.0%"
+   ],
+   "reserve-64000": [
+    "+0.1%",
+    "−36.9%",
+    "0.0%",
+    "+26.4%",
+    "−25.6%",
+    "−86.9%"
+   ],
+   "reserve-128000": [
+    "+2.7%",
+    "−82.2%",
+    "0.0%",
+    "+8.2%",
+    "+0.9%",
+    "−32.4%"
+   ],
+   "unlocked": [
+    "0.0%",
+    "0.0%",
+    "0.0%",
+    "0.0%",
+    "+0.1%",
+    "+0.1%"
+   ],
+   "recorded": [
+    "0.0%",
+    "−21.2%",
+    "0.0%",
+    "+30.7%",
+    "+4.8%",
+    "−67.0%"
+   ],
+   "keep": [
+    "0.0%",
+    "−18.7%",
+    "0.0%",
+    "−5.7%",
+    "−0.5%",
+    "−50.2%"
+   ],
+   "exact": [
+    "0.0%",
+    "−22.3%",
+    "0.0%",
+    "+30.1%",
+    "+4.9%",
+    "−66.7%"
+   ],
+   "client-v01": [
+    "0.0%",
+    "−17.2%",
+    "0.0%",
+    "+33.9%",
+    "+8.8%",
+    "−58.0%"
+   ]
+  },
+  "synthetic": [
+   "| `synthetic` | $0.17 | +74.8% [+73.3%, +76.4%] | +1.3% [+1.2%, +1.4%] | +1.1% [+1.0%, +1.2%] |",
+   "| `synthetic` | $0.5 | +27.7% [+26.8%, +28.6%] | −8.4% [−8.6%, −8.3%] | −8.3% [−8.5%, −8.2%] |",
+   "| `synthetic` | $2 | −21.9% [−22.1%, −21.7%] | −46.4% [−46.6%, −46.2%] | −49.6% [−49.7%, −49.5%] |",
+   "| `synthetic` | $10 | −44.3% [−44.5%, −44.2%] | −81.7% [−81.8%, −81.6%] | −80.8% [−80.9%, −80.7%] |",
+   "| `synthetic-transfer` | $0.17 | +76.3% [+72.7%, +79.9%] | +0.9% [+0.7%, +1.2%] | −1.3% [−1.5%, −1.0%] |",
+   "| `synthetic-transfer` | $0.5 | +28.6% [+26.6%, +30.7%] | −8.4% [−8.6%, −8.2%] | −8.7% [−8.9%, −8.4%] |",
+   "| `synthetic-transfer` | $2 | −21.6% [−22.1%, −21.0%] | −43.0% [−43.5%, −42.5%] | −46.5% [−46.8%, −46.2%] |",
+   "| `synthetic-transfer` | $10 | −44.4% [−44.8%, −44.0%] | −78.3% [−78.6%, −78.1%] | −79.6% [−79.8%, −79.4%] |"
+  ],
+  "regret": [
+   "| `test` | Haiku 4.5 / Sonnet 5.6 | $0.5 | 5.4% | 5.5% | 5.4% | 5.4% | 6.6% |",
+   "| `test` | Haiku 4.5 / Sonnet 5.6 | $2 | 10.0% | 10.0% | 8.1% | 8.4% | 5.6% |",
+   "| `test` | Haiku 4.5 / Sonnet 5.6 | $10 | 39.5% | 38.9% | 15.1% | 16.8% | 7.6% |",
+   "| `test` | GPT-5.4 mini / GPT-5.4 | $0.5 | 0.4% | 0.8% | 0.4% | 0.4% | 0.4% |",
+   "| `test` | GPT-5.4 mini / GPT-5.4 | $2 | 1.0% | 1.4% | 0.8% | 0.9% | 3.3% |",
+   "| `test` | GPT-5.4 mini / GPT-5.4 | $10 | 9.2% | 9.3% | 3.2% | 3.0% | 0.7% |",
+   "| `test` | S-mono | $0.5 | 2.5% | 2.9% | 1.9% | 2.0% | 1.8% |",
+   "| `test` | S-mono | $2 | 19.4% | 19.1% | 4.5% | 4.9% | 5.2% |",
+   "| `test` | S-mono | $10 | 122.4% | 117.9% | 10.4% | 10.8% | 22.6% |",
+   "| `synthetic` | S-mono | $0.5 | 14.8% | 17.9% | 10.5% | 9.4% | 24.5% |",
+   "| `synthetic` | S-mono | $2 | 70.6% | 53.9% | 19.1% | 19.1% | 31.1% |",
+   "| `synthetic` | S-mono | $10 | 355.6% | 245.4% | 42.1% | 35.7% | 74.3% |"
+  ],
+  "adversary": [
+   "| A-stateless | 1.17 | 1.05 | 1.17 | 1.22 |",
+   "| B-widest | 1.36 | 2.51 | 2.11 | 4.00 |",
+   "| H-quantile | 1.17 | 1.05 | 1.17 | 1.22 |",
+   "| I-utility | 1.36 | 2.51 | 2.11 | 4.00 |",
+   "| J-utility+risk | 1.36 | 2.51 | 2.11 | 4.00 |",
+   "| M-hybrid | 1.36 | 1.09 | 2.11 | 1.23 |",
+   "| O-netloss | 1.36 | 2.51 | 2.11 | 4.00 |"
+  ]
+ }
+}

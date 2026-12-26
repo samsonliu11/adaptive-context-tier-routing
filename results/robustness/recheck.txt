@@ -1,0 +1,29 @@
+same heldout/ablation-curve.csv, byte for byte
+same heldout/ablation-nosession.csv, byte for byte
+same heldout/ablation.csv, byte for byte
+same heldout/agentlogs.csv on all 808920 rows, 0 of them up to the ninth digit; 77040 new rows of O-netloss
+same heldout/client-v01.csv, byte for byte
+same heldout/early.csv on all 12264 rows, 1 of them up to the ninth digit; 1168 new rows of O-netloss
+same heldout/exact.csv, byte for byte
+same heldout/keep.csv, byte for byte
+same heldout/main.csv on all 43920 rows, 3 of them up to the ninth digit; 5040 new rows of O-netloss
+same heldout/oracle-synthetic.csv on all 110400 rows, 0 of them up to the ninth digit; 9600 new rows of O-netloss
+same heldout/oracle.csv on all 103500 rows, 0 of them up to the ninth digit; 9000 new rows of O-netloss
+same heldout/pi.csv on all 1680 rows, 3 of them up to the ninth digit; 160 new rows of O-netloss
+same heldout/recorded.csv, byte for byte
+same heldout/reserve-0.csv on all 1440 rows, 2 of them up to the ninth digit
+same heldout/reserve-128000.csv, byte for byte
+same heldout/reserve-64000.csv, byte for byte
+same heldout/reserve-8000.csv, byte for byte
+same heldout/starts-agentlogs.csv, byte for byte
+same heldout/starts-pi.csv, byte for byte
+same heldout/starts-swechat.csv, byte for byte
+same heldout/synthetic-transfer.csv on all 42336 rows, 2259 of them up to the ninth digit; 4032 new rows of O-netloss
+same heldout/synthetic.csv on all 42336 rows, 537 of them up to the ninth digit; 4032 new rows of O-netloss
+same heldout/unlocked.csv, byte for byte
+same followup/agentlogs.csv, byte for byte
+same followup/early.csv, byte for byte
+same followup/pi.csv, byte for byte
+same followup/synthetic.csv on all 21168 rows, 1246 of them up to the ninth digit
+same followup/test.csv, byte for byte
+same followup/unused.csv, byte for byte

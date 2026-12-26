@@ -1,0 +1,32 @@
+go version go1.27.5 darwin/amd64
+--- PASS: TestRouterParityFile (0.00s)
+ok  	actr/algorithms	3.168s
+--- PASS: TestForecastMatchesTheFit (0.01s)
+--- PASS: TestLoopsTrackGrowth (0.00s)
+ok  	actr/src/actr	5.846s
+--- PASS: TestMatchesV01 (0.29s)
+--- PASS: TestHardLimitsDeterminismAndNoFuture (0.95s)
+--- PASS: TestGateChangesNoDecision (2.42s)
+--- PASS: TestOraclePricesRequestsBeyondEveryWindow (0.00s)
+--- PASS: TestOracleIsALowerBound (1.20s)
+--- PASS: TestSessionsAreIsolated (0.29s)
+--- PASS: TestCostOnlyPoliciesIgnoreTheCurrency (0.15s)
+--- PASS: TestMoreLossMoreProtection (0.29s)
+--- PASS: TestDecisionsDoNotAllocate (0.07s)
+--- PASS: TestNoForecastFallsBackToTheUtility (0.13s)
+--- PASS: TestWindowBoundary (0.00s)
+--- PASS: TestCandidateOrderDoesNotMatter (0.53s)
+--- PASS: TestLongSessionAndRestart (0.80s)
+--- PASS: FuzzForecast (0.00s)
+    --- PASS: FuzzForecast/seed#0 (0.00s)
+--- PASS: FuzzChoice (0.00s)
+    --- PASS: FuzzChoice/seed#0 (0.00s)
+    --- PASS: FuzzChoice/seed#1 (0.00s)
+    --- PASS: FuzzChoice/seed#2 (0.00s)
+    --- PASS: FuzzChoice/seed#3 (0.00s)
+ok  	actr/tests	14.867s
+
+# go test -race -short ./...
+ok  	actr/algorithms	12.748s
+ok  	actr/src/actr	13.643s
+ok  	actr/tests	25.656s

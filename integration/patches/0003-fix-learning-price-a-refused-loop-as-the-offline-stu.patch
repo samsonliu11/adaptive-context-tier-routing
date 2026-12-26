@@ -1,0 +1,351 @@
+From 9777a23288e50467aea14adbf30b3f2195853289 Mon Sep 17 00:00:00 2001
+From: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 02:55:54 -0600
+Subject: [PATCH 3/3] fix(learning): price a refused loop as the offline study
+ does
+
+The room leaves out the output limit, what a compaction saves is priced over
+the whole ladder, and testdata holds the study's own prices to compare with.
+
+Signed-off-by: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+---
+ .../pkg/extproc/session_policy_decision.go    |  9 ++-
+ .../pkg/sessionpolicy/overflow_risk.go        | 48 ++++++------
+ .../pkg/sessionpolicy/overflow_risk_test.go   | 75 +++++++++++++++----
+ .../testdata/overflow_risk_parity.json        |  1 +
+ .../docs/tutorials/learning/session-memory.md | 20 +++--
+ .../tutorials/learning/session-memory.md      | 10 +--
+ 6 files changed, 110 insertions(+), 53 deletions(-)
+ create mode 100644 src/semantic-router/pkg/sessionpolicy/testdata/overflow_risk_parity.json
+
+diff --git a/src/semantic-router/pkg/extproc/session_policy_decision.go b/src/semantic-router/pkg/extproc/session_policy_decision.go
+index b3337378f..622cb1171 100644
+--- a/src/semantic-router/pkg/extproc/session_policy_decision.go
++++ b/src/semantic-router/pkg/extproc/session_policy_decision.go
+@@ -154,14 +154,14 @@ func (r *OpenAIRouter) decideSessionPolicy(ctx *RequestContext, request *routing
+ 	if override := decision.SessionPolicy; override != nil && override.ValueUSD != nil {
+ 		params.ValueUSD = *override.ValueUSD
+ 	}
+-	situation.OverflowRisk = overflowRiskOf(ctx, request.policy.OverflowRisk)
++	situation.OverflowRisk = r.overflowRiskOf(ctx, refs, request.policy.OverflowRisk)
+ 	trace := request.memory.Decide(situation, params, loadSessionPriors(request.policy))
+ 	return &trace
+ }
+ 
+ // overflowRiskOf is the policy's overflow risk for the request, nil when it is
+ // off or the request was not counted.
+-func overflowRiskOf(ctx *RequestContext, risk config.SessionOverflowRisk) *sessionpolicy.OverflowRisk {
++func (r *OpenAIRouter) overflowRiskOf(ctx *RequestContext, refs []config.ModelRef, risk config.SessionOverflowRisk) *sessionpolicy.OverflowRisk {
+ 	if risk.Mode == config.OverflowRiskModeDisabled || ctx.VSRContextTokenCount <= 0 {
+ 		return nil
+ 	}
+@@ -170,7 +170,10 @@ func overflowRiskOf(ctx *RequestContext, risk config.SessionOverflowRisk) *sessi
+ 		RequestsAfter: risk.RequestsAfter, CompactedTokens: risk.CompactedTokens, Tokens: ctx.VSRContextTokenCount,
+ 	}
+ 	if ctx.SemanticRequest != nil && ctx.SemanticRequest.Sampling.MaxOutputTokens != nil {
+-		priced.Tokens += int(max(*ctx.SemanticRequest.Sampling.MaxOutputTokens, 0))
++		priced.Reserve = int(max(*ctx.SemanticRequest.Sampling.MaxOutputTokens, 0))
++	}
++	for _, ref := range refs {
++		priced.Ladder = append(priced.Ladder, r.policyStep(ref))
+ 	}
+ 	for _, point := range risk.Growth {
+ 		priced.Growth = append(priced.Growth, sessionpolicy.LoopGrowth{Tokens: point.Tokens, Share: point.Share})
+diff --git a/src/semantic-router/pkg/sessionpolicy/overflow_risk.go b/src/semantic-router/pkg/sessionpolicy/overflow_risk.go
+index a262863aa..8472370af 100644
+--- a/src/semantic-router/pkg/sessionpolicy/overflow_risk.go
++++ b/src/semantic-router/pkg/sessionpolicy/overflow_risk.go
+@@ -22,8 +22,11 @@ type OverflowRisk struct {
+ 	// comes off the loss.
+ 	RequestsAfter   float64
+ 	CompactedTokens int
+-	// Tokens is the instruction's prompt with its output limit.
+-	Tokens int
++	// Ladder is every step the session could hold, for what a request costs
++	// on the cheapest one that takes it.
++	Ladder []Step
++	// Tokens is the instruction's prompt, and Reserve its output limit.
++	Tokens, Reserve int
+ }
+ 
+ // LoopGrowth is the share of tool loops that grow the prompt by more than
+@@ -50,6 +53,7 @@ type OverflowTrace struct {
+ 	Mode          string `json:"mode"`
+ 	CalibrationID string `json:"calibration_id"`
+ 	Tokens        int    `json:"tokens"`
++	Reserve       int    `json:"reserve"`
+ 	// Chance is that the instruction's loop outgrows the step's window, and
+ 	// CostUSD the expected loss.
+ 	Chance  map[string]float64 `json:"chance"`
+@@ -60,14 +64,16 @@ type OverflowTrace struct {
+ 
+ // price is the trace of the risk, and the actions' terms with it.
+ func (r *OverflowRisk) price(actions map[string]Terms, steps map[string]Step, p Params) (*OverflowTrace, map[string]Terms) {
+-	trace := &OverflowTrace{Mode: "shadow", CalibrationID: r.CalibrationID, Tokens: r.Tokens, Chance: map[string]float64{}, CostUSD: map[string]float64{}}
++	trace := &OverflowTrace{Mode: "shadow", CalibrationID: r.CalibrationID, Tokens: r.Tokens, Reserve: r.Reserve, Chance: map[string]float64{}, CostUSD: map[string]float64{}}
+ 	if r.Apply {
+ 		trace.Mode = "apply"
+ 	}
+ 	priced := maps.Clone(actions)
+ 	for action, terms := range actions {
+ 		chance := r.chance(steps[action].Window)
+-		terms.Overflow = round(chance * r.loss(steps[action], steps, p))
++		if chance > 0 {
++			terms.Overflow = round(chance * r.loss(steps[action].Window, p))
++		}
+ 		terms.U = round(terms.U - terms.Overflow)
+ 		trace.Chance[action], trace.CostUSD[action] = round(chance), terms.Overflow
+ 		priced[action] = terms
+@@ -76,21 +82,21 @@ func (r *OverflowRisk) price(actions map[string]Terms, steps map[string]Step, p
+ }
+ 
+ // chance is that a loop outgrows window, interpolated between the curve's
+-// points on a log scale. A model without a declared window holds any prompt.
++// points on a log scale, and towards certainty below the first. A model
++// without a declared window holds any prompt.
+ func (r *OverflowRisk) chance(window int) float64 {
+-	room := window - r.Tokens
++	room := window - r.Reserve - r.Tokens
+ 	switch {
+ 	case window <= 0 || len(r.Growth) == 0:
+ 		return 0
+ 	case room < 0:
+ 		return 1
++	case room < r.Growth[0].Tokens:
++		return 1 - float64(room)/float64(r.Growth[0].Tokens)*(1-r.Growth[0].Share)
+ 	}
+ 	last := r.Growth[0]
+-	for _, point := range r.Growth {
+-		if room <= point.Tokens {
+-			if point.Tokens == last.Tokens {
+-				break
+-			}
++	for _, point := range r.Growth[1:] {
++		if room < point.Tokens {
+ 			at := math.Log(float64(room)/float64(last.Tokens)) / math.Log(float64(point.Tokens)/float64(last.Tokens))
+ 			return last.Share + at*(point.Share-last.Share)
+ 		}
+@@ -99,22 +105,22 @@ func (r *OverflowRisk) chance(window int) float64 {
+ 	return last.Share
+ }
+ 
+-// loss is what a loop refused on step costs, less what the compacted history
++// loss is what a loop refused at window costs, less what the compacted history
+ // saves afterwards. The relief never turns the loss into a gain.
+-func (r *OverflowRisk) loss(step Step, steps map[string]Step, p Params) float64 {
+-	request := func(tokens int, holds func(window int) bool) float64 {
++func (r *OverflowRisk) loss(window int, p Params) float64 {
++	request := func(tokens int) float64 { // on the cheapest step that holds it, from a warm cache
+ 		cheapest := math.Inf(1)
+-		for _, other := range steps {
+-			if holds(other.Window) {
+-				cheapest = min(cheapest, float64(tokens)*other.Prices.CacheRead+p.NewTokensPerRequest*other.Prices.CacheWrite+p.OutputPerRequest*other.Prices.Output)
++		for _, step := range r.Ladder {
++			if step.Window <= 0 || tokens+r.Reserve <= step.Window {
++				added := min(p.NewTokensPerRequest, float64(tokens))
++				cheapest = min(cheapest, (float64(tokens)-added)*step.Prices.CacheRead+added*step.Prices.CacheWrite+p.OutputPerRequest*step.Prices.Output)
+ 			}
+ 		}
+ 		return cheapest
+ 	}
+-	beyond := request(step.Window, func(window int) bool { return window <= 0 || window > step.Window })
+-	if math.IsInf(beyond, 1) { // No wider step: the history is compacted either way.
++	beyond, compacted := request(window-r.Reserve+1), request(r.CompactedTokens)
++	if math.IsInf(beyond, 1) || math.IsInf(compacted, 1) { // The history is compacted on every step, or on none.
+ 		return r.LossUSD
+ 	}
+-	compacted := request(r.CompactedTokens, func(window int) bool { return window <= 0 || window >= r.CompactedTokens })
+-	return max(0, r.LossUSD-r.RequestsAfter*max(0, beyond-compacted))
++	return max(0, r.LossUSD-r.RequestsAfter*(beyond-compacted))
+ }
+diff --git a/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go b/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
+index 676f75021..2f6a6617d 100644
+--- a/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
++++ b/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
+@@ -2,7 +2,10 @@ package sessionpolicy
+ 
+ import (
+ 	"encoding/json"
++	"math"
+ 	"math/rand/v2"
++	"os"
++	"strconv"
+ 	"testing"
+ 	"time"
+ 
+@@ -21,8 +24,20 @@ func windowed(held, fresh Step, now time.Time) Situation {
+ 	return s
+ }
+ 
++func windowedLadder() []Step {
++	var steps []Step
++	for _, step := range ladder {
++		step.Window = 1_000_000
++		if step.Model == "haiku" {
++			step.Window = 200_000
++		}
++		steps = append(steps, step)
++	}
++	return steps
++}
++
+ func riskOf(loss float64, tokens int, apply bool) *OverflowRisk {
+-	return &OverflowRisk{Apply: apply, CalibrationID: DefaultGrowthCalibration, LossUSD: loss, Growth: DefaultLoopGrowth(), RequestsAfter: 70, CompactedTokens: 55_000, Tokens: tokens}
++	return &OverflowRisk{Apply: apply, CalibrationID: DefaultGrowthCalibration, LossUSD: loss, Growth: DefaultLoopGrowth(), RequestsAfter: 70, CompactedTokens: 55_000, Tokens: tokens, Ladder: windowedLadder()}
+ }
+ 
+ // The chance follows the curve between its points, is sure once the prompt
+@@ -31,7 +46,7 @@ func TestTheOverflowChanceFollowsTheGrowthCurve(t *testing.T) {
+ 	risk := riskOf(1, 100_000, false)
+ 	require.InDelta(t, 0.101, risk.chance(132_768), 1e-9)
+ 	require.InDelta(t, (0.101+0.033)/2, risk.chance(100_000+46341), 1e-6, "halfway on the log scale")
+-	require.InDelta(t, 0.749, risk.chance(100_010), 1e-9)
++	require.InDelta(t, 1-0.251/2, risk.chance(100_256), 1e-9, "no room at all is certain to be outgrown")
+ 	require.InDelta(t, 1, risk.chance(99_999), 0)
+ 	require.Zero(t, risk.chance(0))
+ 	require.Zero(t, risk.chance(2_000_000))
+@@ -43,21 +58,49 @@ func TestTheOverflowChanceFollowsTheGrowthCurve(t *testing.T) {
+ 	}
+ }
+ 
+-// What the compacted history saves comes off the loss, never below zero; on
+-// the widest step nothing does, because no other step would avoid it.
+-func TestACompactionsReliefComesOffTheLoss(t *testing.T) {
+-	steps := map[string]Step{"narrow": haiku, "wide": opusHigh}
+-	narrow, wide := haiku, opusHigh
+-	narrow.Window, wide.Window = 200_000, 1_000_000
+-	steps["narrow"], steps["wide"] = narrow, wide
+-	p := DefaultParams()
+-	request := func(tokens float64, prices Prices) float64 {
+-		return tokens*prices.CacheRead + p.NewTokensPerRequest*prices.CacheWrite + p.OutputPerRequest*prices.Output
++// The terms are the ones the offline study evaluated: testdata holds 60 priced
++// decisions of its simulator, over random ladders, prompts, output limits and
++// losses.
++func TestTheOverflowPriceIsTheStudysPrice(t *testing.T) {
++	raw, err := os.ReadFile("testdata/overflow_risk_parity.json")
++	require.NoError(t, err)
++	var study struct {
++		Tail  []float64 // at 512·2^(i/2) tokens
++		Cases []struct {
++			Tokens, Reserve int
++			Loss            float64
++			Windows         []int
++			Prices          [][3]float64
++			Chance, Price   []float64
++		}
++	}
++	require.NoError(t, json.Unmarshal(raw, &study))
++	require.Len(t, study.Cases, 60)
++	var growth []LoopGrowth
++	for i, share := range study.Tail {
++		growth = append(growth, LoopGrowth{Tokens: int(math.Round(512 * math.Pow(2, float64(i)/2))), Share: share})
++	}
++	full, short, farthest := &OverflowRisk{Growth: growth}, &OverflowRisk{Growth: DefaultLoopGrowth()}, 0.0
++	for room := 1; room < 1_000_000; room += 7 {
++		farthest = max(farthest, math.Abs(full.chance(room)-short.chance(room)))
++	}
++	require.Less(t, farthest, 0.01, "the default curve keeps every other point")
++	for index, c := range study.Cases {
++		risk := &OverflowRisk{LossUSD: c.Loss, Growth: growth, RequestsAfter: 70, CompactedTokens: 54_736, Tokens: c.Tokens, Reserve: c.Reserve}
++		steps, actions := map[string]Step{}, map[string]Terms{}
++		for model, window := range c.Windows {
++			name := strconv.Itoa(model)
++			steps[name] = Step{Model: name, Window: window, Prices: Prices{CacheRead: c.Prices[model][0] / 1e6, CacheWrite: c.Prices[model][1] / 1e6, Output: c.Prices[model][2] / 1e6}}
++			actions[name] = Terms{}
++			risk.Ladder = append(risk.Ladder, steps[name])
++		}
++		trace, _ := risk.price(actions, steps, DefaultParams())
++		for model := range c.Windows {
++			name := strconv.Itoa(model)
++			require.InDelta(t, c.Chance[model], trace.Chance[name], 2e-5, "case %d model %s", index, name)
++			require.InDelta(t, c.Price[model], trace.CostUSD[name], 2e-5*(1+c.Loss), "case %d model %s", index, name)
++		}
+ 	}
+-	relief := 70 * (request(200_000, wide.Prices) - request(55_000, narrow.Prices))
+-	require.InDelta(t, 10-relief, riskOf(10, 0, false).loss(narrow, steps, p), 1e-9)
+-	require.Zero(t, riskOf(relief/2, 0, false).loss(narrow, steps, p))
+-	require.InDelta(t, 0.5, riskOf(0.5, 0, false).loss(wide, steps, p), 1e-9)
+ }
+ 
+ // Shadow leaves the whole decision as it is without the risk, and records the
+diff --git a/src/semantic-router/pkg/sessionpolicy/testdata/overflow_risk_parity.json b/src/semantic-router/pkg/sessionpolicy/testdata/overflow_risk_parity.json
+new file mode 100644
+index 000000000..582c40c12
+--- /dev/null
++++ b/src/semantic-router/pkg/sessionpolicy/testdata/overflow_risk_parity.json
+@@ -0,0 +1 @@
++{"Tail":[0.748959,0.721991,0.687169,0.642316,0.588948,0.538039,0.471896,0.405659,0.337528,0.27025,0.205242,0.151117,0.100871,0.059141,0.033119,0.018357,0.006813,0.002176,0.000379,0.000284,0.000095,0,0,0],"Cases":[{"Tokens":288014,"Reserve":32000,"Loss":10,"Windows":[400000,262144],"Prices":[[0.30000000000000004,3.7500000000000004,10],[0.2,2.5,15]],"Chance":[0.02463203433094851,1],"Price":[0.2463203433094851,6.0225089999999994]},{"Tokens":156168,"Reserve":0,"Loss":10,"Windows":[262144,1000000,200000],"Prices":[[0.8,10,10],[0.30000000000000004,3.7500000000000004,25],[0.1,1.25,20]],"Chance":[0.01389228748216216,0,0.0658430977019829],"Price":[0.061495697014551376,0,0.3773883399247139]},{"Tokens":58776,"Reserve":64000,"Loss":0.5,"Windows":[400000,400000,262144,262144],"Prices":[[0.1,1.25,10],[0.6000000000000001,7.500000000000001,25],[0.2,2.5,15],[0.7000000000000001,8.75,25]],"Chance":[0.00036366839931836536,0.00036366839931836536,0.00599188171466326,0.00599188171466326],"Price":[0.00018183419965918268,0.00018183419965918268,0,0]},{"Tokens":89947,"Reserve":64000,"Loss":0.5,"Windows":[65536,65536,200000],"Prices":[[0.1,1.25,25],[0.30000000000000004,3.7500000000000004,20],[0.6000000000000001,7.500000000000001,5]],"Chance":[1,1,0.05989151242650655],"Price":[2.734358,2.734358,0.029945756213253277]},{"Tokens":258176,"Reserve":0,"Loss":10,"Windows":[400000,400000,131072],"Prices":[[1,12.5,25],[0.8,10,20],[1,12.5,15]],"Chance":[0.005758155152059822,0.005758155152059822,1],"Price":[0.057581551520598226,0.057581551520598226,5.725128]},{"Tokens":71111,"Reserve":64000,"Loss":2,"Windows":[131072,65536,65536,200000],"Prices":[[0.5,6.25,5],[0.4,5,25],[0.7000000000000001,8.75,10],[0.6000000000000001,7.500000000000001,10]],"Chance":[1,1,1,0.033863941554024814],"Price":[0.767944,3.8619649999999996,3.8619649999999996,0.06772788310804963]},{"Tokens":282450,"Reserve":0,"Loss":0.17,"Windows":[400000,131072],"Prices":[[0.1,1.25,20],[0.30000000000000004,3.7500000000000004,10]],"Chance":[0.010439778169980207,1],"Price":[0.0017747622888966354,0]},{"Tokens":141263,"Reserve":0,"Loss":10,"Windows":[65536,400000,65536,262144],"Prices":[[0.5,6.25,25],[0.4,5,10],[0.9,11.25,5],[0.30000000000000004,3.7500000000000004,20]],"Chance":[1,0.0004468300939164144,1,0.009509032514616765],"Price":[9.773179,0.004468300939164144,9.773179,0.03906924840505011]},{"Tokens":107677,"Reserve":8192,"Loss":0.17,"Windows":[200000,65536,262144,200000],"Prices":[[0.7000000000000001,8.75,10],[0.30000000000000004,3.7500000000000004,20],[0.5,6.25,10],[0.5,6.25,5]],"Chance":[0.02248003037526014,1,0.0053447060748833,0.02248003037526014],"Price":[0,0,0.0009086000327301611,0]},{"Tokens":126164,"Reserve":0,"Loss":2,"Windows":[131072,65536],"Prices":[[0.6000000000000001,7.500000000000001,15],[0.8,10,25]],"Chance":[0.43733094569754033,1],"Price":[0.8746618913950807,1.5463579999999997]},{"Tokens":239377,"Reserve":8192,"Loss":2,"Windows":[400000,1000000,262144,262144],"Prices":[[1,12.5,20],[1,12.5,15],[0.1,1.25,5],[0.6000000000000001,7.500000000000001,10]],"Chance":[0.004793152393195263,0,0.22718762648101362,0.22718762648101362],"Price":[0,0,0,0]},{"Tokens":78080,"Reserve":8192,"Loss":10,"Windows":[65536,131072,65536,200000],"Prices":[[0.5,6.25,20],[0.2,2.5,25],[0.1,1.25,15],[0.9,11.25,5]],"Chance":[1,0.06321292060647382,1,0.01154077672032988],"Price":[9.039572,0.13247209385603625,9.039572,0.1154077672032988]},{"Tokens":33065,"Reserve":8192,"Loss":2,"Windows":[65536,131072],"Prices":[[0.8,10,10],[0.4,5,25]],"Chance":[0.14434169059577132,0.019695358671014473],"Price":[0.27813893201014034,0.039390717342028946]},{"Tokens":30656,"Reserve":8192,"Loss":0.17,"Windows":[262144,65536,400000],"Prices":[[0.4,5,5],[0.7000000000000001,8.75,15],[0.7000000000000001,8.75,20]],"Chance":[0.001210659211393419,0.13062632209739886,0.0002911731394935732],"Price":[0,0.012663960674698637,0.00004949943371390745]},{"Tokens":125685,"Reserve":0,"Loss":2,"Windows":[131072,400000,200000,65536],"Prices":[[0.2,2.5,20],[0.4,5,5],[0.9,11.25,15],[0.7000000000000001,8.75,25]],"Chance":[0.4195334855714157,0.00036655994232902387,0.027764355579689676,1],"Price":[0,0.0007331198846580477,0,1.848786]},{"Tokens":204432,"Reserve":0,"Loss":0.5,"Windows":[131072,1000000],"Prices":[[1,12.5,25],[1,12.5,10]],"Chance":[1,0],"Price":[0,0]},{"Tokens":272707,"Reserve":8192,"Loss":0.5,"Windows":[200000,65536,131072,65536],"Prices":[[0.30000000000000004,3.7500000000000004,20],[0.5,6.25,10],[1,12.5,5],[0.2,2.5,5]],"Chance":[1,1,1,1],"Price":[0.5,0,0,0]},{"Tokens":142724,"Reserve":64000,"Loss":0.17,"Windows":[131072,200000,65536,65536],"Prices":[[0.4,5,25],[0.4,5,20],[0.5,6.25,20],[0.9,11.25,25]],"Chance":[1,1,1,1],"Price":[0,0.17,1.659572,1.659572]},{"Tokens":41284,"Reserve":64000,"Loss":2,"Windows":[1000000,65536,400000],"Prices":[[0.4,5,25],[0.30000000000000004,3.7500000000000004,10],[0.2,2.5,10]],"Chance":[0,1,0.0003468964865440955],"Price":[0,2.744786,0]},{"Tokens":81241,"Reserve":8192,"Loss":10,"Windows":[200000,65536,200000,262144],"Prices":[[0.9,11.25,10],[1,12.5,25],[1,12.5,5],[1,12.5,20]],"Chance":[0.012479687892158881,1,0.012479687892158881,0.0031219438658253973],"Price":[0,9.835633,0,0.031219438658253974]},{"Tokens":64857,"Reserve":64000,"Loss":10,"Windows":[1000000,200000],"Prices":[[0.6000000000000001,7.500000000000001,15],[0.7000000000000001,8.75,25]],"Chance":[0,0.029622348925794798],"Price":[0,0.19511856146884998]},{"Tokens":216721,"Reserve":0,"Loss":2,"Windows":[200000,400000,1000000],"Prices":[[0.1,1.25,10],[0.8,10,5],[0.5,6.25,5]],"Chance":[1,0.0023273334414271553,0],"Price":[0,0,0]},{"Tokens":215833,"Reserve":64000,"Loss":0.17,"Windows":[262144,400000,200000,200000],"Prices":[[0.30000000000000004,3.7500000000000004,25],[0.30000000000000004,3.7500000000000004,25],[1,12.5,5],[0.2,2.5,5]],"Chance":[1,0.009706359643914354,1,1],"Price":[0,0.0016500811394654401,0,0]},{"Tokens":89196,"Reserve":0,"Loss":10,"Windows":[200000,400000,262144],"Prices":[[0.30000000000000004,3.7500000000000004,20],[0.30000000000000004,3.7500000000000004,25],[0.5,6.25,20]],"Chance":[0.012408366693521819,0.00033232734634232753,0.003103596565453165],"Price":[0.0836253807871552,0.0033232734634232753,0.016866219314860893]},{"Tokens":277799,"Reserve":0,"Loss":0.5,"Windows":[131072,1000000,400000,262144],"Prices":[[0.9,11.25,5],[0.8,10,10],[1,12.5,10],[0.2,2.5,25]],"Chance":[1,0.000007212230451372664,0.009147276094345812,1],"Price":[0,0.000003606115225686332,0,0]},{"Tokens":121817,"Reserve":8192,"Loss":0.17,"Windows":[262144,400000,131072],"Prices":[[0.1,1.25,15],[1,12.5,20],[0.7000000000000001,8.75,15]],"Chance":[0.006704928839081806,0.00037091515969542586,0.6823315248713707],"Price":[0,0.0000630555771482224,0]},{"Tokens":76961,"Reserve":32000,"Loss":10,"Windows":[200000,1000000],"Prices":[[0.8,10,20],[0.9,11.25,15]],"Chance":[0.01911880510654696,0],"Price":[0.04914303400228364,0]},{"Tokens":167256,"Reserve":0,"Loss":10,"Windows":[400000,200000,200000],"Prices":[[0.7000000000000001,8.75,5],[0.9,11.25,20],[0.6000000000000001,7.500000000000001,5]],"Chance":[0.0009957862834945063,0.10097722492358152,0.10097722492358152],"Price":[0.009957862834945062,0.24013525129469313,0.24013525129469313]},{"Tokens":182595,"Reserve":64000,"Loss":0.17,"Windows":[131072,1000000,1000000],"Prices":[[0.9,11.25,25],[0.8,10,15],[0.30000000000000004,3.7500000000000004,5]],"Chance":[1,0,0],"Price":[0,0,0]},{"Tokens":264757,"Reserve":8192,"Loss":10,"Windows":[200000,200000,1000000],"Prices":[[0.2,2.5,5],[1,12.5,15],[0.5,6.25,20]],"Chance":[1,1,0.0000053775620248843],"Price":[3.0607390000000008,3.0607390000000008,0.000053775620248843]},{"Tokens":225671,"Reserve":8192,"Loss":0.5,"Windows":[262144,262144,262144],"Prices":[[0.9,11.25,20],[0.5,6.25,15],[1,12.5,5]],"Chance":[0.12222097626027695,0.12222097626027695,0.12222097626027695],"Price":[0.061110488130138474,0.061110488130138474,0.061110488130138474]},{"Tokens":88110,"Reserve":0,"Loss":0.5,"Windows":[200000,400000],"Prices":[[0.4,5,20],[0.8,10,15]],"Chance":[0.01208349221131062,0.0003313712234422933],"Price":[0,0.00016568561172114666]},{"Tokens":221909,"Reserve":64000,"Loss":10,"Windows":[65536,400000],"Prices":[[0.7000000000000001,8.75,20],[0.9,11.25,15]],"Chance":[1,0.011434629677464857],"Price":[13.351537,0.11434629677464857]},{"Tokens":264683,"Reserve":0,"Loss":0.17,"Windows":[131072,1000000,65536],"Prices":[[0.30000000000000004,3.7500000000000004,5],[0.4,5,5],[1,12.5,25]],"Chance":[1,0.000002278705374265773,1],"Price":[0,3.873799136251814e-7,0]},{"Tokens":18124,"Reserve":32000,"Loss":10,"Windows":[262144,262144,1000000],"Prices":[[0.4,5,15],[0.8,10,25],[0.7000000000000001,8.75,10]],"Chance":[0.001479336035015391,0.001479336035015391,0],"Price":[0.00015274588362344224,0.00015274588362344224,0]},{"Tokens":267315,"Reserve":8192,"Loss":0.5,"Windows":[131072,262144,1000000,1000000],"Prices":[[0.2,2.5,10],[0.7000000000000001,8.75,25],[0.2,2.5,5],[1,12.5,10]],"Chance":[1,1,0.00000634367723686006,0.00000634367723686006],"Price":[0,0,0.00000317183861843003,0.00000317183861843003]},{"Tokens":59366,"Reserve":64000,"Loss":10,"Windows":[400000,65536],"Prices":[[0.8,10,10],[1,12.5,20]],"Chance":[0.0003642523980157123,1],"Price":[0.003642523980157123,12.979144]},{"Tokens":163900,"Reserve":0,"Loss":0.5,"Windows":[400000,262144,131072],"Prices":[[0.30000000000000004,3.7500000000000004,10],[0.6000000000000001,7.500000000000001,20],[0.6000000000000001,7.500000000000001,20]],"Chance":[0.0009215555734839011,0.016415722155618526,1],"Price":[0.00046077778674195055,0,0]},{"Tokens":237487,"Reserve":8192,"Loss":0.17,"Windows":[65536,200000,1000000,200000],"Prices":[[1,12.5,5],[0.8,10,20],[0.8,10,20],[0.5,6.25,15]],"Chance":[1,1,0,1],"Price":[0.078685,0,0,0]},{"Tokens":93231,"Reserve":8192,"Loss":10,"Windows":[200000,1000000,262144],"Prices":[[0.2,2.5,15],[0.7000000000000001,8.75,5],[0.8,10,10]],"Chance":[0.016303011737145216,0,0.004084599215523922],"Price":[0.01930134753475881,0,0]},{"Tokens":33328,"Reserve":64000,"Loss":2,"Windows":[400000,200000],"Prices":[[0.2,2.5,20],[0.6000000000000001,7.500000000000001,10]],"Chance":[0.0003395948183400863,0.014947288711043411],"Price":[0.0006791896366801726,0.012888897582645623]},{"Tokens":27297,"Reserve":32000,"Loss":10,"Windows":[131072,262144,131072,400000],"Prices":[[0.4,5,20],[0.1,1.25,20],[0.30000000000000004,3.7500000000000004,5],[0.30000000000000004,3.7500000000000004,10]],"Chance":[0.029245634101714192,0.0017086634090548512,0.029245634101714192,0.00030715052618863245],"Price":[0.283379695262968,0.009788261165755482,0.283379695262968,0.0030715052618863247]},{"Tokens":192027,"Reserve":32000,"Loss":0.17,"Windows":[400000,262144,1000000,262144],"Prices":[[0.8,10,15],[0.7000000000000001,8.75,20],[1,12.5,20],[0.7000000000000001,8.75,25]],"Chance":[0.002871600415443801,0.08266445506101075,0,0.08266445506101075],"Price":[0,0,0,0]},{"Tokens":209508,"Reserve":0,"Loss":2,"Windows":[1000000,400000,1000000,262144],"Prices":[[0.7000000000000001,8.75,15],[0.2,2.5,10],[0.4,5,15],[0.1,1.25,15]],"Chance":[0,0.002034501038358596,0,0.04957727812849137],"Price":[0,0,0,0]},{"Tokens":91307,"Reserve":8192,"Loss":10,"Windows":[131072,1000000,1000000,200000],"Prices":[[0.1,1.25,25],[0.30000000000000004,3.7500000000000004,10],[0.6000000000000001,7.500000000000001,25],[0.7000000000000001,8.75,25]],"Chance":[0.1062569965096148,0,0,0.015659159559161837],"Price":[0.8703671032167277,0,0,0.10560009493021599]},{"Tokens":41246,"Reserve":64000,"Loss":0.17,"Windows":[65536,1000000,262144,1000000],"Prices":[[0.5,6.25,5],[0.9,11.25,20],[0.1,1.25,25],[0.30000000000000004,3.7500000000000004,5]],"Chance":[1,0,0.004406698992679784,0],"Price":[1.1193749999999998,0,0,0]},{"Tokens":211821,"Reserve":64000,"Loss":0.5,"Windows":[1000000,262144,262144],"Prices":[[0.30000000000000004,3.7500000000000004,20],[0.1,1.25,15],[0.30000000000000004,3.7500000000000004,15]],"Chance":[0.000006462504945944656,1,1],"Price":[0.000003231252472972328,0,0]},{"Tokens":155264,"Reserve":32000,"Loss":0.5,"Windows":[131072,262144],"Prices":[[0.1,1.25,15],[0.6000000000000001,7.500000000000001,20]],"Chance":[1,0.02744174694556509],"Price":[0,0.013720873472782546]},{"Tokens":41044,"Reserve":0,"Loss":0.17,"Windows":[200000,131072,262144],"Prices":[[1,12.5,10],[0.5,6.25,25],[0.5,6.25,15]],"Chance":[0.004232343047164575,0.019594464517907917,0.0012619038384701262],"Price":[0,0,0.00021452365253992148]},{"Tokens":184191,"Reserve":8192,"Loss":0.5,"Windows":[262144,400000],"Prices":[[0.9,11.25,15],[0.1,1.25,25]],"Chance":[0.030457910345238932,0.001588147199291369],"Price":[0,0.0007940735996456845]},{"Tokens":241302,"Reserve":32000,"Loss":0.17,"Windows":[65536,131072,400000],"Prices":[[0.7000000000000001,8.75,15],[0.9,11.25,25],[1,12.5,10]],"Chance":[1,1,0.007943521805502278],"Price":[1.6539300000000001,0,0.0013503987069353874]},{"Tokens":295901,"Reserve":8192,"Loss":0.17,"Windows":[400000,262144],"Prices":[[0.2,2.5,10],[1,12.5,10]],"Chance":[0.017217641897636533,1],"Price":[0.0029269991225982107,0]},{"Tokens":221082,"Reserve":64000,"Loss":2,"Windows":[131072,200000],"Prices":[[1,12.5,15],[0.7000000000000001,8.75,10]],"Chance":[1,1],"Price":[1.395487,2]},{"Tokens":161391,"Reserve":0,"Loss":0.5,"Windows":[262144,65536,262144,1000000],"Prices":[[0.9,11.25,25],[0.2,2.5,25],[0.2,2.5,25],[0.8,10,5]],"Chance":[0.015575743994263095,1,0.015575743994263095,0],"Price":[0,0.34878600000000015,0,0]},{"Tokens":90849,"Reserve":32000,"Loss":0.5,"Windows":[262144,65536,400000,400000],"Prices":[[0.1,1.25,25],[0.9,11.25,20],[0.7000000000000001,8.75,10],[0.7000000000000001,8.75,5]],"Chance":[0.005998891668983807,1,0.00036374058937142627,0.00036374058937142627],"Price":[0,0.6483929999999998,0.00018187029468571313,0.00018187029468571313]},{"Tokens":72804,"Reserve":64000,"Loss":0.17,"Windows":[200000,400000,131072,1000000],"Prices":[[0.5,6.25,15],[0.6000000000000001,7.500000000000001,25],[0.1,1.25,10],[0.4,5,25]],"Chance":[0.03584893547951812,0.0003779021728015062,1,0],"Price":[0,0,0,0]},{"Tokens":38635,"Reserve":32000,"Loss":10,"Windows":[131072,200000],"Prices":[[0.6000000000000001,7.500000000000001,10],[0.4,5,25]],"Chance":[0.03920063135481602,0.007249644410022531],"Price":[0.34334123856156284,0.07249644410022531]},{"Tokens":295342,"Reserve":64000,"Loss":10,"Windows":[1000000,65536,200000],"Prices":[[1,12.5,20],[0.7000000000000001,8.75,25],[0.1,1.25,15]],"Chance":[0.00004005297120083233,1,1],"Price":[0.0004005297120083233,10.372393,0]},{"Tokens":139222,"Reserve":32000,"Loss":0.17,"Windows":[131072,262144,1000000],"Prices":[[0.4,5,5],[0.5,6.25,15],[0.8,10,10]],"Chance":[1,0.019173580731083016,0],"Price":[0,0,0]},{"Tokens":275487,"Reserve":32000,"Loss":10,"Windows":[65536,262144,200000],"Prices":[[0.2,2.5,5],[0.30000000000000004,3.7500000000000004,20],[0.2,2.5,25]],"Chance":[1,1,1],"Price":[10.296786,10,7.327532999999999]}]}
+diff --git a/website/docs/tutorials/learning/session-memory.md b/website/docs/tutorials/learning/session-memory.md
+index 9afc343f5..0af834c02 100644
+--- a/website/docs/tutorials/learning/session-memory.md
++++ b/website/docs/tutorials/learning/session-memory.md
+@@ -633,7 +633,8 @@ global:
+   a declared window carries no risk.
+ - **The loss** is `loss_usd`, less what the compacted history saves: for the
+   next `requests_after` requests, a prompt of `compacted_tokens` is cheaper
+-  than one beyond the step's window. It never falls below zero.
++  than one beyond the step's window, each at the ladder's cheapest prices that
++  hold it. It never falls below zero.
+ - **The price**, chance times loss, comes off the step's utility.
+ 
+ `shadow` records the price and the action it would lead to, and changes
+@@ -642,17 +643,20 @@ Routing then follows only where the policy's own `mode` is `apply` too, and
+ only among the step's eligible models. Hard locks hold as before, and so do the
+ policy's rules on dwell and switching.
+ 
+-Replay records it under `session_policy.utility.overflow_risk`:
++Replay records it under `session_policy.utility.overflow_risk`. For a prompt of
++150,000 tokens held on a 200K step at $1 per million input tokens, below a 1M
++step at $3, and a `loss_usd` of 10:
+ 
+ ```json
+-{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 30159,
+- "chance": {"keep": 0.302, "model_up": 0}, "cost_usd": {"keep": 0.0513, "model_up": 0}, "chosen": "keep"}
++{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 150000, "reserve": 8192,
++ "chance": {"keep": 0.077099, "model_up": 0}, "cost_usd": {"keep": 0.439116, "model_up": 0}, "chosen": "model_up"}
+ ```
+ 
+-`loss_usd` has no default because it decides the outcome. In recorded Claude
+-Code sessions, the wait for a compaction inside a loop came to about $0.17. In
+-offline simulations, a loss that small rarely changed a choice. Run `shadow`
+-before `apply`.
++`loss_usd` has no default because it decides the outcome. On that ladder the
++compacted history saves about $4.30, so any smaller loss prices the risk at zero
++and changes nothing. In recorded Claude Code sessions, the wait for a compaction
++inside a loop came to about $0.17. Run `shadow` first, and use `apply` only
++where a refused loop is known to cost more than its compaction saves.
+ 
+ ## Limitations
+ 
+diff --git a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
+index 605286350..660e1d403 100644
+--- a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
++++ b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
+@@ -362,19 +362,19 @@ global:
+ ```
+ 
+ - **概率**：提示词增长超过该步剩余空间的工具循环所占的比例。剩余空间是窗口减去提示词的估算 token 数和输出上限。概率从 `growth` 曲线读出，点与点之间按对数刻度插值。内置曲线来自一个公开数据集中记录的编码会话；部署可以用自己的曲线，并以 `calibration_id` 命名。没有声明窗口的模型不计风险。
+-- **损失**：`loss_usd` 减去压缩后的历史所节省的费用。在随后的 `requests_after` 个请求里，`compacted_tokens` 大小的提示词比超出该步窗口的提示词便宜。损失不会低于零。
++- **损失**：`loss_usd` 减去压缩后的历史所节省的费用。在随后的 `requests_after` 个请求里，`compacted_tokens` 大小的提示词比超出该步窗口的提示词便宜，两者都按阶梯上容得下它的最低价格计算。损失不会低于零。
+ - **价格**：概率乘以损失，从该步的效用中扣除。
+ 
+ `shadow` 记录价格以及它会选出的动作，既不改变策略的选择，也不改变路由。`apply` 让策略带着这个价格做选择；只有策略自身的 `mode` 也是 `apply` 时才会影响路由，并且只在符合条件的模型中选择。硬锁定照常生效，策略关于停留和切换的规则也不变。
+ 
+-Replay 在 `session_policy.utility.overflow_risk` 下记录它：
++Replay 在 `session_policy.utility.overflow_risk` 下记录它。下例中，150,000 token 的提示词停留在窗口为 200K、输入价格为每百万 token $1 的一步，上一级是窗口为 1M、价格为 $3 的一步，`loss_usd` 为 10：
+ 
+ ```json
+-{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 30159,
+- "chance": {"keep": 0.302, "model_up": 0}, "cost_usd": {"keep": 0.0513, "model_up": 0}, "chosen": "keep"}
++{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 150000, "reserve": 8192,
++ "chance": {"keep": 0.077099, "model_up": 0}, "cost_usd": {"keep": 0.439116, "model_up": 0}, "chosen": "model_up"}
+ ```
+ 
+-`loss_usd` 没有默认值，因为它决定结果。在记录的 Claude Code 会话中，循环内等待一次压缩的代价约为 $0.17；在离线模拟中，这么小的损失很少改变选择。请先运行 `shadow`，再考虑 `apply`。
++`loss_usd` 没有默认值，因为它决定结果。在上例的阶梯上，压缩后的历史约节省 $4.30，因此更小的损失会把风险定价为零，不改变任何选择。在记录的 Claude Code 会话中，循环内等待一次压缩的代价约为 $0.17。请先运行 `shadow`；只有在确知一次被拒绝的循环的代价高于压缩所节省的费用时，才使用 `apply`。
+ 
+ ## 限制 {#limitations}
+ 
+-- 
+2.39.2 (Apple Git-143)
+

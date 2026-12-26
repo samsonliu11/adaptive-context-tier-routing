@@ -1,0 +1,1337 @@
+From 4d288ca87f9c0acdb03d0af6c4cb8c8b7280fe5b Mon Sep 17 00:00:00 2001
+From: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 02:05:50 -0600
+Subject: [PATCH 1/3] feat(learning): price the risk that a tool loop outgrows
+ a step's window
+
+A tool loop stays on the model that started it, so one that outgrows the
+model's context window is refused and the client has to compact. The session
+policy now can price that chance for each step it scores, as one more term of
+the utility.
+
+session_policy.overflow_risk is disabled by default. shadow records the price
+and the choice it would lead to in Replay; apply adds it to the utility, and
+routes only where the policy's own mode is apply too.
+
+Signed-off-by: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+---
+ config/config.yaml                            |  18 +
+ src/semantic-router/pkg/config/loader.go      |   6 +-
+ .../pkg/config/session_policy_config.go       |  66 ++++
+ .../pkg/config/validator_session_policy.go    |  40 ++
+ .../router-config-v0.5.schema.json            |  57 +++
+ .../pkg/extproc/session_policy_decision.go    |  25 +-
+ .../session_policy_overflow_gateway_test.go   | 362 ++++++++++++++++++
+ .../extproc/session_policy_overflow_test.go   | 107 ++++++
+ .../pkg/sessionpolicy/overflow_risk.go        | 120 ++++++
+ .../pkg/sessionpolicy/overflow_risk_test.go   | 120 ++++++
+ .../pkg/sessionpolicy/policy.go               |  19 +
+ src/vllm-sr/cli/models.py                     |  23 ++
+ .../docs/tutorials/learning/session-memory.md |  51 +++
+ .../tutorials/learning/session-memory.md      |  34 ++
+ 14 files changed, 1046 insertions(+), 2 deletions(-)
+ create mode 100644 src/semantic-router/pkg/extproc/session_policy_overflow_gateway_test.go
+ create mode 100644 src/semantic-router/pkg/extproc/session_policy_overflow_test.go
+ create mode 100644 src/semantic-router/pkg/sessionpolicy/overflow_risk.go
+ create mode 100644 src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
+
+diff --git a/config/config.yaml b/config/config.yaml
+index 6e8f03818..6b1850db5 100644
+--- a/config/config.yaml
++++ b/config/config.yaml
+@@ -2782,6 +2782,24 @@ global:
+             score_threshold: -0.8
+             type_threshold: 0.5
+             code_harnesses: [claude_code, codex, opencode, openclaw]
++          # The chance that an instruction's tool loop outgrows a step's
++          # context window, priced at loss_usd, what a refused loop costs
++          # beyond its tokens. shadow records the price in Replay and the
++          # choice it would lead to; apply adds it to the utility. growth is
++          # the share of loops that grow the prompt by more than tokens,
++          # named by calibration_id. What requests_after requests save on a
++          # history compacted to compacted_tokens comes off the loss.
++          overflow_risk:
++            mode: disabled
++            loss_usd: 0.17
++            calibration_id: example-growth@1
++            growth:
++              - {tokens: 1024, share: 0.69}
++              - {tokens: 8192, share: 0.34}
++              - {tokens: 65536, share: 0.03}
++              - {tokens: 524288, share: 0.0}
++            requests_after: 70
++            compacted_tokens: 55000
+       state_store:
+         backend: redis
+         ttl_seconds: 86400
+diff --git a/src/semantic-router/pkg/config/loader.go b/src/semantic-router/pkg/config/loader.go
+index 3cc7b3f7c..fe681f330 100644
+--- a/src/semantic-router/pkg/config/loader.go
++++ b/src/semantic-router/pkg/config/loader.go
+@@ -616,13 +616,17 @@ func rejectUnsupportedProtectionLearningFields(prefix string, raw map[string]int
+ 	}
+ 	if session, ok := raw["session_policy"]; ok {
+ 		sessionMap := nestedStringMap(session)
+-		if err := rejectUnknownMapFields(prefix+".session_policy", sessionMap, []string{"enabled", "mode", "memory", "questions", "cues", "calibration_id", "priors_file", "priors", "value_usd", "margin_usd", "failover", "fresh_gate"}); err != nil {
++		if err := rejectUnknownMapFields(prefix+".session_policy", sessionMap, []string{"enabled", "mode", "memory", "questions", "cues", "calibration_id", "priors_file", "priors", "value_usd", "margin_usd", "failover", "fresh_gate", "overflow_risk"}); err != nil {
+ 			return err
+ 		}
+ 		if err := rejectUnknownMapFields(prefix+".session_policy.fresh_gate", nestedStringMap(sessionMap["fresh_gate"]),
+ 			[]string{"calibration_id", "score_threshold", "type_threshold", "code_harnesses"}); err != nil {
+ 			return err
+ 		}
++		if err := rejectUnknownMapFields(prefix+".session_policy.overflow_risk", nestedStringMap(sessionMap["overflow_risk"]),
++			[]string{"mode", "loss_usd", "calibration_id", "growth", "requests_after", "compacted_tokens"}); err != nil {
++			return err
++		}
+ 		if err := rejectUnknownMapFields(prefix+".session_policy.memory", nestedStringMap(sessionMap["memory"]),
+ 			[]string{"ttl_seconds", "max_bytes", "opener_excerpt_bytes", "max_instructions", "max_segments", "max_warm_models"}); err != nil {
+ 			return err
+diff --git a/src/semantic-router/pkg/config/session_policy_config.go b/src/semantic-router/pkg/config/session_policy_config.go
+index 2b726ffcf..a37396e88 100644
+--- a/src/semantic-router/pkg/config/session_policy_config.go
++++ b/src/semantic-router/pkg/config/session_policy_config.go
+@@ -38,6 +38,56 @@ type SessionPolicyConfig struct {
+ 	// FreshGate calibrates the gate on the step a new task starts on, which
+ 	// the decisions that name its models turn on.
+ 	FreshGate SessionFreshGateConfig `yaml:"fresh_gate,omitempty"`
++	// OverflowRisk prices the chance that an instruction's tool loop outgrows
++	// a step's context window.
++	OverflowRisk SessionOverflowRiskConfig `yaml:"overflow_risk,omitempty"`
++}
++
++// SessionOverflowRiskConfig prices, for each step the policy scores, the
++// chance that the instruction's tool loop outgrows the step's context window
++// and is refused there.
++type SessionOverflowRiskConfig struct {
++	// Mode is disabled (the default), shadow, which records the price and the
++	// choice it would lead to, or apply, which adds it to the utility. It
++	// routes only where the policy's own mode is apply.
++	Mode string `yaml:"mode,omitempty" jsonschema:"enum=disabled,enum=shadow,enum=apply"`
++	// LossUSD is what a refused loop costs beyond its tokens, such as the
++	// wait for a compaction; shadow and apply need it.
++	LossUSD *float64 `yaml:"loss_usd,omitempty" jsonschema:"minimum=0"`
++	// Growth is the share of tool loops that grow the prompt by more than
++	// each number of tokens, both in order, and CalibrationID names where it
++	// comes from (default the growth of recorded coding sessions).
++	CalibrationID string                    `yaml:"calibration_id,omitempty"`
++	Growth        []SessionLoopGrowthConfig `yaml:"growth,omitempty"`
++	// RequestsAfter is how many requests follow a compaction (default 70),
++	// and CompactedTokens the history it leaves (default 55000). What those
++	// requests save comes off the loss.
++	RequestsAfter   *float64 `yaml:"requests_after,omitempty" jsonschema:"minimum=0"`
++	CompactedTokens *int     `yaml:"compacted_tokens,omitempty" jsonschema:"minimum=0"`
++}
++
++// SessionLoopGrowthConfig is one point of the growth curve.
++type SessionLoopGrowthConfig struct {
++	Tokens int     `yaml:"tokens" jsonschema:"required,minimum=1"`
++	Share  float64 `yaml:"share" jsonschema:"required,minimum=0,maximum=1"`
++}
++
++// The overflow risk's modes.
++const (
++	OverflowRiskModeDisabled = "disabled"
++	OverflowRiskModeShadow   = "shadow"
++	OverflowRiskModeApply    = "apply"
++)
++
++// SessionOverflowRisk is the resolved overflow risk. Without a Growth it reads
++// the default curve.
++type SessionOverflowRisk struct {
++	Mode            string
++	LossUSD         float64
++	CalibrationID   string
++	Growth          []SessionLoopGrowthConfig
++	RequestsAfter   float64
++	CompactedTokens int
+ }
+ 
+ // SessionFreshGateConfig calibrates the fresh gate. On a decision that turns
+@@ -214,6 +264,7 @@ type SessionPolicy struct {
+ 	Failover         bool
+ 	FailoverCooldown time.Duration
+ 	FreshGate        SessionFreshGate
++	OverflowRisk     SessionOverflowRisk
+ }
+ 
+ // EffectiveSessionPolicy resolves the session policy's defaults. A policy that
+@@ -226,6 +277,7 @@ func (c RouterLearningProtectionConfig) EffectiveSessionPolicy() SessionPolicy {
+ 		AnotherApproach: "approach_cue", SatisfiedCue: "satisfied_cue", SideCue: "side_cue", BackCue: "back_cue", WrongCue: "wrong_cue",
+ 		ReaskCue: "reask_cue", FasterCue: "faster_cue", DeeperCue: "deeper_cue",
+ 		ValueUSD: 1, MarginUSD: 0.02, FreshGate: SessionFreshGate{TypeThreshold: 0.5},
++		OverflowRisk: SessionOverflowRisk{Mode: OverflowRiskModeDisabled, RequestsAfter: 70, CompactedTokens: 55000},
+ 	}
+ 	cfg := c.SessionPolicy
+ 	if cfg == nil {
+@@ -274,6 +326,20 @@ func (c RouterLearningProtectionConfig) EffectiveSessionPolicy() SessionPolicy {
+ 	if gate.TypeThreshold != nil {
+ 		policy.FreshGate.TypeThreshold = *gate.TypeThreshold
+ 	}
++	risk := cfg.OverflowRisk
++	if mode := strings.TrimSpace(risk.Mode); mode != "" {
++		policy.OverflowRisk.Mode = mode
++	}
++	policy.OverflowRisk.CalibrationID, policy.OverflowRisk.Growth = strings.TrimSpace(risk.CalibrationID), risk.Growth
++	if risk.LossUSD != nil {
++		policy.OverflowRisk.LossUSD = *risk.LossUSD
++	}
++	if risk.RequestsAfter != nil {
++		policy.OverflowRisk.RequestsAfter = *risk.RequestsAfter
++	}
++	if risk.CompactedTokens != nil {
++		policy.OverflowRisk.CompactedTokens = *risk.CompactedTokens
++	}
+ 	for _, question := range []struct {
+ 		name  *string
+ 		field *string
+diff --git a/src/semantic-router/pkg/config/validator_session_policy.go b/src/semantic-router/pkg/config/validator_session_policy.go
+index a4d0195e0..66b95f1e0 100644
+--- a/src/semantic-router/pkg/config/validator_session_policy.go
++++ b/src/semantic-router/pkg/config/validator_session_policy.go
+@@ -3,6 +3,7 @@ package config
+ import (
+ 	"fmt"
+ 	"slices"
++	"strings"
+ 
+ 	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/observability/logging"
+ )
+@@ -71,6 +72,9 @@ func validateSessionPolicyConfig(cfg *RouterConfig) error {
+ 		if err := validateFreshGateCalibration(session.FreshGate); err != nil {
+ 			return err
+ 		}
++		if err := validateOverflowRisk(session.OverflowRisk); err != nil {
++			return err
++		}
+ 	}
+ 	for _, decision := range cfg.AllRoutingDecisions() {
+ 		if err := validateDecisionFreshGate(&decision, policy); err != nil {
+@@ -150,6 +154,42 @@ func validateSessionPolicyConfig(cfg *RouterConfig) error {
+ 	return nil
+ }
+ 
++// validateOverflowRisk checks that the risk names its loss, which has no
++// default, and that a growth curve names its source and falls as tokens rise.
++func validateOverflowRisk(risk SessionOverflowRiskConfig) error {
++	field := sessionPolicyField + ".overflow_risk"
++	switch strings.TrimSpace(risk.Mode) {
++	case "", OverflowRiskModeDisabled:
++	case OverflowRiskModeShadow, OverflowRiskModeApply:
++		if risk.LossUSD == nil {
++			return fmt.Errorf("%s.mode %q needs loss_usd, what a refused tool loop costs", field, risk.Mode)
++		}
++	default:
++		return fmt.Errorf("%s.mode must be %q, %q or %q, got %q", field, OverflowRiskModeDisabled, OverflowRiskModeShadow, OverflowRiskModeApply, risk.Mode)
++	}
++	if risk.LossUSD != nil && *risk.LossUSD < 0 {
++		return fmt.Errorf("%s.loss_usd cannot be negative, got %v", field, *risk.LossUSD)
++	}
++	if risk.RequestsAfter != nil && *risk.RequestsAfter < 0 {
++		return fmt.Errorf("%s.requests_after cannot be negative, got %v", field, *risk.RequestsAfter)
++	}
++	if risk.CompactedTokens != nil && *risk.CompactedTokens < 0 {
++		return fmt.Errorf("%s.compacted_tokens cannot be negative, got %d", field, *risk.CompactedTokens)
++	}
++	if (len(risk.Growth) > 0) != (strings.TrimSpace(risk.CalibrationID) != "") {
++		return fmt.Errorf("%s sets growth and calibration_id together or not at all", field)
++	}
++	for index, point := range risk.Growth {
++		if point.Tokens < 1 || point.Share < 0 || point.Share > 1 {
++			return fmt.Errorf("%s.growth[%d] needs tokens above 0 and a share within [0, 1]", field, index)
++		}
++		if index > 0 && (point.Tokens <= risk.Growth[index-1].Tokens || point.Share > risk.Growth[index-1].Share) {
++			return fmt.Errorf("%s.growth[%d] must have more tokens and no larger share than the point before it", field, index)
++		}
++	}
++	return nil
++}
++
+ func keywordRuleDeclared(cfg *RouterConfig, name string) bool {
+ 	for _, scoped := range cfg.consumerScopes() {
+ 		for _, rule := range scoped.KeywordRules {
+diff --git a/src/semantic-router/pkg/configschema/router-config-v0.5.schema.json b/src/semantic-router/pkg/configschema/router-config-v0.5.schema.json
+index 9f0852346..c6ab49cb7 100644
+--- a/src/semantic-router/pkg/configschema/router-config-v0.5.schema.json
++++ b/src/semantic-router/pkg/configschema/router-config-v0.5.schema.json
+@@ -7220,6 +7220,25 @@
+       "additionalProperties": false,
+       "type": "object"
+     },
++    "SessionLoopGrowthConfig": {
++      "properties": {
++        "tokens": {
++          "type": "integer",
++          "minimum": 1
++        },
++        "share": {
++          "type": "number",
++          "maximum": 1,
++          "minimum": 0
++        }
++      },
++      "additionalProperties": false,
++      "type": "object",
++      "required": [
++        "tokens",
++        "share"
++      ]
++    },
+     "SessionMemoryConfig": {
+       "properties": {
+         "ttl_seconds": {
+@@ -7256,6 +7275,41 @@
+       "additionalProperties": false,
+       "type": "object"
+     },
++    "SessionOverflowRiskConfig": {
++      "properties": {
++        "mode": {
++          "type": "string",
++          "enum": [
++            "disabled",
++            "shadow",
++            "apply"
++          ]
++        },
++        "loss_usd": {
++          "type": "number",
++          "minimum": 0
++        },
++        "calibration_id": {
++          "type": "string"
++        },
++        "growth": {
++          "items": {
++            "$ref": "#/$defs/SessionLoopGrowthConfig"
++          },
++          "type": "array"
++        },
++        "requests_after": {
++          "type": "number",
++          "minimum": 0
++        },
++        "compacted_tokens": {
++          "type": "integer",
++          "minimum": 0
++        }
++      },
++      "additionalProperties": false,
++      "type": "object"
++    },
+     "SessionPolicyConfig": {
+       "properties": {
+         "enabled": {
+@@ -7299,6 +7353,9 @@
+         },
+         "fresh_gate": {
+           "$ref": "#/$defs/SessionFreshGateConfig"
++        },
++        "overflow_risk": {
++          "$ref": "#/$defs/SessionOverflowRiskConfig"
+         }
+       },
+       "additionalProperties": false,
+diff --git a/src/semantic-router/pkg/extproc/session_policy_decision.go b/src/semantic-router/pkg/extproc/session_policy_decision.go
+index 335c9fd52..b3337378f 100644
+--- a/src/semantic-router/pkg/extproc/session_policy_decision.go
++++ b/src/semantic-router/pkg/extproc/session_policy_decision.go
+@@ -154,10 +154,33 @@ func (r *OpenAIRouter) decideSessionPolicy(ctx *RequestContext, request *routing
+ 	if override := decision.SessionPolicy; override != nil && override.ValueUSD != nil {
+ 		params.ValueUSD = *override.ValueUSD
+ 	}
++	situation.OverflowRisk = overflowRiskOf(ctx, request.policy.OverflowRisk)
+ 	trace := request.memory.Decide(situation, params, loadSessionPriors(request.policy))
+ 	return &trace
+ }
+ 
++// overflowRiskOf is the policy's overflow risk for the request, nil when it is
++// off or the request was not counted.
++func overflowRiskOf(ctx *RequestContext, risk config.SessionOverflowRisk) *sessionpolicy.OverflowRisk {
++	if risk.Mode == config.OverflowRiskModeDisabled || ctx.VSRContextTokenCount <= 0 {
++		return nil
++	}
++	priced := &sessionpolicy.OverflowRisk{
++		Apply: risk.Mode == config.OverflowRiskModeApply, LossUSD: risk.LossUSD, CalibrationID: risk.CalibrationID,
++		RequestsAfter: risk.RequestsAfter, CompactedTokens: risk.CompactedTokens, Tokens: ctx.VSRContextTokenCount,
++	}
++	if ctx.SemanticRequest != nil && ctx.SemanticRequest.Sampling.MaxOutputTokens != nil {
++		priced.Tokens += int(max(*ctx.SemanticRequest.Sampling.MaxOutputTokens, 0))
++	}
++	for _, point := range risk.Growth {
++		priced.Growth = append(priced.Growth, sessionpolicy.LoopGrowth{Tokens: point.Tokens, Share: point.Share})
++	}
++	if len(priced.Growth) == 0 {
++		priced.CalibrationID, priced.Growth = sessionpolicy.DefaultGrowthCalibration, sessionpolicy.DefaultLoopGrowth()
++	}
++	return priced
++}
++
+ // providerCacheTTL is how long the provider of a model keeps a prompt it last
+ // read.
+ func (r *OpenAIRouter) providerCacheTTL(model string) time.Duration {
+@@ -181,7 +204,7 @@ func (r *OpenAIRouter) policyStep(ref config.ModelRef) sessionpolicy.Step {
+ 	}
+ 	return sessionpolicy.Step{
+ 		Model: ref.Model, Effort: ref.ReasoningEffort, Rung: ref.Rung, Vendor: r.Config.GetModelAPIFormat(ref.Model),
+-		CacheTTL: r.providerCacheTTL(ref.Model),
++		CacheTTL: r.providerCacheTTL(ref.Model), Window: r.contextWindowSize(ref.Model),
+ 		Prices: sessionpolicy.Prices{
+ 			Input: pricing.PromptPer1M / 1e6, CacheRead: pricing.CachedInputPer1M / 1e6,
+ 			CacheWrite: write / 1e6, Output: pricing.CompletionPer1M / 1e6,
+diff --git a/src/semantic-router/pkg/extproc/session_policy_overflow_gateway_test.go b/src/semantic-router/pkg/extproc/session_policy_overflow_gateway_test.go
+new file mode 100644
+index 000000000..fefa900c6
+--- /dev/null
++++ b/src/semantic-router/pkg/extproc/session_policy_overflow_gateway_test.go
+@@ -0,0 +1,362 @@
++package extproc
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"regexp"
++	"sort"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/config"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/gateway"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/llmprotocol"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/protocolcodec"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessiontelemetry"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/upstream"
++)
++
++// overflowGateway serves observedPolicyConfig's ladder from one mock backend
++// per model. A backend refuses a prompt beyond its window and asks for tools
++// while the last instruction wants the repository read.
++type overflowGateway struct {
++	t       *testing.T
++	router  *OpenAIRouter
++	handler http.Handler
++	mu      sync.Mutex
++	calls   []string // each backend call as sent
++}
++
++func newOverflowGateway(t *testing.T, adapter, policy string, format llmprotocol.WireFormat) *overflowGateway {
++	t.Helper()
++	sessiontelemetry.ResetRouterSessionMemoryForTesting()
++	sessiontelemetry.ResetLastModelForTesting()
++	routerRoutingMemories = newSessionMemo("routing-memory", sessionMemoLimit, sessionMemoBytes)
++	g := &overflowGateway{t: t}
++	document := strings.Replace(observedPolicyConfig(t), "session_policy: {enabled: true}", "session_policy: "+policy, 1)
++	document = strings.Replace(document, "version: v0.5\n", "version: v0.5\nlisteners: [{name: public, address: 127.0.0.1, port: 8899}]\n", 1)
++	for index, model := range []struct {
++		name   string
++		window int
++	}{{"fast", 40_000}, {"sonnet", 1_000_000}, {"opus", 1_000_000}} {
++		server := httptest.NewServer(g.backend(model.name, model.window, format))
++		t.Cleanup(server.Close)
++		lines, provider := "", "vllm"
++		if format == llmprotocol.AnthropicMessagesV1 {
++			lines, provider = "\n      api_format: anthropic", "anthropic"
++		}
++		document = strings.Replace(document,
++			fmt.Sprintf("    - name: %s\n      backend_refs: [{endpoint: 127.0.0.1:800%d, provider: vllm}]", model.name, index),
++			fmt.Sprintf("    - name: %s%s\n      context_window_size: %d\n      backend_refs: [{name: %s, endpoint: %q, protocol: http, provider: %s}]",
++				model.name, lines, model.window, model.name, strings.TrimPrefix(server.URL, "http://"), provider), 1)
++	}
++	cfg, err := config.ParseYAMLBytes([]byte(document))
++	require.NoError(t, err, document)
++	g.router = newLooperRouter(t, cfg)
++	g.router.Classifier.SetDecisionDecider(&scriptedSessionAnswers{script: [][2]string{{"new", "neutral"}, {"continues", "neutral"}}})
++	pools, err := upstream.Build(cfg, upstream.Options{})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = pools.Close(context.Background()) })
++	g.handler, err = gateway.NewHandler(gateway.Options{Listener: "public", Serving: gateway.Static(gateway.Serving{
++		Engine: looperAdapters[adapter](g.router), Upstream: pools, TrustIdentity: gateway.IdentityTrust{Headers: true},
++	})})
++	require.NoError(t, err)
++	return g
++}
++
++func (g *overflowGateway) backend(model string, window int, format llmprotocol.WireFormat) http.Handler {
++	engine := protocolcodec.NewBuiltinEngine()
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		raw, _ := io.ReadAll(r.Body)
++		request, _, _, err := engine.DecodeRequest(format, raw)
++		if err != nil {
++			g.t.Errorf("the backend cannot read %s: %v", raw, err)
++		}
++		g.mu.Lock()
++		g.calls = append(g.calls, fmt.Sprintf("%s %s %s\n%s", model, r.URL.Path, stableHeaders(r.Header), raw))
++		g.mu.Unlock()
++		tokens := llmprotocol.EstimateInput(&request).Tokens
++		if tokens > window {
++			w.Header().Set("Content-Type", "application/json")
++			w.WriteHeader(http.StatusBadRequest)
++			_, _ = w.Write([]byte(`{"error":{"message":"too long","type":"invalid_request_error","code":"context_length_exceeded"}}`))
++			return
++		}
++		answer := umbrellaAnswer(llmprotocol.Request{Model: request.Model})
++		answer.Usage = umbrellaUsage(int64(tokens), 200)
++		if request.Stream {
++			frames, _, err := engine.EncodeResponseStream(format, answer, llmprotocol.StreamContext{
++				Context: context.Background(), Source: format, Target: format, Options: request.StreamOptions, PublicModel: answer.Model, ResponseID: answer.ID,
++			})
++			if err != nil {
++				g.t.Errorf("encode the stream: %v", err)
++			}
++			w.Header().Set("Content-Type", "text/event-stream")
++			_, _ = w.Write(frames)
++			return
++		}
++		encoded, err := engine.EncodeResponse(format, answer, llmprotocol.Envelope{})
++		if err != nil {
++			g.t.Errorf("encode the answer: %v", err)
++		}
++		w.Header().Set("Content-Type", "application/json")
++		_, _ = w.Write(encoded.Body)
++	})
++}
++
++// What differs between two runs of one router: ports, clocks and random ids.
++var unstable = regexp.MustCompile(`127\.0\.0\.1:\d+|"(created|created_at|completed_at)":\s*[\d.]+|(req|resp|msg|chatcmpl|replay|item|rs|fc)[-_][0-9a-f-]{8,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{32}-[0-9a-f]{16}|\b[0-9a-f]{24,64}\b`)
++
++func stable(text string) string { return unstable.ReplaceAllString(text, "~") }
++
++func stableHeaders(header http.Header) string {
++	var lines []string
++	for name, values := range header {
++		lower := strings.ToLower(name)
++		if lower == "date" || strings.Contains(lower, "latency") || strings.Contains(lower, "duration") || strings.Contains(lower, "time-ms") || lower == "server-timing" {
++			continue
++		}
++		lines = append(lines, lower+": "+stable(strings.Join(values, ", ")))
++	}
++	sort.Strings(lines)
++	return strings.Join(lines, "\n")
++}
++
++// overflowTurn is one request of the scripted session: the text or tool
++// result it adds after the last answer.
++type overflowTurn struct{ user, result string }
++
++// overflowSession is two instructions, over which the policy holds the first
++// step, and a third whose tool loop outgrows fast's window at its second result.
++func overflowSession() []overflowTurn {
++	filler := func(times int) string { return strings.Repeat("Look at every file. ", times) }
++	return []overflowTurn{
++		{user: "Plan a TTL cache module. " + filler(5000)}, {user: "Add a test for it."},
++		{user: "Now read the whole repository. " + filler(1000)},
++		{result: filler(900)}, {result: filler(3000)}, {result: filler(2000)},
++	}
++}
++
++// overflowWire is the session's request at turn in the client's protocol.
++func overflowWire(t *testing.T, path string, stream bool, turns []overflowTurn) []byte {
++	t.Helper()
++	schema := map[string]any{"type": "object", "properties": map[string]any{"path": map[string]any{"type": "string"}}}
++	var items []map[string]any
++	add := func(item map[string]any) { items = append(items, item) }
++	for index, turn := range turns {
++		id, args := fmt.Sprintf("call_%d", index), map[string]any{"path": "a.go"}
++		switch {
++		case turn.user != "" && index > 0:
++			add(map[string]any{"role": "assistant", "content": "Done."})
++			add(map[string]any{"role": "user", "content": turn.user})
++		case turn.user != "":
++			add(map[string]any{"role": "user", "content": turn.user})
++		case path == "/v1/chat/completions":
++			add(map[string]any{"role": "assistant", "content": nil, "tool_calls": []any{map[string]any{"id": id, "type": "function", "function": map[string]any{"name": "read_file", "arguments": `{"path":"a.go"}`}}}})
++			add(map[string]any{"role": "tool", "tool_call_id": id, "content": turn.result})
++		case path == "/v1/messages":
++			add(map[string]any{"role": "assistant", "content": []any{map[string]any{"type": "tool_use", "id": id, "name": "read_file", "input": args}}})
++			add(map[string]any{"role": "user", "content": []any{map[string]any{"type": "tool_result", "tool_use_id": id, "content": turn.result}}})
++		default:
++			add(map[string]any{"type": "function_call", "call_id": id, "name": "read_file", "arguments": `{"path":"a.go"}`})
++			add(map[string]any{"type": "function_call_output", "call_id": id, "output": turn.result})
++		}
++	}
++	wire := map[string]any{"model": "vllm-sr/auto", "stream": stream}
++	switch path {
++	case "/v1/chat/completions":
++		wire["messages"], wire["max_tokens"] = items, 64
++		wire["tools"] = []any{map[string]any{"type": "function", "function": map[string]any{"name": "read_file", "parameters": schema}}}
++	case "/v1/messages":
++		wire["messages"], wire["max_tokens"] = items, 64
++		wire["tools"] = []any{map[string]any{"name": "read_file", "input_schema": schema}}
++	default:
++		wire["input"], wire["max_output_tokens"], wire["store"] = items, 64, false
++		wire["tools"] = []any{map[string]any{"type": "function", "name": "read_file", "parameters": schema}}
++	}
++	body, err := json.Marshal(wire)
++	require.NoError(t, err)
++	return body
++}
++
++// overflowExchange is what the client, the backends and the session store see
++// of one request.
++type overflowExchange struct {
++	Status               int
++	Header, Body, Memory string
++	Calls                []string
++}
++
++func (e overflowExchange) model() string {
++	if len(e.Calls) == 0 {
++		return ""
++	}
++	return strings.Fields(e.Calls[len(e.Calls)-1])[0]
++}
++
++func (g *overflowGateway) run(path string, stream bool, session string) []overflowExchange {
++	g.t.Helper()
++	turns, exchanges := overflowSession(), []overflowExchange{}
++	for index := range turns {
++		req := httptest.NewRequest(http.MethodPost, path, bytes.NewReader(overflowWire(g.t, path, stream, turns[:index+1])))
++		req.Header.Set("Content-Type", "application/json")
++		req.Header.Set("x-vsr-session-id", session)
++		req.Header.Set("x-request-id", fmt.Sprintf("request-%d", index))
++		if path == "/v1/messages" {
++			req.Header.Set("anthropic-version", "2023-06-01")
++		}
++		recorder := httptest.NewRecorder()
++		g.handler.ServeHTTP(recorder, req)
++		g.mu.Lock()
++		calls := g.calls
++		g.calls = nil
++		g.mu.Unlock()
++		for i := range calls {
++			calls[i] = stable(calls[i])
++		}
++		exchanges = append(exchanges, overflowExchange{
++			Status: recorder.Code, Header: stableHeaders(recorder.Header()), Body: stable(recorder.Body.String()), Calls: calls, Memory: storedMemories(),
++		})
++	}
++	return exchanges
++}
++
++var memoryClock = regexp.MustCompile(`"(t0|tl|t|at|until)":\d+`)
++
++// storedMemories is every routing memory the router keeps, without clocks.
++func storedMemories() string {
++	routerRoutingMemories.mu.Lock()
++	defer routerRoutingMemories.mu.Unlock()
++	var values []string
++	for _, element := range routerRoutingMemories.entries {
++		values = append(values, memoryClock.ReplaceAllString(element.Value.(*sessionMemoEntry).value, `"$1":0`))
++	}
++	sort.Strings(values)
++	return strings.Join(values, "\n")
++}
++
++// requireSameExchanges fails at the first line that differs between two runs.
++func requireSameExchanges(t *testing.T, want, got []overflowExchange, what string) {
++	t.Helper()
++	require.Len(t, got, len(want), what)
++	for index := range want {
++		require.Equal(t, want[index].Status, got[index].Status, "%s: turn %d", what, index)
++		for part, pair := range map[string][2]string{
++			"headers": {want[index].Header, got[index].Header}, "body": {want[index].Body, got[index].Body},
++			"memory": {want[index].Memory, got[index].Memory}, "backend calls": {strings.Join(want[index].Calls, "\n"), strings.Join(got[index].Calls, "\n")},
++		} {
++			wanted, found := strings.Split(pair[0], "\n"), strings.Split(pair[1], "\n")
++			require.Len(t, found, len(wanted), "%s: turn %d %s", what, index, part)
++			for line := range wanted {
++				if wanted[line] != found[line] {
++					t.Fatalf("%s: turn %d %s differ:\n%.500s\n%.500s", what, index, part, wanted[line], found[line])
++				}
++			}
++		}
++	}
++}
++
++const pricedRisk = "loss_usd: 5, requests_after: 0"
++
++// The scripted session over each client protocol, buffered and streamed, on
++// both adapters: with the risk left out, disabled, in shadow, or under a
++// policy that only observes, every status, header, body, backend call and
++// stored memory is the same, and the loop fast started outgrows its window and
++// fails. Applied, the long instruction starts on a model that holds its loop.
++func TestTheOverflowRiskThroughTheGateway(t *testing.T) {
++	saved := routerRoutingMemories
++	t.Cleanup(func() { routerRoutingMemories = saved })
++	for _, adapter := range []string{"extproc", "sessions"} {
++		for _, path := range []string{"/v1/chat/completions", "/v1/responses", "/v1/messages"} {
++			for _, stream := range []bool{false, true} {
++				for _, format := range []llmprotocol.WireFormat{llmprotocol.OpenAIChatV1, llmprotocol.AnthropicMessagesV1} {
++					name := fmt.Sprintf("%s%s/stream=%v/%s", adapter, path, stream, format)
++					t.Run(name, func(t *testing.T) {
++						run := func(policy string) []overflowExchange {
++							return newOverflowGateway(t, adapter, policy, format).run(path, stream, "overflow-session")
++						}
++						plain := run("{enabled: true, mode: apply}")
++						for index, exchange := range plain[:4] {
++							require.Equal(t, http.StatusOK, exchange.Status, "turn %d: %.400s", index, exchange.Body)
++							require.Equal(t, "fast", exchange.model(), "turn %d", index)
++						}
++						require.NotEmpty(t, plain[2].Memory)
++						// Near the window the backend refuses the locked loop, well
++						// beyond it the Router does.
++						require.Equal(t, http.StatusBadRequest, plain[4].Status, "%.400s", plain[4].Body)
++						require.Equal(t, "fast", plain[4].model())
++						require.Equal(t, http.StatusBadRequest, plain[5].Status, "%.400s", plain[5].Body)
++						require.Contains(t, plain[5].Body, "40000")
++						require.Empty(t, plain[5].Calls)
++						for what, policy := range map[string]string{
++							"again":    "{enabled: true, mode: apply}",
++							"disabled": "{enabled: true, mode: apply, overflow_risk: {mode: disabled, " + pricedRisk + "}}",
++							"shadow":   "{enabled: true, mode: apply, overflow_risk: {mode: shadow, " + pricedRisk + "}}",
++						} {
++							requireSameExchanges(t, plain, run(policy), what)
++						}
++						observed := run("{enabled: true, mode: observe}")
++						requireSameExchanges(t, observed, run("{enabled: true, mode: observe, overflow_risk: {mode: shadow, "+pricedRisk+"}}"), "shadow under observe")
++
++						applied := run("{enabled: true, mode: apply, overflow_risk: {mode: apply, " + pricedRisk + "}}")
++						requireSameExchanges(t, plain[:2], applied[:2], "the first step is held for two instructions")
++						for index, exchange := range applied[2:] {
++							require.Equal(t, http.StatusOK, exchange.Status, "turn %d: %.400s", index+2, exchange.Body)
++							require.Equal(t, "sonnet", exchange.model(), "turn %d", index+2)
++						}
++						// Under a policy that only observes, apply still routes nothing.
++						gated := run("{enabled: true, mode: observe, overflow_risk: {mode: apply, " + pricedRisk + "}}")
++						for index := range gated {
++							gated[index].Memory, observed[index].Memory = "", ""
++						}
++						requireSameExchanges(t, observed, gated, "apply under observe")
++					})
++				}
++			}
++		}
++	}
++}
++
++// Sessions served at once keep to their own memories: each routes as it does
++// alone.
++func TestConcurrentSessionsKeepTheirOwnOverflowRisk(t *testing.T) {
++	saved := routerRoutingMemories
++	t.Cleanup(func() { routerRoutingMemories = saved })
++	g := newOverflowGateway(t, "sessions", "{enabled: true, mode: apply, overflow_risk: {mode: apply, "+pricedRisk+"}}", llmprotocol.OpenAIChatV1)
++	g.router.Classifier.SetDecisionDecider(&scriptedSessionAnswers{script: [][2]string{{"continues", "neutral"}}})
++	var group sync.WaitGroup
++	started := time.Now()
++	for worker := range 24 {
++		group.Go(func() {
++			turns := overflowSession()
++			if worker%2 == 0 { // Half the sessions never grow.
++				turns = turns[:2]
++			}
++			for index := range turns {
++				req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", bytes.NewReader(overflowWire(t, "/v1/chat/completions", false, turns[:index+1])))
++				req.Header.Set("Content-Type", "application/json")
++				req.Header.Set("x-vsr-session-id", fmt.Sprintf("session-%d", worker))
++				recorder := httptest.NewRecorder()
++				g.handler.ServeHTTP(recorder, req)
++				want := "fast"
++				if index >= 2 {
++					want = "sonnet"
++				}
++				if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `"model":"`+want+`"`) {
++					t.Errorf("session %d turn %d: %d, want %s: %.300s", worker, index, recorder.Code, want, recorder.Body.String())
++				}
++			}
++		})
++	}
++	group.Wait()
++	t.Logf("24 sessions in %v", time.Since(started))
++}
+diff --git a/src/semantic-router/pkg/extproc/session_policy_overflow_test.go b/src/semantic-router/pkg/extproc/session_policy_overflow_test.go
+new file mode 100644
+index 000000000..2bf9d5be0
+--- /dev/null
++++ b/src/semantic-router/pkg/extproc/session_policy_overflow_test.go
+@@ -0,0 +1,107 @@
++package extproc
++
++import (
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/classification"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/config"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessionpolicy"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessiontelemetry"
++)
++
++// overflowRiskRouter is an observedPolicyConfig router whose policy applies
++// its choice, with fast's window at 40,000 tokens, the others' at a million,
++// and the overflow risk as given; an empty risk leaves the block out.
++func overflowRiskRouter(t *testing.T, risk string, script ...[2]string) *OpenAIRouter {
++	t.Helper()
++	sessiontelemetry.ResetRouterSessionMemoryForTesting()
++	t.Cleanup(sessiontelemetry.ResetRouterSessionMemoryForTesting)
++	policy := "session_policy: {enabled: true, mode: apply}"
++	if risk != "" {
++		policy = "session_policy: {enabled: true, mode: apply, overflow_risk: " + risk + "}"
++	}
++	document := strings.Replace(observedPolicyConfig(t), "session_policy: {enabled: true}", policy, 1)
++	for model, window := range map[string]string{"fast": "40000", "sonnet": "1000000", "opus": "1000000"} {
++		document = strings.Replace(document, "    - name: "+model+"\n      backend_refs", "    - name: "+model+"\n      context_window_size: "+window+"\n      backend_refs", 1)
++	}
++	cfg, err := config.ParseYAMLBytes([]byte(document))
++	require.NoError(t, err)
++	classifier, err := classification.NewClassifier(cfg)
++	require.NoError(t, err)
++	classifier.SetDecisionDecider(&scriptedSessionAnswers{script: script})
++	return &OpenAIRouter{Config: cfg, Classifier: classifier}
++}
++
++// longInstruction routes two short instructions, so that no dwell holds the
++// step, and one that goes on with their task and nearly fills fast's window.
++func longInstruction(t *testing.T, router *OpenAIRouter, session string) agentTurn {
++	t.Helper()
++	messages := []map[string]any{agentUserText("Plan a TTL cache module.")}
++	answered(t, router, session, messages, 30000, 0)
++	messages = append(messages, agentAssistantText("Here is the module."), agentUserText("Add a test for it."))
++	answered(t, router, session, messages, 31000, 29000)
++	messages = append(messages, agentAssistantText("Here is the test."), agentUserText("Now read the whole repository. "+strings.Repeat("Look at every file. ", 6000)))
++	return answered(t, router, session, messages, 33000, 31000)
++}
++
++// Shadow changes nothing the router does and records the move the risk would
++// make; apply makes it; disabled leaves no trace of the risk.
++func TestTheOverflowRiskRoutesOnlyInApplyMode(t *testing.T) {
++	script := [][2]string{{"new", "neutral"}, {"continues", "neutral"}, {"continues", "neutral"}}
++	const risk = "loss_usd: 5, requests_after: 0"
++	turns := map[string]agentTurn{}
++	for _, mode := range []string{"", "disabled", "shadow", "apply"} {
++		block := ""
++		if mode != "" {
++			block = "{mode: " + mode + ", " + risk + "}"
++		}
++		turns[mode] = longInstruction(t, overflowRiskRouter(t, block, script...), t.Name()+mode)
++	}
++	for _, mode := range []string{"", "disabled", "shadow"} {
++		turn := turns[mode]
++		require.Equal(t, "fast", turn.model, "mode %q", mode)
++		require.Equal(t, sessionpolicy.ActionKeep, turn.ctx.routingMemory.trace.Chosen)
++		require.Equal(t, turns[""].ctx.routingMemory.trace.Actions, turn.ctx.routingMemory.trace.Actions)
++	}
++	require.Nil(t, turns["disabled"].ctx.routingMemory.trace.OverflowRisk)
++	recorded := turns["shadow"].ctx.routingMemory.trace.OverflowRisk
++	require.NotNil(t, recorded)
++	require.Equal(t, sessionpolicy.ActionModelUp, recorded.Chosen, "%+v", recorded)
++	require.Equal(t, sessionpolicy.DefaultGrowthCalibration, recorded.CalibrationID)
++	require.Greater(t, recorded.Chance[sessionpolicy.ActionKeep], 0.2)
++	require.Less(t, recorded.Chance[sessionpolicy.ActionModelUp], 0.001)
++
++	applied := turns["apply"]
++	require.Equal(t, "sonnet", applied.model)
++	require.Equal(t, selectionMethodSessionPolicy, applied.ctx.VSRSelectionMethod)
++	utility, ok := sessionPolicyMapForReplay(turns["shadow"].ctx)["utility"].(map[string]interface{})
++	require.True(t, ok)
++	require.Contains(t, utility, "overflow_risk", "Replay carries the shadow record")
++}
++
++func TestTheOverflowRiskConfigIsChecked(t *testing.T) {
++	for risk, want := range map[string]string{
++		"{mode: disabled}":                                               "",
++		"{mode: shadow, loss_usd: 0.17}":                                 "",
++		"{mode: shadow}":                                                 "needs loss_usd",
++		"{mode: on, loss_usd: 1}":                                        "overflow_risk.mode must be",
++		"{mode: apply, loss_usd: -1}":                                    "loss_usd cannot be negative",
++		"{mode: apply, loss_usd: 1, windows: 1}":                         "overflow_risk.windows",
++		"{mode: apply, loss_usd: 1, growth: [{tokens: 10, share: 0.5}]}": "growth and calibration_id together",
++		"{mode: apply, loss_usd: 1, calibration_id: a@1}":                "growth and calibration_id together",
++		"{mode: apply, loss_usd: 1, calibration_id: a@1, growth: [{tokens: 10, share: 0.5}, {tokens: 20, share: 0.6}]}": "growth[1] must have more tokens",
++		"{mode: apply, loss_usd: 1, calibration_id: a@1, growth: [{tokens: 10, share: 1.5}]}":                           "a share within [0, 1]",
++		"{mode: apply, loss_usd: 1, calibration_id: a@1, growth: [{tokens: 10, share: 0.5}, {tokens: 20, share: 0}]}":   "",
++		"{mode: shadow, loss_usd: 1, requests_after: -1}":                                                               "requests_after cannot be negative",
++	} {
++		_, err := config.ParseYAMLBytes([]byte(sessionMemoryConfig(t, "{enabled: true, overflow_risk: "+risk+"}")))
++		if want == "" {
++			require.NoError(t, err, risk)
++			continue
++		}
++		require.ErrorContains(t, err, want, risk)
++	}
++}
+diff --git a/src/semantic-router/pkg/sessionpolicy/overflow_risk.go b/src/semantic-router/pkg/sessionpolicy/overflow_risk.go
+new file mode 100644
+index 000000000..a262863aa
+--- /dev/null
++++ b/src/semantic-router/pkg/sessionpolicy/overflow_risk.go
+@@ -0,0 +1,120 @@
++package sessionpolicy
++
++import (
++	"maps"
++	"math"
++)
++
++// OverflowRisk prices the chance that an instruction's tool loop outgrows a
++// step's context window. A tool loop stays on the model that started it, so
++// one that no longer fits is refused and the client has to compact its history.
++type OverflowRisk struct {
++	// Apply adds the price to each action's utility; otherwise the trace only
++	// records it and the choice it would lead to.
++	Apply         bool
++	CalibrationID string
++	// LossUSD is what a refused loop costs beyond its tokens.
++	LossUSD float64
++	// Growth is how far a tool loop grows the prompt, by rising tokens.
++	Growth []LoopGrowth
++	// A compacted history of CompactedTokens is cheaper to send than one
++	// beyond the window. RequestsAfter requests save that difference, which
++	// comes off the loss.
++	RequestsAfter   float64
++	CompactedTokens int
++	// Tokens is the instruction's prompt with its output limit.
++	Tokens int
++}
++
++// LoopGrowth is the share of tool loops that grow the prompt by more than
++// Tokens.
++type LoopGrowth struct {
++	Tokens int
++	Share  float64
++}
++
++// DefaultGrowthCalibration names DefaultLoopGrowth.
++const DefaultGrowthCalibration = "swe-chat-train@1"
++
++// DefaultLoopGrowth is measured on 10,568 tool loops of recorded coding
++// sessions in 38 repositories.
++func DefaultLoopGrowth() []LoopGrowth {
++	return []LoopGrowth{
++		{512, 0.749}, {1024, 0.687}, {2048, 0.589}, {4096, 0.472}, {8192, 0.338}, {16384, 0.205},
++		{32768, 0.101}, {65536, 0.033}, {131072, 0.0068}, {262144, 0.0004}, {524288, 0},
++	}
++}
++
++// OverflowTrace is what the overflow risk adds to a decision, by action.
++type OverflowTrace struct {
++	Mode          string `json:"mode"`
++	CalibrationID string `json:"calibration_id"`
++	Tokens        int    `json:"tokens"`
++	// Chance is that the instruction's loop outgrows the step's window, and
++	// CostUSD the expected loss.
++	Chance  map[string]float64 `json:"chance"`
++	CostUSD map[string]float64 `json:"cost_usd"`
++	// Chosen is the action the policy chooses with the risk priced in.
++	Chosen string `json:"chosen"`
++}
++
++// price is the trace of the risk, and the actions' terms with it.
++func (r *OverflowRisk) price(actions map[string]Terms, steps map[string]Step, p Params) (*OverflowTrace, map[string]Terms) {
++	trace := &OverflowTrace{Mode: "shadow", CalibrationID: r.CalibrationID, Tokens: r.Tokens, Chance: map[string]float64{}, CostUSD: map[string]float64{}}
++	if r.Apply {
++		trace.Mode = "apply"
++	}
++	priced := maps.Clone(actions)
++	for action, terms := range actions {
++		chance := r.chance(steps[action].Window)
++		terms.Overflow = round(chance * r.loss(steps[action], steps, p))
++		terms.U = round(terms.U - terms.Overflow)
++		trace.Chance[action], trace.CostUSD[action] = round(chance), terms.Overflow
++		priced[action] = terms
++	}
++	return trace, priced
++}
++
++// chance is that a loop outgrows window, interpolated between the curve's
++// points on a log scale. A model without a declared window holds any prompt.
++func (r *OverflowRisk) chance(window int) float64 {
++	room := window - r.Tokens
++	switch {
++	case window <= 0 || len(r.Growth) == 0:
++		return 0
++	case room < 0:
++		return 1
++	}
++	last := r.Growth[0]
++	for _, point := range r.Growth {
++		if room <= point.Tokens {
++			if point.Tokens == last.Tokens {
++				break
++			}
++			at := math.Log(float64(room)/float64(last.Tokens)) / math.Log(float64(point.Tokens)/float64(last.Tokens))
++			return last.Share + at*(point.Share-last.Share)
++		}
++		last = point
++	}
++	return last.Share
++}
++
++// loss is what a loop refused on step costs, less what the compacted history
++// saves afterwards. The relief never turns the loss into a gain.
++func (r *OverflowRisk) loss(step Step, steps map[string]Step, p Params) float64 {
++	request := func(tokens int, holds func(window int) bool) float64 {
++		cheapest := math.Inf(1)
++		for _, other := range steps {
++			if holds(other.Window) {
++				cheapest = min(cheapest, float64(tokens)*other.Prices.CacheRead+p.NewTokensPerRequest*other.Prices.CacheWrite+p.OutputPerRequest*other.Prices.Output)
++			}
++		}
++		return cheapest
++	}
++	beyond := request(step.Window, func(window int) bool { return window <= 0 || window > step.Window })
++	if math.IsInf(beyond, 1) { // No wider step: the history is compacted either way.
++		return r.LossUSD
++	}
++	compacted := request(r.CompactedTokens, func(window int) bool { return window <= 0 || window >= r.CompactedTokens })
++	return max(0, r.LossUSD-r.RequestsAfter*max(0, beyond-compacted))
++}
+diff --git a/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go b/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
+new file mode 100644
+index 000000000..676f75021
+--- /dev/null
++++ b/src/semantic-router/pkg/sessionpolicy/overflow_risk_test.go
+@@ -0,0 +1,120 @@
++package sessionpolicy
++
++import (
++	"encoding/json"
++	"math/rand/v2"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++)
++
++// windowed is around with the ladder's windows: haiku 200K, the rest 1M.
++func windowed(held, fresh Step, now time.Time) Situation {
++	s := around(held, fresh, now)
++	for index := range s.Candidates {
++		s.Candidates[index].Step.Window = 1_000_000
++		if s.Candidates[index].Step.Model == "haiku" {
++			s.Candidates[index].Step.Window = 200_000
++		}
++	}
++	return s
++}
++
++func riskOf(loss float64, tokens int, apply bool) *OverflowRisk {
++	return &OverflowRisk{Apply: apply, CalibrationID: DefaultGrowthCalibration, LossUSD: loss, Growth: DefaultLoopGrowth(), RequestsAfter: 70, CompactedTokens: 55_000, Tokens: tokens}
++}
++
++// The chance follows the curve between its points, is sure once the prompt
++// itself does not fit, and is zero for a model without a declared window.
++func TestTheOverflowChanceFollowsTheGrowthCurve(t *testing.T) {
++	risk := riskOf(1, 100_000, false)
++	require.InDelta(t, 0.101, risk.chance(132_768), 1e-9)
++	require.InDelta(t, (0.101+0.033)/2, risk.chance(100_000+46341), 1e-6, "halfway on the log scale")
++	require.InDelta(t, 0.749, risk.chance(100_010), 1e-9)
++	require.InDelta(t, 1, risk.chance(99_999), 0)
++	require.Zero(t, risk.chance(0))
++	require.Zero(t, risk.chance(2_000_000))
++	previous := 1.0
++	for window := 90_000; window < 900_000; window += 777 {
++		chance := risk.chance(window)
++		require.LessOrEqual(t, chance, previous, "a wider window is never riskier")
++		previous = chance
++	}
++}
++
++// What the compacted history saves comes off the loss, never below zero; on
++// the widest step nothing does, because no other step would avoid it.
++func TestACompactionsReliefComesOffTheLoss(t *testing.T) {
++	steps := map[string]Step{"narrow": haiku, "wide": opusHigh}
++	narrow, wide := haiku, opusHigh
++	narrow.Window, wide.Window = 200_000, 1_000_000
++	steps["narrow"], steps["wide"] = narrow, wide
++	p := DefaultParams()
++	request := func(tokens float64, prices Prices) float64 {
++		return tokens*prices.CacheRead + p.NewTokensPerRequest*prices.CacheWrite + p.OutputPerRequest*prices.Output
++	}
++	relief := 70 * (request(200_000, wide.Prices) - request(55_000, narrow.Prices))
++	require.InDelta(t, 10-relief, riskOf(10, 0, false).loss(narrow, steps, p), 1e-9)
++	require.Zero(t, riskOf(relief/2, 0, false).loss(narrow, steps, p))
++	require.InDelta(t, 0.5, riskOf(0.5, 0, false).loss(wide, steps, p), 1e-9)
++}
++
++// Shadow leaves the whole decision as it is without the risk, and records the
++// choice that apply then makes.
++func TestShadowRecordsWhatApplyWouldChoose(t *testing.T) {
++	now := time.Unix(1_780_000_000, 0)
++	random := rand.New(rand.NewPCG(1, 2))
++	differ := 0
++	for range 2000 {
++		held := ladder[random.IntN(len(ladder))]
++		m := heldSession(held, 1+random.IntN(6), now)
++		s := windowed(held, ladder[random.IntN(len(ladder))], now)
++		s.Continuity, s.Feedback = continuing(random.Float64()), negative(random.Float64())
++		loss, tokens := 20*random.Float64(), random.IntN(260_000)
++		p := DefaultParams()
++		plain := m.Decide(s, p, DefaultPriors())
++
++		s.OverflowRisk = riskOf(loss, tokens, false)
++		shadow := m.Decide(s, p, DefaultPriors())
++		recorded := shadow.OverflowRisk
++		require.NotNil(t, recorded)
++		shadow.OverflowRisk = nil
++		require.Equal(t, plain, shadow)
++
++		s.OverflowRisk = riskOf(loss, tokens, true)
++		applied := m.Decide(s, p, DefaultPriors())
++		require.Equal(t, recorded.Chosen, applied.Chosen)
++		require.Equal(t, recorded.CostUSD, applied.OverflowRisk.CostUSD)
++		for action, terms := range applied.Actions {
++			require.InDelta(t, plain.Actions[action].U-terms.Overflow, terms.U, 2e-6)
++		}
++		if applied.Chosen != plain.Chosen {
++			differ++
++		}
++	}
++	require.Positive(t, differ, "the risk must matter somewhere")
++}
++
++// Without the risk the trace has none of its fields.
++func TestADecisionWithoutTheRiskNamesNoOverflow(t *testing.T) {
++	now := time.Unix(1_780_000_000, 0)
++	encoded, err := json.Marshal(heldSession(haiku, 3, now).Decide(windowed(haiku, opusHigh, now), DefaultParams(), DefaultPriors()))
++	require.NoError(t, err)
++	require.NotContains(t, string(encoded), "overflow")
++}
++
++func BenchmarkDecide(b *testing.B) {
++	now := time.Unix(1_780_000_000, 0)
++	m := heldSession(haiku, 6, now)
++	for name, risk := range map[string]*OverflowRisk{"disabled": nil, "shadow": riskOf(2, 150_000, false), "apply": riskOf(2, 150_000, true)} {
++		b.Run(name, func(b *testing.B) {
++			s := windowed(haiku, opusHigh, now)
++			s.OverflowRisk = risk
++			b.ReportAllocs()
++			for range b.N {
++				m.Decide(s, DefaultParams(), DefaultPriors())
++			}
++		})
++	}
++}
+diff --git a/src/semantic-router/pkg/sessionpolicy/policy.go b/src/semantic-router/pkg/sessionpolicy/policy.go
+index 1b48a077d..82aedb2ee 100644
+--- a/src/semantic-router/pkg/sessionpolicy/policy.go
++++ b/src/semantic-router/pkg/sessionpolicy/policy.go
+@@ -29,6 +29,8 @@ type Step struct {
+ 	// CacheTTL is how long the step's provider keeps a prompt it last read;
+ 	// zero reads as the weights' CacheTTL.
+ 	CacheTTL time.Duration `json:"-"`
++	// Window is the model's context window in tokens, zero when undeclared.
++	Window int `json:"-"`
+ }
+ 
+ // Prices are a model's prices in USD per token.
+@@ -127,6 +129,9 @@ type Situation struct {
+ 	// Messages API does when the Router sets the effort: a step of that model
+ 	// at another effort then misses its cache after the static prefix.
+ 	EffortInPrompt bool
++	// OverflowRisk prices the risk that the instruction's tool loop outgrows
++	// a step's window; nil leaves it out.
++	OverflowRisk *OverflowRisk
+ }
+ 
+ // Terms are one action's utility, in USD.
+@@ -138,6 +143,7 @@ type Terms struct {
+ 	Latency    float64 `json:"latency"`
+ 	Friction   float64 `json:"friction"`
+ 	Hysteresis float64 `json:"hysteresis"`
++	Overflow   float64 `json:"overflow,omitempty"`
+ 	U          float64 `json:"u"`
+ }
+ 
+@@ -178,6 +184,9 @@ type Trace struct {
+ 	// Gate is the fresh gate on a new task's first step, on a decision that
+ 	// turns it on.
+ 	Gate *GateTrace `json:"fresh_gate,omitempty"`
++	// OverflowRisk is the risk of outgrowing each step's window, when the
++	// policy prices or records it.
++	OverflowRisk *OverflowTrace `json:"overflow_risk,omitempty"`
+ 	// UnscoredReason is why the policy scored no action for the instruction:
+ 	// UnscoredFirstInstruction, UnscoredNoHeldStep or UnscoredNoDecision.
+ 	// Empty on a scored instruction.
+@@ -294,6 +303,16 @@ func (m *Memory) Decide(s Situation, p Params, priors Priors) Trace {
+ 		trace.Actions[candidate.Action] = roundTerms(terms)
+ 		trace.Steps[candidate.Action] = step
+ 	}
++	if s.OverflowRisk != nil {
++		overflow, priced := s.OverflowRisk.price(trace.Actions, trace.Steps, p)
++		shadow := trace
++		shadow.Actions = priced
++		overflow.Chosen, _, _ = m.choose(shadow, s, p, evidence)
++		trace.OverflowRisk = overflow
++		if s.OverflowRisk.Apply {
++			trace.Actions = priced
++		}
++	}
+ 	trace.Chosen, trace.RunnerUp, trace.Rule = m.choose(trace, s, p, evidence)
+ 	if keep, ok := trace.Actions[ActionKeep]; ok {
+ 		trace.Margin = round(trace.Actions[trace.Chosen].U - keep.U)
+diff --git a/src/vllm-sr/cli/models.py b/src/vllm-sr/cli/models.py
+index d15c776b2..07ef75b07 100644
+--- a/src/vllm-sr/cli/models.py
++++ b/src/vllm-sr/cli/models.py
+@@ -1846,6 +1846,28 @@ class RouterLearningSessionFreshGate(BaseModel):
+     code_harnesses: Optional[List[StrictStr]] = None
+ 
+ 
++class RouterLearningSessionLoopGrowth(BaseModel):
++    """The share of tool loops that grow the prompt by more than tokens."""
++
++    model_config = ConfigDict(extra="forbid")
++
++    tokens: int = Field(ge=1)
++    share: float = Field(ge=0, le=1)
++
++
++class RouterLearningSessionOverflowRisk(BaseModel):
++    """The price of the chance that a tool loop outgrows a step's window."""
++
++    model_config = ConfigDict(extra="forbid")
++
++    mode: Optional[Literal["disabled", "shadow", "apply"]] = None
++    loss_usd: Optional[float] = Field(default=None, ge=0)
++    calibration_id: Optional[StrictStr] = None
++    growth: Optional[List[RouterLearningSessionLoopGrowth]] = None
++    requests_after: Optional[float] = Field(default=None, ge=0)
++    compacted_tokens: Optional[int] = Field(default=None, ge=0)
++
++
+ class RouterLearningSessionPolicyConfig(BaseModel):
+     """Protection's session policy: a routing memory of each agent session."""
+ 
+@@ -1864,6 +1886,7 @@ class RouterLearningSessionPolicyConfig(BaseModel):
+     margin_usd: Optional[float] = Field(default=None, ge=0)
+     failover: Optional[RouterLearningSessionFailover] = None
+     fresh_gate: Optional[RouterLearningSessionFreshGate] = None
++    overflow_risk: Optional[RouterLearningSessionOverflowRisk] = None
+ 
+ 
+ class RouterLearningProtectionConfig(BaseModel):
+diff --git a/website/docs/tutorials/learning/session-memory.md b/website/docs/tutorials/learning/session-memory.md
+index 6540b83ef..9afc343f5 100644
+--- a/website/docs/tutorials/learning/session-memory.md
++++ b/website/docs/tutorials/learning/session-memory.md
+@@ -109,6 +109,7 @@ and
+ | `margin_usd` | `0.02` | How much better than keep another action must score. |
+ | `failover.enabled`, `failover.cooldown_seconds` | `false`, `600` | Retry the routed model once, then fail a session over to other vendors after a server error, and keep it off the vendor this long after a second error within ten minutes (a minute after a first); see [Failover After a Server Error](#failover-after-a-server-error). |
+ | `fresh_gate.calibration_id`, `score_threshold`, `type_threshold`, `code_harnesses` | none, none, `0.5`, none | The fresh gate's calibration: the least score that starts coding work on the gated model, how sure the task-type answer must be of `code`, and the harnesses whose instructions are coding work; see [The Fresh Gate](#the-fresh-gate). |
++| `overflow_risk.mode`, `loss_usd`, `calibration_id`, `growth`, `requests_after`, `compacted_tokens` | `disabled`, none, a built-in curve, `70`, `55000` | Price the chance that the instruction's tool loop outgrows a step's context window; see [The Overflow Risk](#the-overflow-risk). |
+ | `decisions[].session_policy.mode` | `mode` | The policy's mode for the instructions one decision matches, such as `apply` on one A/B arm's decisions while the rest observe. |
+ | `decisions[].session_policy.fresh_gate` | none | Turn the fresh gate on for a decision: its `mode` (`observe` or `apply`), the `model` a new task the gate passes starts on, and the `otherwise` model every other new task starts on. |
+ 
+@@ -603,6 +604,56 @@ The thresholds belong to the decision model's answers as a bench calibrated
+ them: a new decision model, or new wording for its questions, needs a new
+ calibration.
+ 
++## The Overflow Risk {#the-overflow-risk}
++
++A tool loop stays on the model that started it. When its prompt outgrows that
++model's `context_window_size`, the request is refused and the client has to
++compact its history. The overflow risk prices that chance for every step the
++policy scores, before the loop starts:
++
++```yaml
++global:
++  router:
++    learning:
++      enabled: true
++      protection:
++        enabled: true
++        session_policy:
++          enabled: true
++          overflow_risk:
++            mode: shadow     # disabled (default), shadow or apply
++            loss_usd: 0.17   # what a refused loop costs beyond its tokens
++```
++
++- **The chance** is the share of tool loops that grow the prompt by more than
++  the step has room for: its window, less the prompt's estimated tokens and
++  the output limit. It is read off `growth`, on a log scale between points.
++  The built-in curve comes from recorded coding sessions of one public
++  dataset. A deployment sets its own with a `calibration_id`. A model without
++  a declared window carries no risk.
++- **The loss** is `loss_usd`, less what the compacted history saves: for the
++  next `requests_after` requests, a prompt of `compacted_tokens` is cheaper
++  than one beyond the step's window. It never falls below zero.
++- **The price**, chance times loss, comes off the step's utility.
++
++`shadow` records the price and the action it would lead to, and changes
++neither the policy's choice nor routing. `apply` lets the policy choose with it.
++Routing then follows only where the policy's own `mode` is `apply` too, and
++only among the step's eligible models. Hard locks hold as before, and so do the
++policy's rules on dwell and switching.
++
++Replay records it under `session_policy.utility.overflow_risk`:
++
++```json
++{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 30159,
++ "chance": {"keep": 0.302, "model_up": 0}, "cost_usd": {"keep": 0.0513, "model_up": 0}, "chosen": "keep"}
++```
++
++`loss_usd` has no default because it decides the outcome. In recorded Claude
++Code sessions, the wait for a compaction inside a loop came to about $0.17. In
++offline simulations, a loss that small rarely changed a choice. Run `shadow`
++before `apply`.
++
+ ## Limitations
+ 
+ - A Responses chain that sends only `previous_response_id` carries no earlier
+diff --git a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
+index dbb2aa783..605286350 100644
+--- a/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
++++ b/website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tutorials/learning/session-memory.md
+@@ -91,6 +91,7 @@ global:
+ | `margin_usd` | `0.02` | 其他动作的得分必须比 keep 高出多少。 |
+ | `failover.enabled`、`failover.cooldown_seconds` | `false`、`600` | 服务端错误后先对路由到的模型重试一次，再让会话切换到其他厂商；十分钟内第二次出错后在这段时间内避开该厂商（首次出错后避开一分钟）；见[服务端错误后的故障转移](#failover-after-a-server-error)。 |
+ | `fresh_gate.calibration_id`、`score_threshold`、`type_threshold`、`code_harnesses` | 无、无、`0.5`、无 | 起步门槛的标定：让编码工作从门槛模型起步的最低分数、任务类型答案判为 `code` 所需的把握，以及其指令算作编码工作的 harness；见[新任务的起步门槛](#the-fresh-gate)。 |
++| `overflow_risk.mode`、`loss_usd`、`calibration_id`、`growth`、`requests_after`、`compacted_tokens` | `disabled`、无、内置曲线、`70`、`55000` | 为指令的工具循环超出某一步上下文窗口的可能性定价；见[溢出风险](#the-overflow-risk)。 |
+ | `decisions[].session_policy.mode` | `mode` | 某个决策所匹配指令的策略模式，例如只在一个 A/B 组的决策上用 `apply`，其余决策仍为 observe。 |
+ | `decisions[].session_policy.fresh_gate` | 无 | 为某个决策开启起步门槛：它的 `mode`（`observe` 或 `apply`）、门槛通过的新任务起步的 `model`，以及其余新任务起步的 `otherwise` 模型。 |
+ 
+@@ -342,6 +343,39 @@ recipes:
+ 
+ 阈值属于经基准标定的决策模型回答：换了决策模型，或改了它的问题措辞，都需要重新标定。
+ 
++## 溢出风险 {#the-overflow-risk}
++
++工具循环会一直留在启动它的模型上。当提示词超出该模型的 `context_window_size` 时，请求会被拒绝，客户端只能压缩历史。溢出风险在循环开始之前，为策略评分的每一步给这种可能性定价：
++
++```yaml
++global:
++  router:
++    learning:
++      enabled: true
++      protection:
++        enabled: true
++        session_policy:
++          enabled: true
++          overflow_risk:
++            mode: shadow     # disabled（默认）、shadow 或 apply
++            loss_usd: 0.17   # 一次被拒绝的循环在 token 之外的代价
++```
++
++- **概率**：提示词增长超过该步剩余空间的工具循环所占的比例。剩余空间是窗口减去提示词的估算 token 数和输出上限。概率从 `growth` 曲线读出，点与点之间按对数刻度插值。内置曲线来自一个公开数据集中记录的编码会话；部署可以用自己的曲线，并以 `calibration_id` 命名。没有声明窗口的模型不计风险。
++- **损失**：`loss_usd` 减去压缩后的历史所节省的费用。在随后的 `requests_after` 个请求里，`compacted_tokens` 大小的提示词比超出该步窗口的提示词便宜。损失不会低于零。
++- **价格**：概率乘以损失，从该步的效用中扣除。
++
++`shadow` 记录价格以及它会选出的动作，既不改变策略的选择，也不改变路由。`apply` 让策略带着这个价格做选择；只有策略自身的 `mode` 也是 `apply` 时才会影响路由，并且只在符合条件的模型中选择。硬锁定照常生效，策略关于停留和切换的规则也不变。
++
++Replay 在 `session_policy.utility.overflow_risk` 下记录它：
++
++```json
++{"mode": "shadow", "calibration_id": "swe-chat-train@1", "tokens": 30159,
++ "chance": {"keep": 0.302, "model_up": 0}, "cost_usd": {"keep": 0.0513, "model_up": 0}, "chosen": "keep"}
++```
++
++`loss_usd` 没有默认值，因为它决定结果。在记录的 Claude Code 会话中，循环内等待一次压缩的代价约为 $0.17；在离线模拟中，这么小的损失很少改变选择。请先运行 `shadow`，再考虑 `apply`。
++
+ ## 限制 {#limitations}
+ 
+ - 只发送 `previous_response_id` 的 Responses 链不携带更早的指令。只有当 Router 从其响应存储中展开历史时，它的指针才能被解析；否则它的任务只得到标签行。
+-- 
+2.39.2 (Apple Git-143)
+

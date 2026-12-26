@@ -19,9 +19,9 @@ import (
 )
 
 func main() {
-	cmds := map[string]func([]string){"run": cmdRun, "starts": cmdStarts, "timeline": cmdTimeline, "overhead": cmdOverhead, "throughput": cmdThroughput, "adversary": cmdAdversary}
+	cmds := map[string]func([]string){"run": cmdRun, "starts": cmdStarts, "timeline": cmdTimeline, "overhead": cmdOverhead, "throughput": cmdThroughput, "memory": cmdMemory, "adversary": cmdAdversary}
 	if len(os.Args) < 2 || cmds[os.Args[1]] == nil {
-		fmt.Fprintln(os.Stderr, "usage: actr run|starts|timeline|overhead|throughput|adversary [flags]")
+		fmt.Fprintln(os.Stderr, "usage: actr run|starts|timeline|overhead|throughput|memory|adversary [flags]")
 		os.Exit(2)
 	}
 	cmds[os.Args[1]](os.Args[2:])
@@ -267,6 +267,7 @@ func cmdRun(args []string) {
 	var mu sync.Mutex
 	sums := map[key]*simulator.Result{}
 	place := map[key]int{}
+	done, next := map[int][]cell{}, 0
 	parallel(d.workers, len(items), func(i int) {
 		it := &items[i]
 		names := []string{simulator.ScenarioPool(it.scenario)}
@@ -297,13 +298,16 @@ func cmdRun(args []string) {
 		}
 		mu.Lock()
 		defer mu.Unlock()
-		for j := range cells {
-			c := &cells[j]
-			if sums[c.key] == nil {
-				sums[c.key], place[c.key] = &simulator.Result{}, i*1000+j
+		// Add in input order: the last digit of a sum depends on the order.
+		for done[i] = cells; done[next] != nil; next++ {
+			for j := range done[next] {
+				c := &done[next][j]
+				if sums[c.key] == nil {
+					sums[c.key], place[c.key] = &simulator.Result{}, next*1000+j
+				}
+				add(sums[c.key], &c.Result)
 			}
-			place[c.key] = min(place[c.key], i*1000+j)
-			add(sums[c.key], &c.Result)
+			delete(done, next)
 		}
 	})
 	order := make([]key, 0, len(sums))

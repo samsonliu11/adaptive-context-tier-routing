@@ -212,6 +212,45 @@ func cmdOverhead(args []string) {
 	}
 }
 
+// cmdMemory measures the heap that the policies of many sessions hold, by
+// number of sessions and by requests served in each.
+func cmdMemory(args []string) {
+	f := flag.NewFlagSet("memory", flag.ExitOnError)
+	var c choice
+	c.flags(f)
+	check(f.Parse(args))
+	specs, _ := c.specs()
+	p := simulator.Pools()["S-mono"]
+	heap := func() float64 {
+		runtime.GC()
+		var m runtime.MemStats
+		runtime.ReadMemStats(&m)
+		return float64(m.HeapAlloc)
+	}
+	fmt.Println("policy,sessions,requests_per_session,heap_bytes,bytes_per_session")
+	for _, sp := range specs {
+		for _, size := range [][2]int{{1000, 100}, {10_000, 100}, {50_000, 100}, {200_000, 10}, {2000, 10}, {2000, 100}, {2000, 1000}} {
+			keep := make([]actr.Policy, size[0])
+			before := heap()
+			w := c.walk(p, sp, 1)
+			for i := range keep {
+				w.n = 0
+				for range size[1] {
+					w.next() // opens a new session at 0 only
+					if w.n == 200 {
+						w.n = 1
+					}
+					w.decide()
+				}
+				keep[i] = w.pol
+			}
+			used := max(0, heap()-before)
+			fmt.Printf("%s,%d,%d,%.0f,%.0f\n", sp.Name, size[0], size[1], used, used/float64(size[0]))
+			runtime.KeepAlive(keep)
+		}
+	}
+}
+
 // cmdThroughput measures decisions per second against a locked, sharded session
 // store, the way a router would keep the state.
 func cmdThroughput(args []string) {

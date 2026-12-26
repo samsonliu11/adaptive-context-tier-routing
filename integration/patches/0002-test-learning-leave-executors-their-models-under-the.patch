@@ -1,0 +1,180 @@
+From fcbfe863394347a0f75c8b71eb373abcee094789 Mon Sep 17 00:00:00 2001
+From: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+Date: Sat, 26 Dec 2026 02:31:24 -0600
+Subject: [PATCH 2/3] test(learning): leave executors their models under the
+ overflow risk
+
+Workflows, paused workflows and Fusion quorums call the same models with the
+risk in any mode.
+
+Signed-off-by: Samson Liu <242548413+samsonliu11@users.noreply.github.com>
+---
+ .../session_policy_overflow_executor_test.go  | 156 ++++++++++++++++++
+ 1 file changed, 156 insertions(+)
+ create mode 100644 src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
+
+diff --git a/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go b/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
+new file mode 100644
+index 000000000..22803a194
+--- /dev/null
++++ b/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
+@@ -0,0 +1,156 @@
++package extproc
++
++import (
++	"context"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/config"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/gateway"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/llmprotocol"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessiontelemetry"
++	"github.com/vllm-project/semantic-router/src/semantic-router/pkg/upstream"
++)
++
++const executorTools = `"tools":[{"type":"function","function":{"name":"read_file","parameters":{"type":"object","properties":{"path":{"type":"string"}}}}}],`
++
++// executorSession serves one decision that runs algorithm over a narrow and a
++// wide model, with a third outside its candidates, under a session policy with
++// the overflow risk as given. It returns each request's status and how often
++// it called each model.
++func executorSession(t *testing.T, algorithm, risk string, tools bool, firstLimit int) []string {
++	t.Helper()
++	sessiontelemetry.ResetRouterSessionMemoryForTesting()
++	sessiontelemetry.ResetLastModelForTesting()
++	routerRoutingMemories = newSessionMemo("routing-memory", sessionMemoLimit, sessionMemoBytes)
++	backends, models := map[string]*umbrellaBackend{}, ""
++	for _, model := range []struct {
++		name   string
++		window int
++	}{{"narrow", 135_168}, {"wide", 1_048_576}, {"rescue", 1_048_576}} {
++		backend, server := newUmbrellaBackend(t, llmprotocol.OpenAIChatV1)
++		backends[model.name] = backend
++		models += fmt.Sprintf("    - name: %s\n      context_window_size: %d\n      pricing: {currency: USD, prompt_per_1m: 1, completion_per_1m: 5}\n"+
++			"      backend_refs: [{name: %s, endpoint: %q, protocol: http, provider: vllm}]\n", model.name, model.window, model.name, strings.TrimPrefix(server.URL, "http://"))
++	}
++	document := "version: v0.5\nlisteners: [{name: public, address: 127.0.0.1, port: 8899}]\nproviders:\n  defaults: {model: narrow}\n  models:\n" + models + `recipes:
++  - name: default
++    signals:
++      systemone:
++` + sessionQuestion(t, "continuity.yaml", "continuity") + sessionQuestion(t, "feedback.yaml", "feedback") + `    decisions:
++      - name: executor
++        priority: 1
++        rules: {operator: AND, conditions: []}
++        modelRefs: [{model: wide}, {model: narrow}]
++        algorithm: ` + algorithm + `
++entrypoints: [{model_names: [vllm-sr/auto], recipe: default, default: true}]
++global:
++  router:
++    learning:
++      enabled: true
++      adaptation: {enabled: false}
++      protection:
++        enabled: true
++        hold_decision_on_tool_turns: true
++        session_policy: {enabled: true, mode: apply` + risk + `}
++`
++	cfg, err := config.ParseYAMLBytes([]byte(document))
++	require.NoError(t, err)
++	router := newLooperRouter(t, cfg)
++	router.Classifier.SetDecisionDecider(&scriptedSessionAnswers{script: [][2]string{{"new", "neutral"}, {"continues", "neutral"}}})
++	pools, err := upstream.Build(cfg, upstream.Options{})
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = pools.Close(context.Background()) })
++	handler, err := gateway.NewHandler(gateway.Options{Listener: "public", Serving: gateway.Static(gateway.Serving{
++		Engine: looperAdapters["sessions"](router), Upstream: pools, TrustIdentity: gateway.IdentityTrust{Headers: true},
++	})})
++	require.NoError(t, err)
++
++	var seen []string
++	declared := ""
++	if tools {
++		declared = executorTools
++	}
++	post := func(limit int, turns string) []byte {
++		body := fmt.Sprintf(`{"model":"vllm-sr/auto","max_tokens":%d,%s"messages":[%s]}`, limit, declared, turns)
++		req := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(body))
++		req.Header.Set("Content-Type", "application/json")
++		req.Header.Set("x-vsr-session-id", "executor-session")
++		recorder := httptest.NewRecorder()
++		handler.ServeHTTP(recorder, req)
++		calls := ""
++		for _, model := range []string{"narrow", "wide", "rescue"} {
++			calls += fmt.Sprintf(" %s=%d", model, len(backends[model].ownCalls()))
++		}
++		seen = append(seen, fmt.Sprintf("%d%s", recorder.Code, calls))
++		return recorder.Body.Bytes()
++	}
++	user := fmt.Sprintf(`{"role":"user","content":%q}`, strings.Repeat("Look at every file. ", 3500))
++	if !tools {
++		history := user
++		for range 2 {
++			post(1024, history)
++			history += `,{"role":"assistant","content":"Done."},{"role":"user","content":"Go on."}`
++		}
++		post(128_000, history)
++		return seen
++	}
++	var reply struct {
++		Choices []struct {
++			Message struct {
++				ToolCalls []json.RawMessage `json:"tool_calls"`
++			} `json:"message"`
++		} `json:"choices"`
++	}
++	require.NoError(t, json.Unmarshal(post(firstLimit, user), &reply))
++	if len(reply.Choices) == 1 && len(reply.Choices[0].Message.ToolCalls) > 0 {
++		var call struct {
++			ID string `json:"id"`
++		}
++		require.NoError(t, json.Unmarshal(reply.Choices[0].Message.ToolCalls[0], &call))
++		calls, err := json.Marshal(reply.Choices[0].Message.ToolCalls)
++		require.NoError(t, err)
++		post(128_000, fmt.Sprintf(`%s,{"role":"assistant","content":null,"tool_calls":%s},{"role":"tool","tool_call_id":%q,"content":"package main"}`, user, calls, call.ID))
++	}
++	return seen
++}
++
++// An executor runs the models its algorithm names. The policy scores ladders
++// only, and an executor's decision can have none, so a workflow's roles and
++// final model, a paused workflow's stored workers and a Fusion quorum are the
++// same with the overflow risk in any mode, though the last request is sure to
++// outgrow the narrow model.
++func TestTheOverflowRiskLeavesExecutorsTheirModels(t *testing.T) {
++	saved := routerRoutingMemories
++	t.Cleanup(func() { routerRoutingMemories = saved })
++	for _, tc := range []struct {
++		name, algorithm string
++		tools           bool
++	}{
++		{"workflow role", "{type: workflows, on_error: skip, workflows: {mode: static, roles: [{name: worker, models: [narrow, wide]}], final: {model: wide}}}", false},
++		{"workflow final model", "{type: workflows, on_error: skip, workflows: {mode: static, roles: [{name: worker, models: [wide]}], final: {model: narrow}}}", false},
++		{"fusion quorum", "{type: fusion, on_error: skip, fusion: {model: wide, analysis_mode: one_call, min_successful_responses: 2, quorum_failure_policy: fallback, quorum_fallback_target: rescue}}", false},
++		{"paused workflow", "{type: workflows, on_error: skip, workflows: {mode: static, roles: [{name: worker, models: [wide]}], final: {model: wide}}}", true},
++		{"paused dynamic workflow", "{type: workflows, on_error: skip, workflows: {mode: dynamic, planner: {model: wide}, final: {model: wide}}}", true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			plain := executorSession(t, tc.algorithm, "", tc.tools, 8_192)
++			t.Logf("requests: %q", plain)
++			for _, mode := range []string{"disabled", "shadow", "apply"} {
++				require.Equal(t, plain, executorSession(t, tc.algorithm, ", overflow_risk: {mode: "+mode+", loss_usd: 5, requests_after: 0}", tc.tools, 8_192), mode)
++			}
++			for _, request := range plain {
++				require.Contains(t, request, "200", "%q", plain)
++			}
++			if tc.tools {
++				require.Len(t, plain, 2, "the worker's tool call pauses the workflow")
++			}
++		})
++	}
++}
+-- 
+2.39.2 (Apple Git-143)
+
