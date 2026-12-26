@@ -44,7 +44,14 @@ Real request handlers, scripted decision answers and deterministic mock backends
 
 ### Whole `pkg/extproc` suite
 
-SUITES
+<!-- suites -->
+| Tree | Tests | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: | ---: |
+| `main` | 2,911 | 2,906 | 2 | 3 |
+| `main` + #9261 | 2,947 | 2,942 | 2 | 3 |
+| `main` + this option | 2,916 | 2,911 | 2 | 3 |
+| `main` + #9261 + this option | 2,952 | 2,946 | 3 | 3 |
+<!-- end -->
 
 Two tests fail on unmodified `main` on this machine as well, for reasons outside this work: one needs a TLS root the machine
 does not trust, one compares gzip bytes that Go 1.27 writes differently.
@@ -55,24 +62,41 @@ The option merges with #9261 (head `79a3191b4`) without conflicts. That head has
 its output-reserve filter can remove every model of a workflow or a Fusion, which then answers 500. The runs below send each
 executor a request with a 128K output limit.
 
-EXECUTORS
+<!-- executors -->
+| Last request of | `main` + this option | + #9261 | + #9261 with its fix | + #9261, session learning off |
+| --- | ---: | ---: | ---: | ---: |
+| workflow, role model | 200 | 500 | 200 | 500 |
+| workflow, final model | 200 | 500 | 200 | 500 |
+| Fusion quorum | 200 | 500 | 200 | 500 |
+| paused workflow | 200 | 200 | 200 | 500 |
+| paused dynamic workflow | 200 | 200 | 200 | 500 |
+<!-- end -->
 
 The option neither causes nor hides this. The result is the same in all its modes. Session learning as a whole does hide
-one variant: a paused workflow resumes with it on, and fails without it.
+one variant: a paused workflow resumes with it on, and fails without it (last column).
 
 ## Cost of a decision
 
-BENCH
+<!-- bench -->
+| Mode | Median, µs | Bytes | Allocations |
+| --- | ---: | ---: | ---: |
+| `disabled` | 6.2 | 3,016 | 15 |
+| `shadow` | 9.5 | 4,528 | 25 |
+| `apply` | 9.6 | 4,528 | 25 |
+<!-- end -->
+
+One instruction on a five-step ladder, median of 15 runs on a laptop with other work running.
 
 ## Limits
 
 - One machine, mock backends, no Envoy, no production traffic.
 - The built-in growth curve comes from one public dataset of coding sessions. Other work needs its own `growth` points.
-- The option does not know about #10110's planned `handoff`, which can move a loop to a cheaper model midway.
+- The option does not know about #10110's optional `handoff`, which can move a loop to a cheaper model midway.
 - The token estimate may be off by the proxy tokenizer's margin. Within that margin the backend decides on a refusal, not
   the Router.
 
 ## Reproduce
 
-`scripts/test_router.sh TREE NAME integration/logs` builds one tree and writes its logs. `scripts/router_tables.py` turns the
+`scripts/test_router.sh TREE NAME integration/logs` builds one tree and writes its logs. For the last column above, apply
+`logs/executors-combined-nolearning.diff` to the test first. `scripts/router_tables.py` turns the
 logs into the tables in `results/` and in this file.

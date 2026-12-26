@@ -2,6 +2,12 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.6.0 - 2026-12-26
+
+- Apply mode, tested only: a long instruction moves to the wide model and its loop completes; on the narrow model it ends in 400. It routes only where the session policy itself is set to apply.
+- Tested together with pull request #9261. That head answers 500 to some workflow and Fusion requests with the option on or off; with its separate fix all pass.
+- Recommendation: do not use apply at the measured loss.
+
 ## 0.5.0 - 2026-12-26
 
 - Router option `overflow_risk` with a shadow mode, as patches on semantic-router `16d403f32`. It records the chance, its price and the choice it would lead to.

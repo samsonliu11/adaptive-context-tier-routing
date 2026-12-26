@@ -1,0 +1,50 @@
+goos: darwin
+goarch: amd64
+pkg: github.com/vllm-project/semantic-router/src/semantic-router/pkg/sessionpolicy
+cpu: Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz
+BenchmarkDecide/disabled-16         	   20000	      6574 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6179 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6281 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6216 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6136 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6188 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6200 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6113 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6160 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6242 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6165 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6220 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6391 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6219 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/disabled-16         	   20000	      6126 ns/op	    3016 B/op	      15 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10077 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10005 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10070 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10045 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10110 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10229 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	     10081 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9515 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9428 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9452 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9429 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9514 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9363 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9411 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/shadow-16           	   20000	      9472 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9466 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9548 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9458 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9488 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9511 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9581 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9590 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9616 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9658 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9553 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9604 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9590 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9508 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9673 ns/op	    4528 B/op	      25 allocs/op
+BenchmarkDecide/apply-16            	   20000	      9530 ns/op	    4528 B/op	      25 allocs/op
+PASS

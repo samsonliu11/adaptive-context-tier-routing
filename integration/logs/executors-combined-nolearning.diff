@@ -1,0 +1,36 @@
+diff --git a/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go b/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
+index 22803a194..42c9d1c80 100644
+--- a/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
++++ b/src/semantic-router/pkg/extproc/session_policy_overflow_executor_test.go
+@@ -41,29 +41,18 @@ func executorSession(t *testing.T, algorithm, risk string, tools bool, firstLimi
+ 	}
+ 	document := "version: v0.5\nlisteners: [{name: public, address: 127.0.0.1, port: 8899}]\nproviders:\n  defaults: {model: narrow}\n  models:\n" + models + `recipes:
+   - name: default
+-    signals:
+-      systemone:
+-` + sessionQuestion(t, "continuity.yaml", "continuity") + sessionQuestion(t, "feedback.yaml", "feedback") + `    decisions:
++    decisions:
+       - name: executor
+         priority: 1
+         rules: {operator: AND, conditions: []}
+         modelRefs: [{model: wide}, {model: narrow}]
+         algorithm: ` + algorithm + `
+ entrypoints: [{model_names: [vllm-sr/auto], recipe: default, default: true}]
+-global:
+-  router:
+-    learning:
+-      enabled: true
+-      adaptation: {enabled: false}
+-      protection:
+-        enabled: true
+-        hold_decision_on_tool_turns: true
+-        session_policy: {enabled: true, mode: apply` + risk + `}
+ `
+ 	cfg, err := config.ParseYAMLBytes([]byte(document))
+ 	require.NoError(t, err)
+ 	router := newLooperRouter(t, cfg)
+-	router.Classifier.SetDecisionDecider(&scriptedSessionAnswers{script: [][2]string{{"new", "neutral"}, {"continues", "neutral"}}})
++	_ = risk
+ 	pools, err := upstream.Build(cfg, upstream.Options{})
+ 	require.NoError(t, err)
+ 	t.Cleanup(func() { _ = pools.Close(context.Background()) })
