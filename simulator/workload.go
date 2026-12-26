@@ -29,21 +29,22 @@ type Session struct {
 	Lag      int    // usage receipts arrive this many requests late
 	Reqs     []Request
 
-	peaks []int
+	peak, ends []int
 }
 
-// peak is the largest prompt from request i to the end of its tool loop.
-func (s *Session) peak(i int) int {
-	if s.peaks == nil {
-		s.peaks = make([]int, len(s.Reqs))
+// loop is how far the rest of request i's tool loop grows the prompt, and how
+// many requests it takes.
+func (s *Session) loop(i int) (growth, requests int) {
+	if s.peak == nil {
+		s.peak, s.ends = make([]int, len(s.Reqs)), make([]int, len(s.Reqs))
 		for k := len(s.Reqs) - 1; k >= 0; k-- {
-			s.peaks[k] = max(s.peaks[k], s.Reqs[k].In)
+			s.peak[k], s.ends[k] = max(s.peak[k], s.Reqs[k].In), max(s.ends[k], k)
 			if q := s.Reqs[k]; q.Tool {
-				s.peaks[q.Parent] = max(s.peaks[q.Parent], s.peaks[k])
+				s.peak[q.Parent], s.ends[q.Parent] = max(s.peak[q.Parent], s.peak[k]), max(s.ends[q.Parent], s.ends[k])
 			}
 		}
 	}
-	return s.peaks[i]
+	return s.peak[i] - s.Reqs[i].In, s.ends[i] - i + 1
 }
 
 type gen struct {

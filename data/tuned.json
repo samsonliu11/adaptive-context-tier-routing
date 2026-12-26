@@ -1,0 +1,48 @@
+{
+ "F-hysteresis": {
+  "K": 8,
+  "Dwell": 4,
+  "Low": 0.5,
+  "Adapt": true
+ },
+ "G-rolling": {
+  "K": 32
+ },
+ "H-quantile": {
+  "Q": 0.8,
+  "Adapt": true
+ },
+ "J-utility+risk": {
+  "Loss": 1,
+  "Forecast": "curve",
+  "Span": 1
+ },
+ "K-confident": {
+  "Loss": 1,
+  "Forecast": "session",
+  "Weight": 32,
+  "Z": 2
+ },
+ "L-selective": {
+  "Loss": 1,
+  "Forecast": "rich",
+  "Gate": true,
+  "Span": 1
+ },
+ "M-hybrid": {
+  "Loss": 1,
+  "Forecast": "rich",
+  "Whole": true,
+  "Gate": true,
+  "After": 0,
+  "Z": 0
+ },
+ "x-resample": {
+  "Loss": 1,
+  "Q": 0.25
+ },
+ "x-release": {
+  "Loss": 1,
+  "Weight": 32
+ }
+}

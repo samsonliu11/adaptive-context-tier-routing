@@ -10,6 +10,7 @@ import (
 	"os"
 	"reflect"
 	"strconv"
+	"strings"
 	"sync"
 	"testing"
 
@@ -29,6 +30,10 @@ func risk(t testing.TB) *actr.Risk {
 	}
 	r.Coef = []float64{.1, .7, .2, .05, .02, .01, .05, .03}
 	r.Tau = .5
+	r.Client = simulator.V01
+	for i := range 14 {
+		r.Bins = append(r.Bins, actr.Bin{Upto: 512 << i >> 1, Growth: 400 * float64(int(1)<<i>>1), Requests: 1 + 3*float64(i)})
+	}
 	return &r
 }
 
@@ -110,7 +115,7 @@ func TestHardLimitsDeterminismAndNoFuture(t *testing.T) {
 			if !reflect.DeepEqual(a, b) || ra != rb {
 				t.Errorf("%s %s: two runs differ", name, sp.Name)
 			}
-			if sp.Name == "J*-foresight" || sp.Name == "x-resample" { // foresight; and a seed taken from the length
+			if strings.Contains(sp.Name, "*") || sp.Name == "x-resample" { // foresight; and a seed taken from the length
 				continue
 			}
 			c, _ := steps(&cut, p, sp, opt)
@@ -247,7 +252,7 @@ func TestMoreLossMoreProtection(t *testing.T) {
 func TestDecisionsDoNotAllocate(t *testing.T) {
 	p := simulator.Pools()["S-mono"]
 	env := &actr.Env{Models: p.Models, Known: 15, Lock: true, Risk: risk(t)}
-	env.Truth = func(int) bool { return false }
+	env.Truth = func() (int, int) { return 100, 2 }
 	for _, sp := range algorithms.Specs(nil) {
 		pol := sp.New(env, sp.Par, 1)
 		o := actr.Obs{Est: 50_000, Reserve: 8192, Held: 1, Feasible: 14}

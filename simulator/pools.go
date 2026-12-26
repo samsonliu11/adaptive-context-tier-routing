@@ -15,7 +15,7 @@ func synth(name string, w int, in float64, vendor int) Model {
 
 const (
 	srcSynth = "synthetic, not a vendor price"
-	srcReal  = "vendor list prices read 2026-12-25; see studies/v0.1/references/pricing.md"
+	srcReal  = "vendor list prices read 2026-12-25 and 26; see references/pricing.md and studies/v0.1/references/pricing.md"
 )
 
 // Pools returns the candidate sets by name. S- pools are made up, R- pools
@@ -37,6 +37,9 @@ func Pools() map[string]Pool {
 	// A narrow model whose cache reads are nearly free and lives an hour.
 	cached := synth("n128k", k128, .80, 1)
 	cached.Read, cached.TTL = .008, 3600
+	// Haiku 5.5 charges five times its prices above 100K prompt tokens and has
+	// Sonnet's window and tokenizer, so a tier no longer trades price for room.
+	haiku55 := Model{Name: "claude-haiku-5.5", Window: 1_000_000, In: .10, Read: .01, Write: .125, Out: .50, Thresh: 100_000, MulIn: 5, MulOut: 5, TTL: 300, Priced: true}
 	list := []Pool{
 		{Name: "S-mono", Provenance: srcSynth, Models: []Model{synth("n32k", k32, .10, 0), synth("n128k", k128, .30, 1), synth("w256k", k256, .80, 2), synth("w1m", m1, 2, 3)}},
 		{Name: "S-steep", Provenance: srcSynth, Models: []Model{synth("n32k", k32, .10, 0), synth("n128k", k128, .30, 1), synth("w256k", k256, .80, 2), synth("w1m", m1, 8, 3)}},
@@ -47,6 +50,7 @@ func Pools() map[string]Pool {
 		{Name: "R-anthropic-tok30", Provenance: srcReal, Models: []Model{haiku, sonnet30}},
 		{Name: "R-mixed", Provenance: srcReal, Models: []Model{haiku,
 			{Name: "deepseek-v4.1-flash", Window: 1_000_000, In: .15, Read: .003, Write: .15, Out: .60, TTL: 3600, Priced: true, Vendor: 2}}},
+		{Name: "R-anthropic-now", Provenance: srcReal, Models: []Model{haiku55, sonnet}},
 		{Name: "S-flat", Provenance: srcSynth, Models: []Model{same("n128k", k128, 1), same("w1m", m1, 3)}},
 		{Name: "S-narrowcache", Provenance: srcSynth, Models: []Model{cached, synth("w1m", m1, .80, 3)}},
 		{Name: "S-two", Provenance: srcSynth, Models: []Model{synth("n128k", k128, .30, 1), synth("w1m", m1, 2, 3)}},

@@ -32,8 +32,9 @@ func Specs(tuned map[string]Params) []Spec {
 		{"J-utility+risk", Params{Loss: .5, Forecast: "curve"}, util},
 		{"K-confident", Params{Loss: .5, Forecast: "session", Weight: 32, Z: 1}, util},
 		{"L-selective", Params{Loss: .5, Forecast: "rich", Gate: true}, util},
-		{"M-hybrid", Params{Loss: .5, Forecast: "rich", Z: 1, Gate: true, Span: 2}, util},
+		{"M-hybrid", Params{Loss: .5, Forecast: "rich", Whole: true, Gate: true, After: 10}, util},
 		{"J*-foresight", Params{Loss: .5, Forecast: "truth"}, util},
+		{"M*-foresight", Params{Loss: .5, Forecast: "truth", Whole: true, After: 10}, util},
 		{"x-payback", Params{}, func(e *Env, _ Params, _ uint64) Policy { return &payback{Env: e} }},
 		{"x-resample", Params{Q: .5, Loss: .5}, func(e *Env, par Params, seed uint64) Policy {
 			return &resample{Env: e, Params: par, rng: rand.New(rand.NewPCG(seed, 7))}

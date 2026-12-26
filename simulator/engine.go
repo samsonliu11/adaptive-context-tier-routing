@@ -4,16 +4,8 @@ package simulator
 
 import . "actr/src/actr"
 
-// Client describes what the agent does when the router's model cannot hold its
-// request: it sends the history to be summarized and goes on from the summary.
-type Client struct {
-	Static     int `json:"static"`      // system prompt and tools a compaction keeps
-	Summary    int `json:"summary"`     // what replaces the history
-	SummaryOut int `json:"summary_out"` // tokens written to make it
-}
-
-// V01 holds the values v0.1 assumed.
-var V01 = Client{20_000, 8_000, 4_000}
+// V01 holds the client behaviour v0.1 assumed.
+var V01 = Client{Static: 20_000, Summary: 8_000, SummaryOut: 4_000}
 
 const (
 	memoryTTL = 24 * 3600.0 // router session memory
@@ -79,7 +71,7 @@ func Run(s *Session, pool Pool, start func(*Env, uint64) Policy, opt Options, tr
 	models := pool.Models
 	env := &Env{Models: models, Lock: opt.Lock, Risk: opt.Risk}
 	at := 0
-	env.Truth = func(room int) bool { return s.peak(at)-s.Reqs[at].In > room }
+	env.Truth = func() (int, int) { return s.loop(at) }
 	for m := range models {
 		if models[m].Priced && s.Unpriced>>m&1 == 0 {
 			env.Known |= 1 << m

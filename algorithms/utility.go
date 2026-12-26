@@ -18,6 +18,8 @@ type Params struct {
 	Weight   float64 `json:",omitempty"` // loops the curve counts for in the session forecast
 	Z        float64 `json:",omitempty"` // a switch must win at both ends of this interval
 	Span     float64 `json:",omitempty"` // loops a switch's saving is counted over
+	Whole    bool    `json:",omitempty"` // price the whole loop, a compaction inside it included
+	After    float64 `json:",omitempty"` // Whole: requests that follow the loop at its final size
 	Gate     bool    `json:",omitempty"` // compute the forecast only where it can change the choice
 	Margin   float64 `json:",omitempty"` // USD a switch must win by; upstream uses 0.02
 }
@@ -27,7 +29,11 @@ type Params struct {
 // the one term upstream lacks, the chance that the coming tool loop outgrows
 // the candidate's window: J. Z asks for a switch to hold at both ends of that
 // chance's interval: K. Gate skips the forecast where no value of it can
-// change the choice: L. All three together are M.
+// change the choice: L.
+//
+// Whole replaces both the token and the overflow term by the expected cost of
+// the coming loop: M. Loops that overflow are long ones, and a compaction makes
+// the requests after it cheaper; the plain sum misses both.
 type Utility struct {
 	*Env
 	Params
@@ -47,7 +53,10 @@ func NewUtility(e *Env, par Params) *Utility {
 // token, cache, latency, friction and flap terms.
 func (p *Utility) price(o *Obs, m int) float64 {
 	mod, prefix := &p.Models[m], max(o.Est-NewPerReq, 0)
-	u := max(p.Span, 1)*p.Requests()*mod.Warm(o.Est) + mod.Rewrite(prefix, o.Cov[m])
+	u := mod.Rewrite(prefix, o.Cov[m])
+	if !p.Whole {
+		u += max(p.Span, 1) * p.Requests() * mod.Warm(o.Est)
+	}
 	u += USDPerSec * float64(prefix-min(o.Cov[m], prefix)) / PrefillPerSec
 	if o.Held >= 0 && m != o.Held {
 		u += .05
@@ -67,7 +76,7 @@ func (p *Utility) chance(o *Obs, m int) float64 {
 	p.Forecasts++
 	switch p.Forecast {
 	case "truth":
-		if p.Truth(room) {
+		if g, _ := p.Truth(); g > room {
 			return 1
 		}
 		return 0
@@ -87,6 +96,9 @@ func (p *Utility) Choose(o *Obs) int {
 			return o.Held
 		}
 		return p.Blind(o.Feasible, o.Est)
+	}
+	if p.Whole {
+		return p.chooseWhole(o, mask)
 	}
 	loss := p.Loss * max(p.Span, 1)
 	risky := p.Lock && p.Loss > 0
@@ -116,6 +128,113 @@ func (p *Utility) Choose(o *Obs) int {
 		}
 	}
 	return p.pick(mask, o.Held, &lo, &hi)
+}
+
+// chooseWhole prices every candidate over the same futures of the coming loop.
+func (p *Utility) chooseWhole(o *Obs, mask uint32) int {
+	var lo, hi [MaxModels]float64
+	for m := range p.Models {
+		if Has(mask, m) {
+			lo[m] = p.price(o, m)
+		}
+	}
+	p.Asked++
+	if p.Gate && p.dominated(o, mask, &lo) {
+		// The winner is at least as wide and as cheap as the others at any size.
+		return p.pick(mask, o.Held, &lo, &lo)
+	}
+	p.Forecasts++
+	hi = lo
+	var buf [MaxBins]Future
+	for end, out := range [2]*[MaxModels]float64{&lo, &hi} {
+		var futures []Future
+		if p.Forecast == "truth" {
+			g, n := p.Truth()
+			buf[0] = Future{P: 1, Growth: float64(g), Requests: float64(n)}
+			futures = buf[:1]
+		} else {
+			shift := 0.0
+			if p.Z > 0 {
+				shift = float64(2*end-1) * p.Z * p.Risk.Tau / math.Sqrt(1+float64(p.Loops.Held())/4)
+			}
+			futures = p.Risk.Futures(&p.Loops, o.Est, shift, &buf)
+		}
+		for m := range p.Models {
+			if Has(mask, m) {
+				for _, f := range futures {
+					if f.P > 1e-6 {
+						out[m] += f.P * p.loop(o, m, f)
+					}
+				}
+			}
+		}
+		if p.Z == 0 || p.Forecast == "truth" {
+			hi = lo
+			break
+		}
+	}
+	return p.pick(mask, o.Held, &lo, &hi)
+}
+
+// loop is what one future of the coming loop costs on candidate m.
+func (p *Utility) loop(o *Obs, m int, f Future) float64 {
+	mod, step := &p.Models[m], f.Growth/f.Requests
+	at := func(k int, size float64) float64 {
+		return p.Models[k].Cost(int(size), int(max(size-step, 0)), OutPerReq)
+	}
+	est := float64(o.Est)
+	room := float64(mod.Window - o.Est - o.Reserve)
+	if f.Growth <= room || !p.Lock {
+		return f.Requests*at(m, est+f.Growth/2) + p.After*p.cheapest(o, est+f.Growth, step)
+	}
+	before := f.Requests * room / f.Growth
+	c := &p.Risk.Client
+	small, rest := float64(c.Static+c.Summary), f.Growth-room
+	u := before*at(m, est+room/2) + p.Loss
+	u += mod.Cost(int(est+room), int(est+room-step), c.SummaryOut) + mod.Rewrite(int(small), c.Static)
+	if int(small+rest)+o.Reserve <= mod.Window {
+		u += (f.Requests - before) * at(m, small+rest/2)
+	} else {
+		u += (f.Requests - before) * p.cheapest(o, small+rest/2, step)
+	}
+	return u + p.After*p.cheapest(o, small+rest, step)
+}
+
+// cheapest is the lowest price of one more request of a size, on any priced
+// candidate that holds it.
+func (p *Utility) cheapest(o *Obs, size, step float64) float64 {
+	best := math.Inf(1)
+	for m := range p.Models {
+		if Has(p.Known, m) && int(size)+o.Reserve <= p.Models[m].Window {
+			best = min(best, p.Models[m].Cost(int(size), int(max(size-step, 0)), OutPerReq))
+		}
+	}
+	if math.IsInf(best, 1) {
+		return 0 // beyond every window: the same for all candidates
+	}
+	return best
+}
+
+// dominated reports whether the candidate with the lowest one-off cost is also
+// at least as wide and as cheap per token as every other.
+func (p *Utility) dominated(o *Obs, mask uint32, once *[MaxModels]float64) bool {
+	for a := range p.Models {
+		if !Has(mask, a) {
+			continue
+		}
+		x, all := &p.Models[a], true
+		for b := range p.Models {
+			y := &p.Models[b]
+			if b != a && Has(mask, b) && !(x.Window >= y.Window && once[a] <= once[b] && x.Read <= y.Read && x.Write <= y.Write && x.Out <= y.Out && x.Thresh == 0 && (y.Thresh == 0 || y.MulIn >= 1 && y.MulOut >= 1)) {
+				all = false
+				break
+			}
+		}
+		if all {
+			return a == o.Held || !Has(mask, o.Held) || mask&(mask-1) == 0
+		}
+	}
+	return false
 }
 
 // pick is upstream's rule: stay for one instruction after a switch, while the

@@ -79,6 +79,49 @@ type Risk struct {
 	Tail   []float64 `json:"tail"`           // share of loops growing past 512·2^(i/2)
 	Coef   []float64 `json:"coef,omitempty"` // logistic coefficients over Features
 	Tau    float64   `json:"tau,omitempty"`  // spread of the log-odds between repositories
+	Bins   []Bin     `json:"bins,omitempty"` // loops by how far they grow, narrowest first
+	Client Client    `json:"client"`         // what a compaction is expected to leave
+}
+
+// Bin is the loops that grow by at most Upto tokens and more than the bin
+// before: their mean growth and requests.
+type Bin struct {
+	Upto     int     `json:"upto"`
+	Growth   float64 `json:"growth"`
+	Requests float64 `json:"requests"`
+}
+
+// Client describes what an agent does when the router's model cannot hold its
+// request: it sends the history to be summarized and goes on from the summary.
+type Client struct {
+	Static     int `json:"static"`      // system prompt and tools a compaction keeps
+	Summary    int `json:"summary"`     // what replaces the history
+	SummaryOut int `json:"summary_out"` // tokens written to make it
+}
+
+const MaxBins = 14
+
+// Future is one way the coming loop may go, with its chance.
+type Future struct{ P, Growth, Requests float64 }
+
+// Futures spreads the logistic forecast over the bins. shift moves its
+// log-odds, for the ends of an interval.
+func (r *Risk) Futures(l *Loops, est int, shift float64, out *[MaxBins]Future) []Future {
+	left := 1.0
+	n := min(len(r.Bins), MaxBins)
+	for i, b := range r.Bins[:n] {
+		past := 0.0
+		if i < n-1 {
+			past = r.Rich(l, est, b.Upto)
+			if shift != 0 {
+				past = 1 / (1 + math.Exp(-logit(past)-shift))
+			}
+			past = min(past, left)
+		}
+		out[i] = Future{left - past, b.Growth, b.Requests}
+		left = past
+	}
+	return out[:n]
 }
 
 // Curve interpolates Tail at room tokens.

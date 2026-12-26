@@ -75,7 +75,7 @@ type Env struct {
 	Known  uint32 // candidates with a configured price
 	Lock   bool   // tool loops stay on the model that started them
 	Risk   *Risk
-	Truth  func(room int) bool // set only for the perfect-foresight bound
+	Truth  func() (growth, requests int) // the coming loop; set only for perfect-foresight bounds
 }
 
 // Obs is everything a policy sees of one request. It has no field for the
