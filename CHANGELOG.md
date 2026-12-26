@@ -2,6 +2,13 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.9.0 - 2026-12-26
+
+- Report in English, Simplified Chinese and Traditional Chinese, as Markdown and PDF. All three are filled from `report/numbers.json`; the build stops if they cite different numbers, tables, figures or sources.
+- The report now gives every planned test, including those that failed, and the four waits left out of the $0.17 estimate.
+- README, licenses, citation, reproduction guide, results guide, `scripts/verify.sh`, `scripts/package.sh`.
+- Integration proposal and comment draft. Neither is posted.
+
 ## 0.8.0 - 2026-12-26
 
 - New tests: window boundary, order of candidates, long sessions with a restart, missing forecast, and fuzzing of every policy's choice.

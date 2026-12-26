@@ -142,7 +142,7 @@ def policies():
             ax.plot([lo, hi], [i, i], color=BLUE, lw=2.2, alpha=.45, solid_capstyle="round"); ax.plot(v, i, "o", color=BLUE, ms=7, mec="white")
         ax.axvline(0, color=INK, lw=1); ax.set_title(f"a refusal costs ${k}"); ax.set_xlabel("cost with refusals, % vs stateless")
     axes[0].set_yticks(range(len(order)), order[::-1]); [t.set_color(INK) for t in axes[0].get_yticklabels()]
-    save(fig, "fig05_policies", "At the measured $0.17 nothing beats stateless routing (test, Haiku 4.5 / Sonnet 5.6)", [key(BLUE, "estimate and 95% interval")])
+    save(fig, "fig05_policies", "At the measured $0.17 nothing beats stateless routing (test split, Haiku 4.5 / Sonnet 5.6)", [key(BLUE, "estimate and 95% interval")])
 
 
 def transitions():

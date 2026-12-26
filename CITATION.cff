@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this report, its data or its simulator, please cite it as below. Please also cite the datasets listed in datasets/README.md.
+type: software
+title: "Pricing Context Overflow When Routing Long Agent Sessions"
+version: 1.0.0
+date-released: "2026-12-26"
+license: MIT
+authors:
+  - family-names: Liu
+    given-names: Samson
+    alias: samsonliu11
+keywords:
+  - LLM routing
+  - agent sessions
+  - context window
+  - context compaction
+  - prompt caching

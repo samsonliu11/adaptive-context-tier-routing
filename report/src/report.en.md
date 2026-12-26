@@ -14,8 +14,8 @@ We use {{d.all.requests}} recorded requests from {{d.all.sessions}} public agent
 
 - **The loss is small.** From {{c.events}} recorded compactions we estimate that a compaction inside a loop costs {{c.loop.gross}} in tokens, which the bill already shows, and {{c.loop.wait}} seconds of waiting. At upstream's price of time that is {{k.measured}}, about a third of the $0.50 assumed in our first version.
 - **The risk can be forecast.** A logistic forecast beats a plain growth curve on all five held-out sets.
-- **The forecast does not pay.** At {{k.measured}}, no policy beats stateless routing. The main policy breaks even at {{be.cl.M}} on Claude prices and {{be.gp.M}} on GPT prices, {{be.cl.times}} and {{be.gp.times}} times the measured loss. At $2 it is {{m.cl.2}} worse on Claude prices, and at $10 it is {{m.cl.10}} against stateless.
-- **The complex policy is not better than the simple one**, and a corrected follow-up does no harm but does not beat it either.
+- **The forecast does not pay.** At {{k.measured}} and vendor list prices, no policy is measurably cheaper than stateless routing on recorded sessions. The main policy breaks even at {{be.cl.M}} on Claude prices and {{be.gp.M}} on GPT prices, {{be.cl.times}} and {{be.gp.times}} times the measured loss. On Claude prices it costs {{m.cl.2.abs}} more than stateless routing at $2, and {{m.cl.10.abs}} less at $10.
+- **The complex policy is not better than the simple one**, and a corrected follow-up does not beat it either.
 
 We therefore recommend recording the risk in shadow mode and leaving routing as it is. A tested option for the router does this and is off by default.
 
@@ -25,7 +25,7 @@ Coding agents send their whole history with every request. A session's prompt gr
 
 Two mistakes are possible. The router can keep a session on a wide model long after its prompt became small. Or it can put the session on a narrow model that the next tool loop outgrows. The second mistake is visible: while a tool loop runs, the router keeps it on the model that started it, so a loop that outgrows its model is refused.
 
-Version 0.1 of this study assumed that a refusal costs $0.50 and found that simple policies were hard to beat. This version replaces the assumption with a measurement, adds recorded sessions with clean splits, compares forecasts and policies under a frozen plan, and tests the result inside the real router. Its questions are:
+Version 0.1 of this study, on other traces [17], assumed that a refusal costs $0.50 and found that simple policies were hard to beat. This version replaces the assumption with a measurement, adds recorded sessions with clean splits, compares forecasts and policies under a frozen plan, and tests the result inside the real router. Its questions are:
 
 1. What does a compaction cost, and how much of that is missing from the bill?
 2. Can a router predict, when a loop starts, that the loop will outgrow a window?
@@ -38,13 +38,13 @@ The short answers are {{k.measured}}, yes, no at any loss we could measure, and 
 
 ## 2. Related Work
 
-**Routing over several turns.** Several systems choose a model per turn and account for the prompt cache or the horizon of a conversation [5–11]. Miao et al. [5] study routing together with cache retention. MTRouter [7] and MARS [10] learn from session history. We keep the router's existing utility and add a single risk, so that its effect can be isolated.
+**Routing over several turns.** Several systems choose a model per turn and account for the prompt cache or the horizon of a conversation [5–11]. Miao et al. [5] study routing together with cache retention. MTRouter [7] and MARS [10] learn from session history. LiteLLM's auto-router [12] moves a prompt to a larger model at 95% of a window and does not pin the session there, which is close to our stateless baseline. We keep the router's existing utility and add a single risk, so that its effect can be isolated.
 
 **Length prediction.** The output length of a request is uncertain and heavy-tailed, and schedulers do better with a distribution than with one number [22, 24]. FLARE [27] and QUARTZ [28] route on predicted lengths or their quantiles, and R2-Router [23] chooses a length budget together with a model. We predict a different quantity: how far a whole tool loop will grow the prompt.
 
 **Compaction.** Glass-Box [20] controls what a compaction keeps, Hinge [21] trains agents at compaction boundaries, and CARTA [25] plans compactions together with cache eviction inside a serving engine. CTXAgent [16] lets the agent manage its own context. We take the client's compaction as given and measure its cost from outside.
 
-**Cost of agent work.** Weinberger and Hozez [19] find that removing tokens can raise the billed cost, because prompt caching dominates it. TurnCost [15] makes a related point about turns. HarnessTax [26] shows that the harness changes cost far more than success. Our simulator therefore prices cache reads and writes separately and uses each client's recorded behaviour.
+**Cost of agent work.** Weinberger and Hozez [19] find that removing tokens can raise the billed cost, because prompt caching dominates it. TurnCost [15] makes a related point about turns. HarnessTax [26] shows that the harness changes cost far more than success. In GitHub Copilot traces [13] the cache hit rate falls from 90% within a turn to 6% after a model switch, and cache residency in agent workloads has been studied at production scale [14]. Our simulator therefore prices cache reads and writes separately and uses each client's recorded behaviour.
 
 **Online decisions.** Whether to hold a wide tier resembles renting or buying with uncertain predictions [1–4]. Version 0.1 proposed such a rule with a worst-case factor. It lost to simpler policies and is kept here as `x-release`.
 
@@ -115,7 +115,7 @@ Both use only what the router knows when the loop starts, in 256 bytes per sessi
 
 Three more policies from version 0.1 (`x-payback`, `x-resample`, `x-release`) are kept as rejected designs. All policies see the same limited view of a request. It has no field for the true size, the output or anything later.
 
-M was the primary policy because it had the best mean score on the validation split.
+M was the primary policy because it had the best mean score on the validation split. L spends effort on a forecast only where it can pay, an idea from the author's earlier Jev-BAH [18].
 
 ### 5.3 Follow-up: O-netloss
 
@@ -137,7 +137,7 @@ K \ge \frac{u_b - u_a + \delta}{p_a - p_b}
 
 Since *p*<sub>a</sub> − *p*<sub>b</sub> is at most 1, no forecast, however good, justifies a move when *K* is below *u*<sub>b</sub> − *u*<sub>a</sub> + δ. A better forecast cannot rescue a small loss.
 
-**A region where O does nothing.** If *K* ≤ *n*Δ(*m*) for every model except the widest, the loss of each of them is zero. O then differs from upstream's utility only through the chance of outgrowing the widest model. With a 32K output reserve, *n*Δ is {{relief.cl}} for Haiku 4.5 and {{relief.gp}} for GPT-5.4 mini. As this predicts, O had exactly the cost and refusals of upstream's utility on every follow-up set, up to $1 on Claude prices and up to $10 on GPT prices. That is why O is harmless at {{k.measured}} on these pools: it is inactive.
+**A region where O does nothing.** If *K* ≤ *n*Δ(*m*) for every model except the widest, the loss of each of them is zero. O then differs from upstream's utility only through the chance of outgrowing the widest model. With a 32K output reserve, *n*Δ is {{relief.cl}} for Haiku 4.5 and {{relief.gp}} for GPT-5.4 mini. As this predicts, O had exactly the cost and refusals of upstream's utility on every follow-up set, up to $1 on Claude prices and up to $10 on GPT prices. So at {{k.measured}} O does nothing on these pools.
 
 **Equal windows.** If all windows are equal, all chances are equal and the added term changes no ranking. With Haiku 4.5 replaced by Haiku 5.5, which has a 1M window, the largest difference between M and stateless routing on any recorded set is {{now.max}}.
 
@@ -224,7 +224,7 @@ The synthetic sessions cover 24 scenarios: growth, resets, bursts, bad estimates
 **Observed directly:** prompt sizes before and after, the time until the next request, and what later requests read from the cache. **Inferred:** the summary call, which the logs do not show. We price it as a read of the history, cached if the cache should still be warm, plus a summary of the recorded length.
 
 - An automatic compaction costs {{c.auto.gross}} in tokens and saves {{c.auto.saved_per_request}} on each later request. Half are repaid within {{c.auto.repaid_after}} requests, and half are followed by at least {{c.auto.requests_after}}. In tokens, a compaction usually *saves* money.
-- What the bill does not show is the wait. Inside a loop it is {{c.loop.wait}} s {{c.loop.wait.ci}}, which at $0.002 per second is **{{k.measured}}** {{k.range}}.
+- What the bill does not show is the wait. Inside a loop it is {{c.loop.wait}} s {{c.loop.wait.ci}}, which at $0.002 per second is **{{k.measured}}** {{k.range}}. The median is {{c.loop.wait.p50}} s. We left out {{c.loop.wait.left}} of {{c.loop.n}} waits: those above ten minutes, when nobody may have been waiting, and those with a clock error. With the long ones the mean is {{c.loop.wait.all}} s, or {{k.all}}.
 - The share of failed tool calls did not change measurably: {{c.failed.before}} before, {{c.failed.after}} after, difference {{c.failed.ci}}. Files read a second time rose from {{c.read_again.before}} to {{c.read_again.after}}. Their tokens are in the table.
 
 **These are not causal estimates.** Claude Code compacts ahead of its limit by its own rule, so most of these events were not overflows. A few real overflow errors exist: in pi's logs, {{c.pi.refused}} requests were refused, and the client compacted and went on in {{c.pi.went_on}} cases. We use the recorded compactions to describe what a client does after a refusal. We do not claim that a routing decision would have caused exactly this cost.
@@ -253,9 +253,12 @@ The logistic forecast beats the curve on all five sets. Boosted trees are no bet
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 {{rows:main}}
 
-- **At the measured loss nothing beats stateless routing.** On both real pools M makes practically the same choices. On S-mono it is {{m.sm.0.17}} worse.
-- **At $2 the Claude and the made-up pool disagree.** M is {{m.cl.2}} against stateless on Claude prices and {{m.sm.2}} on S-mono. Only the second survives correction.
-- **At $10 M helps on two pools** ({{m.cl.10}} and {{m.sm.10}}) and hurts on the third ({{m.gp.10}}), although that harm is not significant after correction.
+- **At the measured loss nothing is measurably better than stateless routing at list prices.** This holds for every policy, list-price pool and recorded set. On both main list-price pools M makes practically the same choices, and on S-mono it costs {{m.sm.0.17.abs}} more. Over all {{small.cells}} combinations, made-up prices included, the largest gain is {{small.best}}, for B on AgentLogs with S-mono.
+- **At $2 the Claude and the made-up pool disagree.** M costs {{m.cl.2.abs}} more than stateless routing on Claude prices and {{m.sm.2.abs}} less on S-mono. Only the second survives correction.
+- **At $10 M helps on two pools** ({{m.cl.10}} and {{m.sm.10}}) and costs more on the third ({{m.gp.10}}), although that is not significant after correction.
+- **Against upstream's utility the picture is the same.** Up to $0.50 on the two main list-price pools, M differs from it by at most {{p3.small}}. After correction M is better at $10 on Claude prices ({{p3.cl.10}}) and at $2 and $10 on S-mono ({{p3.sm.2}} and {{p3.sm.10}}). No other difference is significant.
+
+No policy broke a hard constraint in any run.
 
 ![Policies at three losses](../figures/fig05_policies.png)
 
@@ -295,7 +298,7 @@ No. M prices the whole loop and needs a 14-way expectation per model. None of it
 | --- | --- | --- | --- | --- | --- |
 {{rows:follow}}
 
-O was expected to beat J at $2 on Claude prices. **It did not**: on the unused split it was {{f1}} {{f1.ci}} against J. It did what it was built for, though. On the unused split it cost at most {{o.worst}} more than stateless routing on the two real pools, and at $10 on Claude prices it reached {{o.cl.10}} {{o.cl.10.ci}}. Its weakest result elsewhere is {{o.agent}} on AgentLogs at $5, with an interval that includes zero. We use O in the router because it does no harm, not because it is best.
+The plan had three tests on the unused split. **O failed the first.** It was expected to beat J at $2 on Claude prices and at $10 on GPT prices, and was {{f1}} {{f1.ci}} and {{f1.gp}} against it. It passed the other two. At three settings where J gains, no interval of O against J reaches 5%; the highest ends at {{f2.high}}. On the two main list-price pools O cost at most {{o.worst}} more than stateless routing, where the plan allowed 2%. At $10 on Claude prices it reached {{o.cl.10}} {{o.cl.10.ci}}. Its weakest result elsewhere is {{o.agent}} on AgentLogs at $5, with an interval that includes zero. On S-mono it is not harmless: at {{k.measured}} it costs more than stateless routing on five of the six recorded sets, by up to {{o.mono}}, with intervals above zero. We use O in the router because it stays inactive at small losses on list prices, not because it is best.
 
 ### 10.6 Transfer
 
@@ -305,7 +308,7 @@ O was expected to beat J at $2 on Claude prices. **It did not**: on the unused s
 | --- | --- | --- | --- | --- |
 {{rows:transfer}}
 
-The pattern repeats: nothing at the measured loss, mixed results in between, gains at $10 on Claude prices and S-mono. AgentLogs shows the largest loss at $2.
+The pattern repeats: nothing at the measured loss, mixed results in between, gains at $10 on Claude prices and S-mono. At $2 the largest extra cost is on AgentLogs.
 
 *Table 10. All synthetic scenarios together, at S-mono prices. `synthetic-transfer` uses the forecast fitted on real sessions.*
 
@@ -330,7 +333,7 @@ The option `overflow_risk` implements O with the curve forecast, in the modes di
 | --- | ---: | ---: | ---: | ---: |
 {{rows:suites}}
 
-Two tests fail on unmodified `main` on our machine too: one lacks a TLS root, one compares compressed bytes that differ under Go 1.27. The additional failure in the third row is a fault in #9261 itself, which removes every model from some workflows and Fusion quorums. It occurs with the option on or off and disappears with a fix developed separately. [integration/README.md](../integration/README.md) has the details.
+Two tests fail on unmodified `main` on our machine too: one lacks a TLS root, one compares compressed bytes that differ under Go 1.27. The additional failure in the last row is a fault in #9261 itself, which removes every model from some workflows and Fusion quorums. It occurs with the option on or off and disappears with a fix developed separately. [integration/README.md](../integration/README.md) has the details.
 
 ## 11. Ablation Studies
 
@@ -370,7 +373,7 @@ Two tests fail on unmodified `main` on our machine too: one lacks a TLS root, on
 | Exact knowledge of the caches | {{cells:sensitivity.exact}} |
 | Version 0.1's client | {{cells:sensitivity.client-v01}} |
 
-On the two real pools M never beats stateless routing at $0.50, whatever the assumption. S-mono is less stable: with a 64K reserve, M gains there already at $0.50. On the real pools a larger reserve also makes refusals more common.
+On the two main list-price pools M never beats stateless routing at $0.50, whatever the assumption. S-mono is less stable: with a 64K reserve, M gains there already at $0.50. On the list-price pools a larger reserve also makes refusals more common.
 
 ![Model changes](../figures/fig06_transitions.png)
 
@@ -404,12 +407,12 @@ On the two real pools M never beats stateless routing at $0.50, whatever the ass
 
 *Figure 9. Policy state grows with the number of sessions, not with their length.*
 
-These costs are negligible next to a model call that takes seconds. At the median M takes {{lat.ratio}} times as long as J, another reason to prefer J's form.
+Each throughput cell is one run on a busy laptop, so a speed-up above the number of workers is noise. The costs are negligible next to a model call that takes seconds. At the median M takes {{lat.ratio}} times as long as J, another reason to prefer J's form.
 
 ## 14. Failure Cases
 
 - **Workloads where M loses.** On {{syn.worse}} of {{syn.scenarios}} synthetic scenarios M is worse than stateless routing at $0.50 with an interval above zero. The worst are retrieval ({{syn.21-retrieval}}), adversarial demand ({{syn.17-adversarial}}) and expensive wide models ({{syn.15-expensive-wide}}).
-- **Medium losses on real prices.** At $2 on Claude prices, M avoids refusals ({{ref.a.cl.2}} → {{ref.m.cl.2}} per 1,000 requests) but pays more for them than they cost ({{cost.a.cl.2}} → {{cost.m.cl.2}}).
+- **Medium losses at list prices.** At $2 on Claude prices, M avoids refusals ({{ref.a.cl.2}} → {{ref.m.cl.2}} per 1,000 requests) but pays more for them than they cost ({{cost.a.cl.2}} → {{cost.m.cl.2}}).
 - **Knowing more can be worse.** J\*, which knows the next loop exactly, is still worse than stateless routing at $2 on Claude prices. It avoids each refusal and ignores that a compaction makes later requests cheaper.
 - **Distance from the optimum.** At $10 on Claude prices, regret is {{reg.a.cl.10}} for stateless routing, {{reg.j.cl.10}} for J and {{reg.m.cl.10}} for M. At $0.50 stateless routing is within {{reg.a.cl.0.5}}.
 
@@ -469,7 +472,7 @@ The result is a small option for the router that records the risk and changes no
 ```
 go test ./...                                                            # simulator and policies
 scripts/evaluate.sh test "test-early,test-later" 3000 42 build/heldout   # about 8 minutes, 4 workers
-python experiments/analyze.py build/heldout results/heldout              # about 6 minutes
+python experiments/analyze.py build/heldout results/heldout              # about 5 minutes
 scripts/followup.sh build/followup && python experiments/followup.py build/followup results/followup
 scripts/performance.sh                                                   # on a quiet machine
 python scripts/cite_numbers.py && python scripts/figures.py && python scripts/report.py

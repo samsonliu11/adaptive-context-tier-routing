@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parent.parent
 A, B, H, I, J, K_, L, M, O = "A-stateless", "B-widest", "H-quantile", "I-utility", "J-utility+risk", "K-confident", "L-selective", "M-hybrid", "O-netloss"
 POOL = {"R-anthropic-tok30": ("cl", "Haiku 4.5 / Sonnet 5.6"), "R-openai-maxin": ("gp", "GPT-5.4 mini / GPT-5.4"), "S-mono": ("sm", "S-mono")}
 KS = ("0.17", "0.5", "2", "10")
+
+
+def k_usd(k):
+    return f"${float(k):.2f}" if float(k) < 1 else f"${float(k):g}"
+
+
+
 out, tables = {}, {}
 
 
@@ -117,6 +124,17 @@ measured = .002 * wait
 put("k.measured", usd(measured), measured, "0.002 USD/s × results/compaction_development.json: wait inside a loop")
 put("k.range", span(.002 * own["own"][group["loop"]]["wait"]["low"], .002 * own["own"][group["loop"]]["wait"]["high"], usd), None, "0.002 USD/s × low and high of the same wait")
 put("k.wage", usd(60 / 3600 * wait), 60 / 3600 * wait, "60 USD/h × the same wait")
+kept = own["own"][group["loop"]]["wait"]
+with open(ROOT / "datasets/events.csv") as f:
+    waits = [float(e["wait"]) for e in csv.DictReader(f) if e["dataset"] == "swechat" and e["split"] in ("train", "dev") and e["kind"] == "compact" and e["why"] == e["loop"] == "1" and e["wait"]]
+long, broken = [w for w in waits if w > 600], [w for w in waits if w < 0]
+left = own["own"][group["loop"]]["gross"]["n"] - kept["n"]
+assert left == len(long) + len(broken)  # so every wait left out belongs to a priced compaction
+full = (kept["n"] * kept["mean"] + sum(long)) / (kept["n"] + len(long))
+put("c.loop.wait.p50", f"{kept['p50']:.0f}", kept["p50"], f"{base}[{group['loop']}].wait.p50")
+put("c.loop.wait.left", str(left), left, "datasets/events.csv: automatic compactions inside a loop, train and dev, wait over 600 s or below 0")
+put("c.loop.wait.all", f"{full:.0f}", full, f"{base}[{group['loop']}].wait with the waits over 600 s in datasets/events.csv")
+put("k.all", usd(.002 * full), .002 * full, "0.002 USD/s × the same mean")
 priced = own["as_if"]["claude-sonnet-5.6"]
 count = sum(priced[g]["gross"]["n"] for g in priced if "inside" not in g)
 put("c.events", str(count), count, "results/compaction_development.json: as_if groups, without the subset inside loops")
@@ -150,6 +168,7 @@ for pool, (short, label) in POOL.items():
     for k in KS:
         r, at = one("heldout/primary.csv", test="P1", policy=M, against=A, pool=pool, K=k)
         put(f"m.{short}.{k}", pct(r["J_ratio_minus_1"]), float(r["J_ratio_minus_1"]), at)
+        put(f"m.{short}.{k}.abs", pct(abs(float(r["J_ratio_minus_1"]))).lstrip("+"), abs(float(r["J_ratio_minus_1"])), at + ", without its sign")
         put(f"m.{short}.{k}.ci", span(r["low"], r["high"]), [float(r["low"]), float(r["high"])], at)
         ph = float(r["p_holm"])
         put(f"m.{short}.{k}.p", f"{ph:.4f}" if ph < 1 else "1", ph, at + ", p_holm")
@@ -159,12 +178,12 @@ for pool, (short, label) in POOL.items():
             put(f"{p[0].lower()}.{short}.{k}", pct(q["J_vs_A"]), float(q["J_vs_A"]), at)
             put(f"{p[0].lower()}.{short}.{k}.ci", span(q["J_low"], q["J_high"]), [float(q["J_low"]), float(q["J_high"])], at)
             cell.append(pct(q["J_vs_A"]))
-        lines.append([label, f"${k}", *cell, f"**{pct(r['J_ratio_minus_1'])}** {span(r['low'], r['high'])}", out[f"m.{short}.{k}.p"]["text"]])
+        lines.append([label, k_usd(k), *cell, f"**{pct(r['J_ratio_minus_1'])}** {span(r['low'], r['high'])}", out[f"m.{short}.{k}.p"]["text"]])
 table("main", lines)
 lines = []
 for r in rows("heldout/primary.csv", test="P2"):
     short, label = POOL[r["pool"]]
-    lines.append([label, f"${float(r['K']):g}", f"{pct(r['J_ratio_minus_1'])} {span(r['low'], r['high'])}", f"{float(r['p']):.3f}", f"{float(r['p_holm']):.3f}".replace("1.000", "1")])
+    lines.append([label, k_usd(r["K"]), f"{pct(r['J_ratio_minus_1'])} {span(r['low'], r['high'])}", f"{float(r['p']):.3f}", f"{float(r['p_holm']):.3f}".replace("1.000", "1")])
 table("mj", lines)
 assert min(float(r["p_holm"]) for r in rows("heldout/primary.csv", test="P2")) >= .05
 
@@ -191,6 +210,13 @@ for p, key in ((A, "a"), (M, "m"), (J, "j"), (B, "b")):
             put(f"sw.{key}.{short}.{k}", f"{float(r['switches_per_1000']):.2f}", float(r["switches_per_1000"]), at)
 violations = sum(float(r["violations"]) for f in ("heldout/policies.csv", "heldout/synthetic.csv", "heldout/sensitivity.csv", "followup/followup_policies.csv") for r in rows(f))
 put("violations", f"{violations:.0f}", violations, "sum of the violations columns of policies, synthetic, sensitivity and followup_policies")
+
+small = [r for r in rows("heldout/policies.csv", K=".17") if "*" not in r["policy"]]
+assert all(float(r["J_high"]) >= 0 for r in small if r["pool"].startswith("R-"))  # nothing measurably better at list prices
+best = min(small, key=lambda r: float(r["J_vs_A"]))
+assert (best["data"], best["pool"], best["policy"]) == ("agentlogs", "S-mono", B)
+put("small.cells", str(len(small)), len(small), "results/heldout/policies.csv: rows at K=0.17 without the foresight policies")
+put("small.best", pct(abs(float(best["J_vs_A"]))).lstrip("+"), float(best["J_vs_A"]), "results/heldout/policies.csv: lowest J_vs_A at K=0.17: B-widest, agentlogs, S-mono")
 
 lines = []
 for data in ("test-early", "test-later", "pi", "agentlogs"):
@@ -243,11 +269,27 @@ for data in ("unused", "test (post-hoc)", "pi (post-hoc)", "agentlogs (post-hoc)
         lines.append([f"`{data.split()[0]}`", label, *cell])
 table("follow", lines)
 real = [(float(r["J_vs_A"]), r) for r in rows("followup/followup_policies.csv", policy=O, data="unused") if r["pool"] != "S-mono"]
-put("o.worst", pct(max(real, key=lambda x: x[0])[0], 2), max(real, key=lambda x: x[0])[0], "results/followup/followup_policies.csv: unused, O-netloss, largest J_vs_A on the two real pools")
+put("o.worst", pct(max(real, key=lambda x: x[0])[0], 2, False), max(real, key=lambda x: x[0])[0], "results/followup/followup_policies.csv: unused, O-netloss, largest J_vs_A on the two real pools")
+mono = [r for r in rows("followup/followup_policies.csv", policy=O, pool="S-mono", K=".17") if float(r["J_low"]) > 0]
+assert len(mono) == 5 and not any(r["data"].startswith("synthetic") for r in mono)  # of six recorded sets
+worst = max(mono, key=lambda r: float(r["J_vs_A"]))
+put("o.mono", pct(float(worst["J_vs_A"])).lstrip("+"), float(worst["J_vs_A"]), f"results/followup/followup_policies.csv: {worst['data']}, S-mono, K=0.17, O-netloss, largest J_vs_A")
 rest = [(float(r["J_vs_A"]), r) for r in rows("followup/followup_policies.csv", policy=O) if r["pool"] in ("R-anthropic-tok30", "R-openai-maxin") and "post-hoc" in r["data"]]
 top = max(rest, key=lambda x: x[0])
 assert top[1]["data"].startswith("agentlogs") and float(top[1]["K"]) == 5 and float(top[1]["J_low"]) < 0
 put("o.agent", pct(top[0]), top[0], "results/followup/followup_policies.csv: agentlogs, R-anthropic-tok30, K=5, O-netloss")
+r, at = one("followup/followup_tests.csv", test="F1", pool="R-openai-maxin")
+put("f1.gp", pct(float(r["J_ratio_minus_1"])), float(r["J_ratio_minus_1"]), at)
+highs = [float(r["high"]) for r in rows("followup/followup_tests.csv", test="F2")]
+assert len(highs) == 3 and max(highs) < .05  # the plan's condition for F2
+put("f2.high", pct(max(highs)), max(highs), "results/followup/followup_tests.csv: test=F2, largest upper end")
+p3 = rows("heldout/primary.csv", test="P3")
+small = [abs(float(r["J_ratio_minus_1"])) for r in p3 if r["pool"].startswith("R-") and float(r["K"]) <= .5]
+put("p3.small", pct(max(small), 2, False), max(small), "results/heldout/primary.csv: test=P3, list-price pools, K up to 0.50, largest absolute difference")
+sure = {(r["pool"], r["K"]): r for r in p3 if float(r["p_holm"]) < .05}
+assert set(sure) == {("R-anthropic-tok30", "10"), ("S-mono", "2"), ("S-mono", "10")}
+for (pool, k), r in sure.items():
+    put(f"p3.{POOL[pool][0]}.{k}", pct(float(r["J_ratio_minus_1"])), float(r["J_ratio_minus_1"]), f"results/heldout/primary.csv: test=P3, pool={pool}, K={k}")
 r, at = one("followup/followup_tests.csv", test="F1", pool="R-anthropic-tok30")
 put("f1", pct(r["J_ratio_minus_1"]), float(r["J_ratio_minus_1"]), at)
 put("f1.ci", span(r["low"], r["high"]), [float(r["low"]), float(r["high"])], at)
@@ -295,7 +337,7 @@ for x in ("synthetic", "synthetic-transfer"):
             if x == "synthetic":
                 put(f"syn.{p[0]}.{k}", pct(r["J_vs_A"]), float(r["J_vs_A"]), at)
             cell.append(f"{pct(r['J_vs_A'])} {span(r['J_low'], r['J_high'])}")
-        lines.append([f"`{x}`", f"${k}", *cell])
+        lines.append([f"`{x}`", k_usd(k), *cell])
 table("synthetic", lines)
 lines, below = [], 0
 for r in rows("heldout/regret.csv"):
@@ -305,7 +347,7 @@ for data in ("trace", "synthetic"):
         for k in ("0.5", "2", "10"):
             d = {r["policy"]: r for r in rows("heldout/regret.csv", data=data, pool=pool, K=k)}
             if d:
-                lines.append([f"`{'test' if data == 'trace' else data}`", label, f"${k}", *(pct(d[p]["regret_of_totals"], 1, False) for p in (A, B, J, M, "J*-foresight"))])
+                lines.append([f"`{'test' if data == 'trace' else data}`", label, k_usd(k), *(pct(d[p]["regret_of_totals"], 1, False) for p in (A, B, J, M, "J*-foresight"))])
                 if data == "trace":
                     for p in (A, J, M, "J*-foresight"):
                         put(f"reg.{p[:2].rstrip('-').lower()}.{short}.{k}", pct(d[p]["regret_of_totals"], 1, False), float(d[p]["regret_of_totals"]), f"results/heldout/regret.csv: trace, {pool}, K={k}, {p}")

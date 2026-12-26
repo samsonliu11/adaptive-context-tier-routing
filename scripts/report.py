@@ -44,7 +44,7 @@ def shape(text):
     """What must agree between the languages."""
     plain = re.sub(r"```.*?```", "", text, flags=re.S)
     body = NAME.sub(" ", plain.split("\n", 6)[-1])
-    literal = Counter(re.findall(r"(?<![\w.#/`-])\$?\d[\d,]*(?:\.\d+)?%?(?![\w/`-])", re.sub(r"\]\([^)]*\)|`[^`]*`|\d+ 年 \d+ 月 \d+ 日|\d+ (?:March|December) \d+", " ", body)))
+    literal = Counter(re.findall(r"(?<![\w.#/`-])\$?\d+(?:,\d{3})*(?:\.\d+)?%?(?![\w/`-])", re.sub(r"\]\([^)]*\)|`[^`]*`|\d+ 年 \d+ 月 \d+ 日|\d+ (?:March|December) \d+", " ", body)))
     return dict(names=Counter(NAME.findall(text)), images=re.findall(r"!\[.*?\]\((.*?)\)", text), sections=len(re.findall(r"^## ", text, re.M)), subsections=len(re.findall(r"^### ", text, re.M)),
                 code=re.findall(r"```math\n(.*?)```", text, re.S), rows=len(re.findall(r"^\|", text, re.M)), cited=Counter(re.findall(r"\[(\d+(?:[–, ]+\d+)*)\](?!\()", text)), literal=literal)
 
@@ -59,7 +59,7 @@ def inline(token):
         if t.type == "text":
             out.append(tex(t.content))
         elif t.type == "code_inline":
-            out.append(r"{\codefont " + re.sub(r"(?<=[/_.\-])(?=\w)", r"\\allowbreak{}", tex(t.content)) + "}")
+            out.append(r"{\codefont " + re.sub(r"(?<=[/_.\-])(?=\w)|(?<=\b[0-9a-f]{20})(?=[0-9a-f]{20}\b)", r"\\allowbreak{}", tex(t.content)) + "}")
         elif t.type in ("softbreak", "hardbreak"):
             out.append("\n")
         elif t.type == "link_open":
@@ -90,18 +90,18 @@ def table(tokens):
     whole = [max(width(r[c][1]) for r in grid) for c in range(n)]
     body = [max((width(r[c][1]) for r in grid[1:]), default=1) for c in range(n)]
     least = [max(word(r[c][1]) for r in grid) for c in range(n)]
-    want = [max(least[c], body[c], min(whole[c], 14)) + 1.5 for c in range(n)]
-    size, room = next(((s, w) for s, w in ((r"\small", 88), (r"\footnotesize", 98), (r"\scriptsize", 118)) if sum(want) <= w), (r"\scriptsize", 118))
+    want = [max(least[c], body[c], min(whole[c], 14)) + 2.2 for c in range(n)]
+    size, room = next(((s, w) for s, w in ((r"\small", 98), (r"\footnotesize", 110), (r"\scriptsize", 126)) if sum(want) <= w), (r"\scriptsize", 126))
     if sum(want) > room:  # wrap the widest text columns
         for _ in range(400):
-            c = max(range(n), key=lambda c: want[c] - least[c] - 1.5)
-            if sum(want) <= room or want[c] <= least[c] + 1.5:
+            c = max(range(n), key=lambda c: want[c] - least[c] - 2.2)
+            if sum(want) <= room or want[c] <= least[c] + 2.2:
                 break
             want[c] -= 1
     scale = min(1.0, .985 / (sum(want) / room))
     cols = "".join(rf">{{\{'raggedleft' if align[c] else 'raggedright'}\arraybackslash}}p{{\dimexpr{scale * want[c] / room:.4f}\linewidth-2\tabcolsep\relax}}" for c in range(n))
     lines = [" & ".join(x for x, _ in r) + r" \\" for r in grid]
-    return rf"{{{size}\setlength{{\tabcolsep}}{{2.5pt}}\noindent\begin{{tabular}}{{@{{}}{cols}@{{}}}}" + "\n\\toprule\n" + lines[0] + "\n\\midrule\n" + "\n".join(lines[1:]) + "\n\\bottomrule\n\\end{tabular}\\par}\\medskip\n"
+    return rf"{{{size}\setlength{{\tabcolsep}}{{4pt}}\noindent\begin{{tabular}}{{@{{}}{cols}@{{}}}}" + "\n\\toprule\n" + lines[0] + "\n\\midrule\n" + "\n".join(lines[1:]) + "\n\\bottomrule\n\\end{tabular}\\par}\\medskip\n"
 
 
 def latex(text, font):
@@ -152,7 +152,7 @@ def latex(text, font):
 {cjk}
 \usepackage{{xcolor}}\definecolor{{link}}{{HTML}}{{1F5FAD}}\usepackage[colorlinks,urlcolor=link,linkcolor=black,pdftitle={{{title}}},pdfauthor={{Samson Liu}}]{{hyperref}}
 \setlength{{\parindent}}{{0pt}}\setlength{{\parskip}}{{5.5pt plus 1pt}}\setlist{{itemsep=2pt,parsep=0pt,topsep=3pt,leftmargin=1.5em}}
-\emergencystretch=2em \pagestyle{{fancy}}\fancyhf{{}}\renewcommand{{\headrulewidth}}{{0pt}}\cfoot{{\thepage}}
+\emergencystretch=6em \pagestyle{{fancy}}\fancyhf{{}}\renewcommand{{\headrulewidth}}{{0pt}}\cfoot{{\thepage}}
 \begin{{document}}
 """ + "\n".join(out) + "\n\\end{document}\n"
 
@@ -184,7 +184,8 @@ def main():
             missing = set(re.findall(r"Missing character: There is no (.) ", log))
             wide = [float(x) for x in re.findall(r"Overfull \\hbox \(([\d.]+)pt", log)]
             (ROOT / f"report/report.{k}.pdf").write_bytes((Path(tmp) / "r.pdf").read_bytes())
-            print(f"{k}: {re.search(r'Output written on .*?[(](.*?),', log)[1]}, missing glyphs {sorted(missing) or 'none'}, lines too wide by more than 3pt: {sum(x > 3 for x in wide)}")
+            pages = re.search(r"Output written on r\.pdf \((\d+ pages?)", r.stdout)[1]
+            print(f"{k}: {pages}, missing glyphs {sorted(missing) or 'none'}, lines too wide by more than 3pt: {sum(x > 3 for x in wide)}")
     print(f"{len(want['names'])} names, {sum(want['names'].values())} uses, the same in {', '.join(sources)}")
 
 
