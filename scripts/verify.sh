@@ -24,5 +24,6 @@ cp report/numbers.json "$tmp/numbers.json"; for l in en zh-CN zh-TW; do cp "repo
 "$python" scripts/report.py --no-pdf
 cmp report/numbers.json "$tmp/numbers.json"
 for l in en zh-CN zh-TW; do cmp "report/report.$l.md" "$tmp/report.$l.md"; done
+"$python" scripts/audit.py
 [ ! -f SHA256SUMS ] || shasum -a 256 -c --status SHA256SUMS
 echo "all checks passed"

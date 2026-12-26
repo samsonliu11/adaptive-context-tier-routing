@@ -2,6 +2,13 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 1.0.0 - 2026-12-26
+
+- `scripts/audit.py` recomputes every published J on the recorded sets, the break-even brackets, one interval and the dataset totals from the raw rows, with code of its own. All agree.
+- `SHA256SUMS` over every file, and an archive checked after extraction.
+
+Result in one line: the overflow risk can be forecast, but at the measured cost of a refusal, $0.17, routing on it does not pay at list prices. The router option is meant for shadow mode.
+
 ## 0.9.0 - 2026-12-26
 
 - Report in English, Simplified Chinese and Traditional Chinese, as Markdown and PDF. All three are filled from `report/numbers.json`; the build stops if they cite different numbers, tables, figures or sources.
