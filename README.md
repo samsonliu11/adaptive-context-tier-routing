@@ -256,7 +256,7 @@ Check every number, table and report against the recorded results, in about two 
 scripts/verify.sh
 ```
 
-Compare three policies on one dataset, in a few seconds:
+Compare stateless routing with the one-term policy on one dataset, in a few seconds:
 
 ```bash
 bin/actr run -trace datasets/features/pi.csv.gz -client data/client.json -tuned data/tuned.json -risk data/risk.json \

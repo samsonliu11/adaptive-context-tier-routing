@@ -10,7 +10,7 @@ Done before version 1.0.0 was published, by the author with the help of an AI as
 | Features, events and manifest rebuilt from the parsed rows | identical, byte for byte |
 | 130 random SWE-chat and pi logs under 3 MB, downloaded again at the pinned revisions and read with a separate parser | same hashes; all 8,559 requests agree |
 | One of the ten AgentLogs parts, read again from its source | all 37,982 requests agree |
-| License statements of the thirteen source datasets | as in [LICENSES.md](../LICENSES.md) |
+| License statements of the fourteen source datasets | as in [LICENSES.md](../LICENSES.md) |
 
 The other logs were not downloaded a third time. They had been read twice when the dataset was built.
 
@@ -37,7 +37,7 @@ Times and throughput were not measured again. They depend on the machine and on 
 - Every tag is annotated. Every tagged version builds and passes its tests, and contains the original v0.1 files unchanged.
 - Every commit and tag has the author's name and GitHub no-reply address.
 - Every object in the history, compressed files and PDFs included, was searched for home directories, email addresses, keys,
-  tokens, session links and private host names. None was found.
+  tokens, session links and private host names. Only the no-reply address was found.
 - The history contains earlier working notes: old versions of `STATUS.md` and a comment draft that was never posted.
 
 ## Not covered
