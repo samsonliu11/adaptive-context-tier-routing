@@ -210,7 +210,8 @@ Complete `pkg/extproc` test suite:
 
 **Failures that exist without this work.** Two tests fail on unmodified `main` on our machine: `TestFallbackHTTPDispatchTrustsTheBackendCA`
 lacks a TLS root, and `TestRoutingSessionMatchesExtProcAdapter` compares compressed bytes that differ under Go 1.27. The third failure in
-the last row comes from the head of the open pull request 9261. It occurs with the option on or off.
+the last row comes from pull request 9261 at `79a3191b4`, the head that we tested. It occurs with the option on or off. That pull
+request has since fixed it in `8c5755750`.
 
 > [!NOTE]
 > **Shadow validation is not production deployment.** The tests show that shadow mode computes its numbers and leaves responses,

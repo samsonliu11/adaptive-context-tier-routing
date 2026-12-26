@@ -15,7 +15,7 @@ changes. v0.1 read the project at `56168028e` ([notes](../studies/v0.1/evidence/
 | [#5540](https://github.com/vllm-project/semantic-router/issues/5540) | open research | whether switching at a compaction keeps an agent's success | decides what a refusal is worth beyond waiting |
 | [#3377](https://github.com/vllm-project/semantic-router/issues/3377) | closed, completed | gates session switches on recent progress evidence | a hard rule the option keeps |
 | [#9141](https://github.com/vllm-project/semantic-router/issues/9141) | open bug, P1, assigned to samsonliu11 | sessions bounced between 1M and 131K models | the failure that motivated v0.1 |
-| [#9261](https://github.com/vllm-project/semantic-router/pull/9261) | open, head `79a3191b4` | output reserve in admission, widest-served tier hold | baseline B; tested together with the option |
+| [#9261](https://github.com/vllm-project/semantic-router/pull/9261) | open, tested at `79a3191b4`; head `8c5755750` since 2026-12-26 | output reserve in admission, widest-served tier hold | baseline B; tested together with the option |
 
 ## Facts taken from the code at the base commit
 
@@ -30,8 +30,8 @@ changes. v0.1 read the project at `56168028e` ([notes](../studies/v0.1/evidence/
 ## Dependencies and conflicts
 
 - The option needs #8577 and #9982, both in the base. It needs nothing that is unmerged.
-- It merges with #9261 without conflicts. That pull request's head answers 500 to workflow and Fusion requests whose output
-  limit leaves no eligible executor model. The fault is there with the option on or off;
+- It merges with #9261 without conflicts. At `79a3191b4` that pull request answers 500 to workflow and Fusion requests whose
+  output limit leaves no eligible executor model, with the option on or off. Its commit `8c5755750` fixes this;
   [integration/README.md](../integration/README.md) has the runs.
 - #10110's `handoff` moves a loop only when an operator configures it, and only to a model that can hold the request. The
   study keeps every loop on its first model, so its results do not cover a configured handoff.

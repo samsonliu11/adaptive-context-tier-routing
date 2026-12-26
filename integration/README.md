@@ -63,6 +63,7 @@ Two tests fail on unmodified `main` on this machine as well, for reasons outside
 The option merges with #9261 (head `79a3191b4`) without conflicts. That head has a fault of its own, found in separate work:
 its output-reserve filter can remove every model of a workflow or a Fusion, which then answers 500. The runs below send each
 executor a request with a 128K output limit.
+The pull request has since fixed this in `8c5755750`. The column "with its fix" was run on exactly that code.
 
 <!-- executors -->
 | Last request of | `main` + this option | + #9261 | + #9261 with its fix | + #9261, session learning off |

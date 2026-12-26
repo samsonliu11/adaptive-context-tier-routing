@@ -2,6 +2,10 @@
 
 Versions 0.1.0 to 0.9.0 were local milestones. They were first published together with 1.0.0.
 
+## Unreleased
+
+- Pull request #9261 has fixed the fault that the integration tests met. The README and the integration notes now name the tested commit and the fix. No result changes.
+
 ## 1.0.0 - 2026-12-26
 
 First public release.
