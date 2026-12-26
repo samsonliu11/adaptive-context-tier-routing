@@ -1,9 +1,10 @@
 """Download session logs from Hugging Face, keep only their numeric rows.
 
 Usage: fetch.py swechat|pi. Resumes where it stopped: one row file per log
-in datasets/raw/<name>/. Each log is hashed, reduced in memory and dropped.
+in datasets/raw/<name>/. Each log is hashed, compared with the hash the hub
+states and with any earlier download, reduced in memory and dropped.
 """
-import csv, hashlib, io, json, os, sys, time, urllib.request
+import csv, hashlib, io, json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -21,6 +22,12 @@ SOURCES = {
 REVISIONS = json.loads((Path(__file__).parent / "revisions.json").read_text())
 
 
+def pause(e):
+    """Seconds until the hub's request quota renews, as its header states."""
+    found = re.search(r"\bt=(\d+)", e.headers.get("RateLimit") or "")
+    return int(found.group(1)) + 2 if found else int(e.headers.get("Retry-After") or 60)
+
+
 def get(url, tries=6):
     for k in range(tries):
         try:
@@ -29,7 +36,7 @@ def get(url, tries=6):
         except Exception as e:
             if k == tries - 1:
                 raise
-            time.sleep(min(60, 3 * 2 ** k) if getattr(e, "code", 0) == 429 else 1 + k)
+            time.sleep(pause(e) if getattr(e, "code", 0) == 429 else 1 + k)
 
 
 def files(repo):
@@ -41,14 +48,23 @@ def files(repo):
     return out
 
 
+def head(path):
+    with open(path) as f:
+        return json.loads(f.readline())
+
+
 def one(job):
-    repo, path, dst = job
+    repo, path, dst, want = job
     body, _ = get(f"{HUB}/datasets/{repo}/resolve/{REVISIONS[repo]}/{urllib.request.quote(path)}")
+    digest = hashlib.sha256(body).hexdigest()
+    blob = want[1] or hashlib.sha1(b"blob %d\0" % len(body) + body).hexdigest()
+    if len(body) != want[2] or (digest if want[1] else blob) != (want[1] or want[0]) or dst.exists() and head(dst)["sha256"] != digest:
+        raise ValueError(f"hash differs: {dst.name}")
     rows, info = parse.parse(body.decode("utf-8", "replace"), path.rsplit("/", 1)[-1].removesuffix(".jsonl"), parse.hid(repo))
     buf = io.StringIO()
     csv.writer(buf, lineterminator="\n").writerows(rows)
     tmp = dst.with_suffix(".tmp")
-    tmp.write_text(json.dumps(dict(repo=repo, path=path, sha256=hashlib.sha256(body).hexdigest(), bytes=len(body), rows=len(rows), **info)) + "\n" + buf.getvalue())
+    tmp.write_text(json.dumps(dict(repo=repo, path=path, sha256=digest, bytes=len(body), rows=len(rows), **info)) + "\n" + buf.getvalue())
     os.replace(tmp, dst)
     return len(body)
 
@@ -61,8 +77,8 @@ def main(name):
         for f in files(repo):
             if f["path"].startswith(prefix) and f["path"].endswith(".jsonl"):
                 dst = out / (parse.hid(repo + "/" + f["path"]) + ".csv")
-                if not dst.exists():
-                    jobs.append((repo, f["path"], dst))
+                if not dst.exists() or "empty" not in head(dst):
+                    jobs.append((repo, f["path"], dst, (f["oid"], (f.get("lfs") or {}).get("oid"), f["size"])))
     print(name, len(jobs), "logs to fetch", flush=True)
     done = size = failed = 0
     with ThreadPoolExecutor(6) as pool:
