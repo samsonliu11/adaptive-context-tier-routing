@@ -2,6 +2,12 @@
 
 Versions are local milestones. Nothing here has been published.
 
+## 0.7.0 - 2026-12-26
+
+- Time per decision, throughput and memory for nine policies, O-netloss included; the router's own decision step with the option off, in shadow and applied (6.2, 9.5 and 9.6 µs).
+- State is 256 bytes per session, whatever the session's length. Decisions allocate nothing in the simulator.
+- Times come from a laptop with other work running.
+
 ## 0.6.0 - 2026-12-26
 
 - Apply mode, tested only: a long instruction moves to the wide model and its loop completes; on the narrow model it ends in 400. It routes only where the session policy itself is set to apply.
